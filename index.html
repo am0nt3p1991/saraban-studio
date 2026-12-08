@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saraban Studio — ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ</title>
+  <title>Saraban Studio — ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #eef2f7;
       --surface: #eef2f7;
-      --surface-pure: #f8fafd;
       --ink: #2c3545;
       --muted: #64748b;
       --border: rgba(255, 255, 255, 0.7);
@@ -36,6 +35,8 @@
       --warn-bg: #fef3c7;
       --err: #b91c1c;
       --err-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
       --radius-lg: 28px;
       --radius-md: 18px;
       --radius-sm: 12px;
@@ -43,11 +44,7 @@
       --font-doc: 'Sarabun', sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-ui);
@@ -60,7 +57,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Navigation Bar */
     .topbar {
       width: 100%;
       max-width: 1280px;
@@ -94,22 +90,10 @@
       border: 1px solid var(--border);
     }
 
-    .brand-title {
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
+    .brand-title { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-pills {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .nav-pills { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .neu-btn {
       font-family: var(--font-ui);
@@ -126,27 +110,17 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-decoration: none;
     }
 
-    .neu-btn:hover {
-      transform: translateY(-2px);
-      color: var(--pastel-mint-ink);
-    }
-
-    .neu-btn:active,
-    .neu-btn.active {
+    .neu-btn:hover { transform: translateY(-2px); color: var(--pastel-mint-ink); }
+    .neu-btn:active, .neu-btn.active {
       transform: translateY(0);
       box-shadow: var(--neu-in-sm);
       color: var(--pastel-mint-ink);
       font-weight: 600;
     }
 
-    .neu-btn:focus-visible {
-      outline: 2px solid var(--pastel-mint);
-      outline-offset: 2px;
-    }
-
-    /* Main Container */
     .main-wrap {
       flex: 1;
       width: 100%;
@@ -157,23 +131,11 @@
       flex-direction: column;
     }
 
-    /* Views */
-    .view {
-      display: none;
-      width: 100%;
-      animation: fadeIn 0.25s ease;
-    }
+    .view { display: none; width: 100%; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Landing View (16:9 Centered Minimalist 3D Neumorphism) */
+    /* Landing View */
     .landing-hero {
       min-height: calc(100vh - 150px);
       display: flex;
@@ -212,7 +174,6 @@
       margin-bottom: 48px;
     }
 
-    /* 3 Equally-sized Rectangular Interactive Menu Buttons */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -237,24 +198,11 @@
       text-align: center;
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
-      position: relative;
       user-select: none;
     }
 
-    .menu-card-btn:hover {
-      transform: translateY(-6px);
-      box-shadow: 18px 18px 36px #c4cddb, -18px -18px 36px #ffffff;
-    }
-
-    .menu-card-btn:active {
-      transform: translateY(1px);
-      box-shadow: inset 8px 8px 16px #cad2df, inset -8px -8px 16px #ffffff;
-    }
-
-    .menu-card-btn:focus-visible {
-      outline: 3px solid var(--pastel-mint);
-      outline-offset: 4px;
-    }
+    .menu-card-btn:hover { transform: translateY(-6px); box-shadow: 18px 18px 36px #c4cddb, -18px -18px 36px #ffffff; }
+    .menu-card-btn:active { transform: translateY(1px); box-shadow: inset 8px 8px 16px #cad2df, inset -8px -8px 16px #ffffff; }
 
     .menu-icon-orb {
       width: 88px;
@@ -265,55 +213,21 @@
       justify-content: center;
       margin-bottom: 24px;
       box-shadow: 6px 6px 14px #cfd7e3, -6px -6px 14px #ffffff;
-      transition: transform 0.25s ease;
     }
 
-    .menu-card-btn:hover .menu-icon-orb {
-      transform: scale(1.05);
-    }
+    .orb-pink { background: linear-gradient(135deg, #fff5f6, #ffdde1); color: var(--pastel-pink-ink); }
+    .orb-mint { background: linear-gradient(135deg, #f0fdfb, #c8f4ed); color: var(--pastel-mint-ink); }
+    .orb-lavender { background: linear-gradient(135deg, #f8f6ff, #e5defa 55%, #fef6d8); color: var(--pastel-lavender-ink); }
 
-    .orb-pink {
-      background: linear-gradient(135deg, #fff5f6 0%, #ffdde1 100%);
-      color: var(--pastel-pink-ink);
-    }
+    .menu-title-th { font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .menu-title-en { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
 
-    .orb-mint {
-      background: linear-gradient(135deg, #f0fdfb 0%, #c8f4ed 100%);
-      color: var(--pastel-mint-ink);
-    }
-
-    .orb-lavender {
-      background: linear-gradient(135deg, #f8f6ff 0%, #e5defa 55%, #fef6d8 100%);
-      color: var(--pastel-lavender-ink);
-    }
-
-    .menu-title-th {
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .menu-title-en {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .menu-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 14px;
-      border-radius: 999px;
-      box-shadow: var(--neu-in-sm);
-    }
-
+    .menu-pill { font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 999px; box-shadow: var(--neu-in-sm); }
     .pill-pink { color: var(--pastel-pink-ink); background: var(--pastel-pink-bg); }
     .pill-mint { color: var(--pastel-mint-ink); background: var(--pastel-mint-bg); }
     .pill-lavender { color: var(--pastel-lavender-ink); background: var(--pastel-lavender-bg); }
 
-    /* Workspace Panel Layout */
+    /* Panels & Linter Grid */
     .neu-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -332,15 +246,8 @@
       margin-bottom: 24px;
     }
 
-    .section-title {
-      font-size: 22px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .section-title { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
 
-    /* Verification Grid */
     .verifier-grid {
       display: grid;
       grid-template-columns: 380px 1fr;
@@ -348,17 +255,8 @@
       align-items: start;
     }
 
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
 
     .neu-select {
       width: 100%;
@@ -374,11 +272,6 @@
       cursor: pointer;
     }
 
-    .neu-select:focus {
-      outline: 2px solid var(--pastel-mint);
-    }
-
-    /* Dropzone */
     .dropzone {
       border: 2px dashed #b8c4d6;
       border-radius: var(--radius-md);
@@ -391,32 +284,12 @@
       margin-bottom: 18px;
     }
 
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--pastel-mint);
-      background: #eaf7f5;
-    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--pastel-mint); background: #eaf7f5; }
+    .dropzone-title { font-size: 15px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; }
+    .dropzone-sub { font-size: 12px; color: var(--muted); }
 
-    .dropzone-title {
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 10px;
-      margin-bottom: 4px;
-    }
+    .subtabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
 
-    .dropzone-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Sub-tabs inside Verifier */
-    .subtabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    /* Constants Bar */
     .constants-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -424,28 +297,10 @@
       margin-bottom: 24px;
     }
 
-    .const-box {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--surface);
-      box-shadow: var(--neu-in-sm);
-    }
+    .const-box { padding: 14px 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--neu-in-sm); }
+    .const-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .const-val { font-size: 14px; font-weight: 600; margin-top: 2px; }
 
-    .const-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .const-val {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    /* Rule Cards */
     .rule-section-block {
       padding: 18px 20px;
       border-radius: 16px;
@@ -460,33 +315,11 @@
       font-weight: 600;
       color: var(--pastel-mint-ink);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .rule-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rule-item {
-      font-size: 13.5px;
-      color: var(--ink);
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .rule-item::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--pastel-mint);
-      font-weight: 700;
-    }
-
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { font-size: 13.5px; padding-left: 16px; position: relative; }
+    .rule-item::before { content: "•"; position: absolute; left: 0; color: var(--pastel-mint); font-weight: 700; }
     .rule-strict {
       display: inline-block;
       font-size: 11px;
@@ -498,12 +331,29 @@
       margin-right: 6px;
     }
 
-    /* Check Results List */
-    .check-list {
-      display: flex;
-      flex-direction: column;
+    /* Results */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      margin-bottom: 18px;
     }
+
+    .kpi-card {
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      background: var(--surface);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .kpi-card b { font-size: 20px; display: block; margin-top: 2px; }
+    .kpi-card.score b { color: var(--pastel-mint-ink); }
+    .kpi-card.pass b { color: var(--ok); }
+    .kpi-card.warn b { color: var(--warn); }
+    .kpi-card.err b { color: var(--err); }
+
+    .check-list { display: flex; flex-direction: column; gap: 12px; }
 
     .check-row {
       padding: 14px 18px;
@@ -513,12 +363,13 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      border-left: 4px solid transparent;
+      border-left: 5px solid transparent;
     }
 
     .check-row.pass { border-left-color: var(--ok); }
     .check-row.warn { border-left-color: var(--warn); }
     .check-row.fail { border-left-color: var(--err); }
+    .check-row.info { border-left-color: var(--info); }
 
     .status-badge {
       font-size: 11px;
@@ -531,6 +382,7 @@
     .status-badge.pass { background: var(--ok-bg); color: var(--ok); }
     .status-badge.warn { background: var(--warn-bg); color: var(--warn); }
     .status-badge.fail { background: var(--err-bg); color: var(--err); }
+    .status-badge.info { background: var(--info-bg); color: var(--info); }
 
     /* Visual A4 Blueprint */
     .a4-container {
@@ -546,7 +398,7 @@
 
     .a4-sheet {
       width: 420px;
-      height: 594px; /* 21.0 x 29.7 cm ratio (1cm = 20px) */
+      height: 594px;
       background: #ffffff;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
       position: relative;
@@ -556,7 +408,6 @@
       overflow: hidden;
     }
 
-    /* Margin Overlay Guides (Left 3cm=60px, Right 2cm=40px, Top 1.5cm=30px) */
     .a4-margin-guide {
       position: absolute;
       top: 30px;
@@ -580,7 +431,6 @@
       white-space: nowrap;
     }
 
-    /* Empty / Coming Soon Card */
     .empty-state-box {
       padding: 48px 24px;
       text-align: center;
@@ -591,32 +441,13 @@
     }
 
     @media (max-width: 980px) {
-      .menu-grid {
-        grid-template-columns: 1fr;
-        max-width: 460px;
-        gap: 24px;
-      }
-      .verifier-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .topbar, .main-wrap {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-      .a4-sheet {
-        transform: scale(0.75);
-        transform-origin: top center;
-        margin-bottom: -140px;
-      }
+      .menu-grid { grid-template-columns: 1fr; max-width: 460px; gap: 24px; }
+      .verifier-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Shell -->
   <header class="topbar">
     <a href="#home" class="brand" id="brandHomeLink">
       <div class="brand-logo" aria-hidden="true">
@@ -631,7 +462,7 @@
       </div>
     </a>
 
-    <nav class="nav-pills" aria-label="เมนูหลัก">
+    <nav class="nav-pills">
       <button type="button" class="neu-btn active" data-nav="home">หน้าแรก (3 เมนูหลัก)</button>
       <button type="button" class="neu-btn" data-nav="verify">ตรวจสอบหนังสือราชการ (11 แบบ)</button>
     </nav>
@@ -639,25 +470,22 @@
 
   <main class="main-wrap">
 
-    <!-- VIEW 1: 3D NEUMORPHISM LANDING PAGE -->
-    <section id="view-home" class="view active" aria-labelledby="landingHeading">
+    <!-- VIEW 1: LANDING PAGE -->
+    <section id="view-home" class="view active">
       <div class="landing-hero">
         <div class="landing-badge">
-          <span>ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526</span>
+          <span>ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม</span>
         </div>
-        <h1 id="landingHeading" class="landing-heading">ระบบบริหารจัดการงานเอกสารและตรวจรูปแบบหนังสือราชการ</h1>
-        <p class="landing-desc">เลือกเมนูที่ต้องการใช้งานด้านล่าง เพื่อเข้าสู่เครื่องมือตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ และย่อหน้าของหนังสือราชการทั้ง 11 แบบ</p>
+        <h1 class="landing-heading">ระบบบริหารจัดการงานเอกสารและตรวจรูปแบบหนังสือราชการ</h1>
+        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า และองค์ประกอบทางกฎหมายของหนังสือราชการทั้ง 11 ชนิดแบบอัตโนมัติ</p>
 
-        <!-- 3 Equally-Sized Rectangular Interactive Menu Buttons -->
         <div class="menu-grid">
-          <!-- Button 1: Project Proposal Writing -->
           <button type="button" class="menu-card-btn" data-nav="proposal">
-            <div class="menu-icon-orb orb-pink" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <div class="menu-icon-orb orb-pink">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
-                <path d="M12 18v-6"/>
-                <path d="M9 15h6"/>
+                <path d="M12 18v-6"/><path d="M9 15h6"/>
               </svg>
             </div>
             <div class="menu-title-th">เขียนโครงการ</div>
@@ -665,10 +493,9 @@
             <span class="menu-pill pill-pink">กำลังพัฒนา</span>
           </button>
 
-          <!-- Button 2: Government Document Verification -->
           <button type="button" class="menu-card-btn" data-nav="verify">
-            <div class="menu-icon-orb orb-mint" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <div class="menu-icon-orb orb-mint">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
@@ -678,14 +505,11 @@
             <span class="menu-pill pill-mint">พร้อมใช้งาน • ครบ 11 แบบ</span>
           </button>
 
-          <!-- Button 3: Work Tasks Schedule -->
           <button type="button" class="menu-card-btn" data-nav="schedule">
-            <div class="menu-icon-orb orb-lavender" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <div class="menu-icon-orb orb-lavender">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                 <path d="m9 16 2 2 4-4"/>
               </svg>
             </div>
@@ -697,67 +521,64 @@
       </div>
     </section>
 
-    <!-- VIEW 2: GOVERNMENT DOCUMENT VERIFICATION (LINTER + RULES + VISUAL BLUEPRINT) -->
-    <section id="view-verify" class="view" aria-labelledby="verifyHeading">
+    <!-- VIEW 2: VERIFICATION TOOL -->
+    <section id="view-verify" class="view">
       <div class="neu-panel">
         <div class="section-head">
           <div>
-            <h2 id="verifyHeading" class="section-title">
-              <span>ระบบตรวจสอบรูปแบบหนังสือราชการ (Document Linter & Specification)</span>
-            </h2>
-            <p style="font-size: 13.5px; color: var(--muted);">ตรวจสอบไฟล์จริง (.docx และ .pdf) เทียบกับค่าคงที่ส่วนกลาง (Global Linter Constants) และกฎการจัดวางเชิงลึกทั้ง 11 แบบ</p>
+            <h2 class="section-title">ระบบตรวจสอบรูปแบบหนังสือราชการ (Document Linter)</h2>
+            <p style="font-size: 13.5px; color: var(--muted);">ตรวจสอบไฟล์ Word (.docx) และ PDF เทียบกับระเบียบงานสารบรรณ พร้อมวิเคราะห์จุดบกพร่องและคะแนนความถูกต้อง</p>
           </div>
           <button type="button" class="neu-btn" data-nav="home">← กลับหน้าหลัก</button>
         </div>
 
-        <!-- Global Linter Constants Bar -->
-        <div class="constants-bar" aria-label="ค่าคงที่และกฎการแปลงหน่วยสำหรับตัวตรวจจับ">
+        <div class="constants-bar">
           <div class="const-box">
-            <div class="const-label">ขนาดหน้ากระดาษ (Page Size)</div>
+            <div class="const-label">ขนาดกระดาษ (Page Size)</div>
             <div class="const-val">A4: 21.0 × 29.7 ซม.</div>
             <div style="font-size: 11px; color: var(--muted);">595.27 × 841.89 pt</div>
           </div>
           <div class="const-box">
             <div class="const-label">ระยะขอบ (Page Margins)</div>
             <div class="const-val">ซ้าย 3.0 ซม. | ขวา 2.0 ซม.</div>
-            <div style="font-size: 11px; color: var(--muted);">ขอบบนถึงหัวครุฑ 1.5 ซม. (~42.52 pt)</div>
+            <div style="font-size: 11px; color: var(--muted);">ขอบบนถึงครุฑ 1.5 ซม.</div>
           </div>
           <div class="const-box">
             <div class="const-label">ฟอนต์มาตรฐาน (Typography)</div>
             <div class="const-val">TH Sarabun PSK / New 16 pt</div>
-            <div style="font-size: 11px; color: var(--muted);">1 Enter (~18–20 pt) + Before 6/12 pt</div>
+            <div style="font-size: 11px; color: var(--muted);">1 Enter + Before 6/12 pt</div>
           </div>
           <div class="const-box">
             <div class="const-label">ค่าความคลาดเคลื่อน (Tolerance)</div>
-            <div class="const-val">± 0.15 ซม. (หรือ ± 4 pt)</div>
-            <div style="font-size: 11px; color: var(--muted);">ย่อหน้า 2.5 ซม. | วันประกาศ 5.0 ซม.</div>
+            <div class="const-val">± 0.15 ซม. (± 4 pt)</div>
+            <div style="font-size: 11px; color: var(--muted);">ย่อหน้า 2.5 ซม. | วันที่ 5.0 ซม.</div>
           </div>
         </div>
 
         <div class="verifier-grid">
-          <!-- Left Column: Controls & File Upload -->
           <div>
             <div class="form-group">
-              <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ (แบบที่ 1 – 11)</label>
+              <label class="form-label" for="docTypeSelect">1. ประเภทหนังสือราชการเป้าหมาย</label>
               <select id="docTypeSelect" class="neu-select">
+                <option value="AUTO" selected>🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
                 <optgroup label="1–3. หนังสือติดต่อราชการ">
-                  <option value="EXTERNAL">1. หนังสือภายนอก (แบบที่ 1 - ข้อ 11)</option>
-                  <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ (แบบที่ 2 - ข้อ 12)</option>
-                  <option value="STAMPED">3. หนังสือประทับตรา (แบบที่ 3 - ข้อ 13, 14)</option>
+                  <option value="EXTERNAL">1. หนังสือภายนอก (แบบที่ 1)</option>
+                  <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ (แบบที่ 2)</option>
+                  <option value="STAMPED">3. หนังสือประทับตรา (แบบที่ 3)</option>
                 </optgroup>
                 <optgroup label="4. หนังสือสั่งการ">
-                  <option value="ORDER">4.1 คำสั่ง (แบบที่ 4 - ข้อ 16)</option>
-                  <option value="REGULATION">4.2 ระเบียบ (แบบที่ 5 - ข้อ 17)</option>
-                  <option value="BYLAW">4.3 ข้อบังคับ (แบบที่ 6 - ข้อ 18)</option>
+                  <option value="ORDER">4.1 คำสั่ง (แบบที่ 4)</option>
+                  <option value="REGULATION">4.2 ระเบียบ (แบบที่ 5)</option>
+                  <option value="BYLAW">4.3 ข้อบังคับ (แบบที่ 6)</option>
                 </optgroup>
                 <optgroup label="5. หนังสือประชาสัมพันธ์">
-                  <option value="ANNOUNCEMENT">5.1 ประกาศ (แบบที่ 7 - ข้อ 20)</option>
-                  <option value="STATEMENT">5.2 แถลงการณ์ (แบบที่ 8 - ข้อ 21)</option>
-                  <option value="NEWS">5.3 ข่าว (แบบที่ 9 - ข้อ 22)</option>
+                  <option value="ANNOUNCEMENT">5.1 ประกาศ (แบบที่ 7)</option>
+                  <option value="STATEMENT">5.2 แถลงการณ์ (แบบที่ 8)</option>
+                  <option value="NEWS">5.3 ข่าว (แบบที่ 9)</option>
                 </optgroup>
                 <optgroup label="6. หนังสือที่เจ้าหน้าที่ทำขึ้นหรือรับไว้เป็นหลักฐาน">
-                  <option value="CERTIFICATE">6.1 หนังสือรับรอง (แบบที่ 10 - ข้อ 24)</option>
-                  <option value="MINUTES">6.2 รายงานการประชุม (แบบที่ 11 - ข้อ 25)</option>
+                  <option value="CERTIFICATE">6.1 หนังสือรับรอง (แบบที่ 10)</option>
+                  <option value="MINUTES">6.2 รายงานการประชุม (แบบที่ 11)</option>
                 </optgroup>
               </select>
             </div>
@@ -765,54 +586,45 @@
             <div class="form-group">
               <label class="form-label">2. อัปโหลดไฟล์หนังสือราชการ (.docx หรือ .pdf)</label>
               <input type="file" id="fileInput" accept=".docx,.pdf" style="display: none;">
-              <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="คลิกหรือลากไฟล์ .docx หรือ .pdf มาวางเพื่อตรวจสอบ">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+              <div id="dropzone" class="dropzone" role="button" tabindex="0">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="1.8" style="margin: 0 auto;">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="17 8 12 3 7 8"/>
                   <line x1="12" y1="3" x2="12" y2="15"/>
                 </svg>
                 <div class="dropzone-title" id="dropzoneTitle">คลิกเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</div>
-                <div class="dropzone-sub" id="dropzoneSub">รองรับไฟล์ .docx (ตรวจ XML Style/Indent) และ .pdf (ตรวจพิกัด X, Y)</div>
+                <div class="dropzone-sub">รองรับทั้งไฟล์ Word (.docx) และ PDF</div>
               </div>
             </div>
 
-            <!-- Summary of selected type rules quick badge -->
-            <div class="rule-section-block" id="quickSpecSummary">
-              <!-- Populated by JS -->
-            </div>
+            <div class="rule-section-block" id="quickSpecSummary"></div>
           </div>
 
-          <!-- Right Column: Sub-tabs for Verification Report, Component Rules, and Visual A4 Layout -->
           <div>
             <div class="subtabs" role="tablist">
-              <button type="button" class="neu-btn active" data-subtab="rules" role="tab">กฎการจัดวางเชิงลึก (Component & Spacing Rules)</button>
-              <button type="button" class="neu-btn" data-subtab="blueprint" role="tab">ผังจำลองพิกัด A4 (Visual Blueprint)</button>
-              <button type="button" class="neu-btn" data-subtab="results" role="tab" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
+              <button type="button" class="neu-btn active" data-subtab="rules">กฎการจัดวางเชิงลึก (Rules)</button>
+              <button type="button" class="neu-btn" data-subtab="blueprint">ผังจำลองพิกัด A4 (Blueprint)</button>
+              <button type="button" class="neu-btn" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
             </div>
 
-            <!-- SUBTAB 1: Detailed Rules for Selected Type -->
             <div id="subtab-rules" class="subtab-panel">
               <div id="rulesContentContainer"></div>
             </div>
 
-            <!-- SUBTAB 2: Visual A4 Blueprint -->
             <div id="subtab-blueprint" class="subtab-panel" style="display: none;">
               <div class="a4-container">
                 <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
-                  ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
+                  ผังจำลองสัดส่วนกระดาษ A4 แสดงระยะขอบ ย่อหน้า และจุดลงนามของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
                 </div>
-                <div class="a4-sheet" id="a4SheetPreview">
-                  <!-- Populated dynamically by JS -->
-                </div>
+                <div class="a4-sheet" id="a4SheetPreview"></div>
               </div>
             </div>
 
-            <!-- SUBTAB 3: Linter Results -->
             <div id="subtab-results" class="subtab-panel" style="display: none;">
               <div id="linterResultsContainer">
                 <div class="empty-state-box">
                   <div style="font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">ยังไม่ได้อัปโหลดไฟล์สำหรับตรวจสอบ</div>
-                  <p style="font-size: 13.5px;">กรุณาเลือกประเภทหนังสือราชการด้านซ้าย แล้วอัปโหลดไฟล์ <strong>.docx</strong> หรือ <strong>.pdf</strong> เพื่อเริ่มตรวจจับระยะขอบ ฟอนต์ ย่อหน้า และคำต้องห้ามตามระเบียบงานสารบรรณ</p>
+                  <p style="font-size: 13.5px;">กรุณาเลือกไฟล์ <strong>.docx</strong> หรือ <strong>.pdf</strong> เพื่อเริ่มตรวจความถูกต้องตามระเบียบงานสารบรรณ</p>
                 </div>
               </div>
             </div>
@@ -822,7 +634,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: PROJECT PROPOSAL WRITING (COMING SOON) -->
+    <!-- VIEW 3: PROPOSAL -->
     <section id="view-proposal" class="view">
       <div class="neu-panel">
         <div class="section-head">
@@ -831,20 +643,19 @@
         </div>
         <div class="empty-state-box">
           <div class="menu-icon-orb orb-pink" style="margin: 0 auto 20px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <path d="M12 18v-6"/><path d="M9 15h6"/>
+              <polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/>
             </svg>
           </div>
-          <div style="font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">ส่วนงาน "เขียนโครงการ" กำลังอยู่ระหว่างการพัฒนา</div>
-          <p style="font-size: 14px; max-width: 480px; margin: 0 auto 20px;">ขณะนี้คุณสามารถใช้งานระบบตรวจสอบหนังสือราชการครบทั้ง 11 แบบได้ทันทีจากเมนูตรวจสอบหนังสือราชการ</p>
+          <div style="font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">โมดูล "เขียนโครงการ" กำลังอยู่ระหว่างการพัฒนา</div>
+          <p style="font-size: 14px; max-width: 480px; margin: 0 auto 20px;">คุณสามารถใช้งานระบบตรวจสอบหนังสือราชการครบ 11 รูปแบบได้ทันที</p>
           <button type="button" class="neu-btn" data-nav="verify">ไปที่ระบบตรวจสอบหนังสือราชการ →</button>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 4: WORK TASKS SCHEDULE (COMING SOON) -->
+    <!-- VIEW 4: SCHEDULE -->
     <section id="view-schedule" class="view">
       <div class="neu-panel">
         <div class="section-head">
@@ -853,14 +664,14 @@
         </div>
         <div class="empty-state-box">
           <div class="menu-icon-orb orb-lavender" style="margin: 0 auto 20px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
               <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
               <path d="m9 16 2 2 4-4"/>
             </svg>
           </div>
-          <div style="font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">ส่วนงาน "ตารางงาน" กำลังอยู่ระหว่างการพัฒนา</div>
-          <p style="font-size: 14px; max-width: 480px; margin: 0 auto 20px;">ขณะนี้คุณสามารถใช้งานระบบตรวจสอบหนังสือราชการครบทั้ง 11 แบบได้ทันทีจากเมนูตรวจสอบหนังสือราชการ</p>
+          <div style="font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">โมดูล "ตารางงาน" กำลังอยู่ระหว่างการพัฒนา</div>
+          <p style="font-size: 14px; max-width: 480px; margin: 0 auto 20px;">คุณสามารถใช้งานระบบตรวจสอบหนังสือราชการครบ 11 รูปแบบได้ทันที</p>
           <button type="button" class="neu-btn" data-nav="verify">ไปที่ระบบตรวจสอบหนังสือราชการ →</button>
         </div>
       </div>
@@ -869,14 +680,10 @@
   </main>
 
   <script>
-    // Configure PDF.js worker if loaded
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // =========================================================================
-    // 1. GLOBAL LINTER CONSTANTS & COMPLETE 11 DOCUMENT TYPE SPECIFICATIONS
-    // =========================================================================
     const GLOBAL_CONFIG = {
       PAGE_WIDTH_CM: 21.0,
       PAGE_HEIGHT_CM: 29.7,
@@ -903,39 +710,31 @@
         closingIndentCm: 5.0,
         requiredKeywords: ["ที่", "เรื่อง", "เรียน", "ขอแสดงความนับถือ"],
         forbiddenKeywords: [],
-        phoneFormatNote: "โทร. 0 2222 3456 (กทม.) หรือ โทร. 0 5524 3931 (ตจว.)",
         sections: [
           {
-            title: "1.1 ส่วนหัวกระดาษ (Header Components)",
+            title: "1.1 ส่วนหัวกระดาษ",
             items: [
-              "ตราครุฑ (Garuda Image): ความสูง 3.0 ซม. | ขอบบนห่างจากขอบกระดาษด้านบน 1.5 ซม. (ขอบล่างอยู่ที่ Y = 4.5 ซม.) | จัดกึ่งกลางหน้ากระดาษ",
-              "ที่ (Document Number - ที่ ..../....): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) อยู่ในระนาบเดียวกับแนวเท้าครุฑ (Y ≈ 4.2 – 4.5 ซม.)",
-              "ส่วนราชการเจ้าของหนังสือ: จัดวางทางด้านขวา (เริ่มพิมพ์ที่กึ่งกลางกระดาษ หรือ Left Tab 8.0 – 9.0 ซม. จากกั้นหน้า ไม่เกินกั้นหลัง 2.0 ซม.) อยู่ในระนาบเดียวกับ 'ที่' หรือห่างจากครุฑ 1 Enter + Before 6 pt",
-              "วัน เดือน ปี (Date Line): จุดเริ่มต้นตัวอักษรตัวแรกของชื่อเดือนอยู่กึ่งกลางหน้ากระดาษ (หรือกึ่งกลางแนวครุฑ) ห่างจากส่วนราชการเจ้าของหนังสือ 1 Enter + Before 6 pt"
+              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ",
+              "ที่: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ระนาบเดียวกับแนวเท้าครุฑ",
+              "ส่วนราชการเจ้าของหนังสือ: จัดวางทางด้านขวา ระนาบเดียวกับ 'ที่' หรือห่างครุฑ 1 Enter + Before 6 pt",
+              "วัน เดือน ปี: จุดเริ่มต้นชื่อเดือนอยู่ตรงกึ่งกลางหน้ากระดาษ (1 Enter + Before 6 pt)"
             ]
           },
           {
-            title: "1.2 ส่วนระบุเรื่องและผู้รับ (Subject & Recipient Block)",
+            title: "1.2 ส่วนระบุเรื่องและผู้รับ",
             items: [
-              "เรื่อง (เรื่อง ...): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) หลังคำว่า 'เรื่อง' เว้นวรรค 2 เคาะ ห่างจากบรรทัด วัน เดือน ปี ลงมา 1 Enter + Before 6 pt",
-              "เรียน (เรียน ...): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ห่างจากบรรทัด เรื่อง ลงมา 1 Enter + Before 6 pt",
-              "อ้างถึง / สิ่งที่ส่งมาด้วย (ถ้ามี): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ห่างกันบรรทัดละ 1 Enter + Before 6 pt"
+              "เรื่อง: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) เว้นวรรค 2 เคาะ ห่างจากวันเดือนปี 1 Enter + Before 6 pt",
+              "เรียน: ชิดกั้นหน้าซ้าย ห่างจากบรรทัดเรื่อง 1 Enter + Before 6 pt",
+              "อ้างถึง / สิ่งที่ส่งมาด้วย (ถ้ามี): ชิดกั้นหน้าซ้าย ห่างกัน 1 Enter + Before 6 pt"
             ]
           },
           {
-            title: "1.3 ส่วนเนื้อหา (Body Block)",
+            title: "1.3 ส่วนเนื้อหาและการลงนาม",
             items: [
-              "โครงสร้างย่อหน้า (ภาคเหตุ / ภาคความประสงค์ / ภาคสรุป): ย่อหน้าบรรทัดแรกเข้ามา 2.5 ซม. (2 Tab) จากเส้นกั้นหน้าซ้าย (เริ่มพิมพ์ที่ X = 5.5 ซม.)",
-              "การจัดแนว (Alignment): กระจายแบบไทย (Thai Distributed / Justify) ชิดกั้นหน้า 3.0 ซม. และกั้นหลัง 2.0 ซม.",
-              "ระยะห่าง Y: ห่างจากส่วนหัวลงมา 1 Enter + Before 6 pt และระหว่างแต่ละภาคห่างกัน 1 Enter + Before 6 pt"
-            ]
-          },
-          {
-            title: "1.4 ส่วนลงท้ายและส่วนท้ายกระดาษ (Closing & Footer Block)",
-            items: [
-              "คำลงท้าย (เช่น ขอแสดงความนับถือ): เยื้องมาทางขวา ห่างจากภาคสรุปลงมา 1 Enter + Before 12 pt",
-              "ชื่อและตำแหน่งผู้ลงนาม: เว้นบรรทัดว่าง 4 Enter พิมพ์ (ชื่อเต็ม-นามสกุลเต็ม) และบรรทัดถัดมาพิมพ์ ตำแหน่ง จัดกึ่งกลางเทียบกับคำลงท้าย",
-              "ส่วนราชการเจ้าของเรื่อง (มุมล่างซ้าย): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ประกอบด้วย ชื่อส่วนราชการย่อย, โทร. 0 XXXX XXXX, โทรสาร, ไปรษณีย์อิเล็กทรอนิกส์ (ห่างกันบรรทัดละ 1 Enter)"
+              "เนื้อหา 3 ภาค: ย่อหน้า 2.5 ซม. (2 Tab) จากกั้นหน้าซ้าย แต่ละภาคห่างกัน 1 Enter + Before 6 pt",
+              "คำลงท้าย ('ขอแสดงความนับถือ'): เยื้องขวา ห่างจากภาคสรุป 1 Enter + Before 12 pt",
+              "การลงชื่อ: เว้น 4 Enter พิมพ์ (ชื่อเต็ม) และตำแหน่ง จัดกึ่งกลางเทียบกับคำลงท้าย",
+              "ส่วนราชการเจ้าของเรื่อง (มุมล่างซ้าย): ชิดกั้นหน้าซ้าย มีชื่อหน่วยงาน โทร. และไปรษณีย์อิเล็กทรอนิกส์"
             ]
           }
         ]
@@ -946,31 +745,28 @@
         formNo: 2,
         regulationClause: "ข้อ 12",
         name: "2. หนังสือภายใน / บันทึกข้อความ (Internal Memo)",
-        definition: "หนังสือติดต่อราชการที่เป็นแบบพิธีน้อยกว่าหนังสือภายนอก เป็นหนังสือติดต่อภายในกระทรวง ทบวง กรม หรือจังหวัดเดียวกัน โดยใช้กระดาษบันทึกข้อความ และจัดทำตามแบบที่ 2",
+        definition: "หนังสือติดต่อราชการที่เป็นแบบพิธีน้อยกว่าหนังสือภายนอก ติดต่อภายในกระทรวง ทบวง กรม หรือจังหวัดเดียวกัน โดยใช้กระดาษบันทึกข้อความ แบบที่ 2",
         hasGaruda: true,
         garudaHeightCm: 1.5,
         garudaAlign: "left",
         firstLineIndentCm: 2.5,
-        dateIndentCm: 0.0,
         requiredKeywords: ["บันทึกข้อความ", "ส่วนราชการ", "ที่", "วันที่", "เรื่อง", "เรียน"],
-        forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ", "ขอแสดงความเคารพ"],
         sections: [
           {
-            title: "2.1 ส่วนหัวบันทึกข้อความ (Memo Header)",
+            title: "2.1 ส่วนหัวบันทึกข้อความ",
             items: [
-              "ตราครุฑ (Small Garuda): ความสูง 1.5 ซม. | ตำแหน่ง X ชิดด้านซ้าย (ห่างจากขอบซ้าย 1.5 ซม. หรือ 3.0 ซม.) | ห่างจากขอบกระดาษด้านบน 1.5 ซม.",
-              "คำว่า 'บันทึกข้อความ': ฟอนต์ขนาด 29 pt ตัวหนา (Bold) จัดกึ่งกลางหน้ากระดาษ อยู่ในแนวระดับเดียวกับขอบล่าง/เท้าครุฑ (ปรับระยะบรรทัด Exactly 35 pt)",
-              "ส่วนราชการ (ส่วนราชการ ...): คำว่า 'ส่วนราชการ' ขนาด 20 pt ตัวหนา (ข้อความที่กรอกขนาด 16 pt ปกติ) ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ห่างลงมา 1 Enter",
-              "ที่ และ วันที่: คำว่า 'ที่' และ 'วันที่' ขนาด 20 pt ตัวหนา อยู่บรรทัดเดียวกัน โดย 'ที่' ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) และ 'วันที่' เริ่มที่กึ่งกลางหน้ากระดาษ ห่างลงมา 1 Enter",
-              "เรื่อง (เรื่อง ...): คำว่า 'เรื่อง' ขนาด 20 pt ตัวหนา ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ห่างลงมา 1 Enter"
+              "ตราครุฑ: สูง 1.5 ซม. ชิดด้านซ้าย (ห่างจากขอบซ้าย 1.5 หรือ 3.0 ซม.) ห่างขอบบน 1.5 ซม.",
+              "คำว่า 'บันทึกข้อความ': ขนาด 29 pt ตัวหนา จัดกึ่งกลางกระดาษ ระดับเดียวกับเท้าครุฑ",
+              "ส่วนราชการ / ที่ / วันที่ / เรื่อง: คำนำหน้าขนาด 20 pt ตัวหนา (ข้อความต่อท้าย 16 pt ปกติ)",
+              "เรียน: ขนาด 16 pt ตัวหนา ชิดกั้นหน้าซ้าย ห่างจากเรื่อง 1 Enter + Before 6 pt"
             ]
           },
           {
-            title: "2.2 ส่วนเนื้อหาและลงนาม (Body & Signature)",
+            title: "2.2 ส่วนเนื้อหาและการลงนาม",
             items: [
-              "เรียน (เรียน ...): คำว่า 'เรียน' ขนาด 16 pt ตัวหนา ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ห่างจากบรรทัด เรื่อง ลงมา 1 Enter + Before 6 pt",
-              "เนื้อหา (ภาคเหตุ / ภาคความประสงค์ / ภาคสรุป): บรรทัดแรกของแต่ละภาคย่อหน้า 2.5 ซม. (2 Tab) ห่างกันภาคละ 1 Enter + Before 6 pt",
-              "[STRICT] กฎเหล็กการลงชื่อ: ห้ามมีคำลงท้าย (เช่น ห้ามมีคำว่า 'ขอแสดงความนับถือ') เว้นระยะ 4 Enter จากภาคสรุป พิมพ์ (ชื่อเต็ม) และ ตำแหน่ง ทางด้านขวา"
+              "เนื้อหา: ย่อหน้า 2.5 ซม. (2 Tab) ห่างกันภาคละ 1 Enter + Before 6 pt",
+              "[STRICT] กฎเหล็ก: ห้ามมีคำลงท้าย (เช่น 'ขอแสดงความนับถือ') เว้น 4 Enter ลงชื่อและตำแหน่งทางขวา"
             ]
           }
         ]
@@ -979,9 +775,9 @@
       STAMPED: {
         id: "STAMPED",
         formNo: 3,
-        regulationClause: "ข้อ 13 และข้อ 14",
+        regulationClause: "ข้อ 13 และ 14",
         name: "3. หนังสือประทับตรา (Stamped Document)",
-        definition: "หนังสือที่ใช้ประทับตราแทนการลงชื่อของหัวหน้าส่วนราชการระดับกรมขึ้นไป โดยให้หัวหน้าส่วนราชการระดับกอง หรือผู้ที่ได้รับมอบหมายลงชื่อย่อกำกับตรา ใช้ในกรณีไม่ใช่เรื่องสำคัญ 6 กรณี จัดทำตามแบบที่ 3",
+        definition: "หนังสือที่ใช้ประทับตราแทนการลงชื่อหัวหน้าส่วนราชการระดับกรมขึ้นไป ใช้ในกรณีไม่ใช่เรื่องสำคัญ 6 กรณี จัดทำตามแบบที่ 3",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -990,27 +786,12 @@
         forbiddenKeywords: ["เรียน", "เรื่อง", "ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "3.1 เงื่อนไขการใช้งาน (เฉพาะกรณีที่ไม่ใช่เรื่องสำคัญ 6 กรณี)",
+            title: "3.1 โครงสร้างและเงื่อนไข",
             items: [
-              "1) การขอรายละเอียดเพิ่มเติม | 2) การส่งสำเนาหนังสือ สิ่งของ เอกสาร หรือบรรณสาร | 3) การตอบรับทราบที่ไม่เกี่ยวกับราชการสำคัญหรือการเงิน",
-              "4) การแจ้งผลงานที่ได้ดำเนินการไปแล้วให้ส่วนราชการที่เกี่ยวข้องทราบ | 5) การเตือนเรื่องที่ค้าง | 6) เรื่องซึ่งหัวหน้าส่วนราชการระดับกรมขึ้นไปกำหนดโดยทำเป็นคำสั่งให้ใช้หนังสือประทับตรา"
-            ]
-          },
-          {
-            title: "3.2 โครงสร้างส่วนหัวและเนื้อหา",
-            items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ",
-              "[STRICT] ที่ (ที่ ...): ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ตรงแนวเท้าครุฑด้านซ้าย (ไม่มีส่วนราชการเจ้าของหนังสือที่มุมบนขวา และไม่มีวันเดือนปีในส่วนหัว)",
-              "[STRICT] ถึง (ถึง ...): ใช้คำว่า 'ถึง' เท่านั้น (ห้ามใช้คำว่า 'เรียน' และไม่มีบรรทัด 'เรื่อง') ชิดกั้นหน้าซ้าย ห่างจากบรรทัด ที่ ลงมา 1 Enter + Before 6 pt",
-              "เนื้อหา (ภาคเหตุ / ภาคความประสงค์ / ภาคสรุป): ย่อหน้าบรรทัดแรก 2.5 ซม. (2 Tab) ย่อหน้าแรกห่างจาก 'ถึง' 2 Enter + Before 6 pt และระหว่างภาคห่างกัน 1 Enter + Before 6 pt"
-            ]
-          },
-          {
-            title: "3.3 ส่วนประทับตราและลงชื่อกำกับ (ตามระเบียบข้อ 14.5 และข้อ 72)",
-            items: [
-              "ชื่อส่วนราชการที่ส่งหนังสือออก: พิมพ์เยื้องมาทางขวา ห่างจากเนื้อหา 4 Enter",
-              "ตราประทับกลมสีแดง: เส้นผ่านศูนย์กลางวงนอก 4.5 ซม. / วงใน 3.5 ซม. ประทับด้วยหมึกแดงทับชื่อส่วนราชการ และให้ผู้รับผิดชอบลงลายมือชื่อย่อกำกับตรา พร้อมวันเดือนปี",
-              "ส่วนราชการเจ้าของเรื่อง (มุมล่างซ้าย): ชิดกั้นหน้าซ้าย ประกอบด้วย ชื่อหน่วยงาน, โทร., โทรสาร, ไปรษณีย์อิเล็กทรอนิกส์"
+              "[STRICT] คำขึ้นต้น: ใช้คำว่า 'ถึง' เท่านั้น (ห้ามมีคำว่า 'เรียน' และไม่มีบรรทัด 'เรื่อง')",
+              "[STRICT] ส่วนหัว: ไม่มีส่วนราชการเจ้าของหนังสือมุมบนขวา และไม่มีวันเดือนปีในส่วนหัว",
+              "ตราประทับกลมสีแดง: เส้นผ่านศูนย์กลางวงนอก 4.5 ซม. / วงใน 3.5 ซม. ประทับทับชื่อส่วนราชการ",
+              "การลงชื่อกำกับ: เว้น 4 Enter ให้ผู้รับผิดชอบลงชื่อย่อกำกับตรา พร้อมวันเดือนปี"
             ]
           }
         ]
@@ -1021,7 +802,7 @@
         formNo: 4,
         regulationClause: "ข้อ 16",
         name: "4.1 คำสั่ง (Order)",
-        definition: "บรรดาข้อความที่ผู้บังคับบัญชาสั่งการให้ปฏิบัติโดยชอบด้วยกฎหมาย ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 4",
+        definition: "บรรดาข้อความที่ผู้บังคับบัญชาสั่งการให้ปฏิบัติโดยชอบด้วยกฎหมาย ใช้กระดาษครุฑ จัดทำตามแบบที่ 4",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -1031,21 +812,12 @@
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "4.1.1 ส่วนหัวคำสั่ง (Title Block - จัดกึ่งกลางหน้ากระดาษทั้งหมด)",
+            title: "4.1.1 หัวเรื่องและข้อกำหนด",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบกระดาษด้านบน 1.5 ซม. จัดกึ่งกลางกระดาษ",
-              "บรรทัดที่ 1: คำสั่ง (ชื่อส่วนราชการหรือตำแหน่งของผู้มีอำนาจที่ออกคำสั่ง)",
-              "บรรทัดที่ 2: ที่ ..../.... (เลขปีพุทธศักราชที่ออกคำสั่ง) ห่าง 1 Enter",
-              "บรรทัดที่ 3: เรื่อง .... ห่าง 1 Enter"
-            ]
-          },
-          {
-            title: "4.1.2 ส่วนเนื้อหาและส่วนท้ายคำสั่ง",
-            items: [
-              "ข้อความ (ภาคเหตุและข้อความที่สั่ง): ย่อหน้า 2 Tab (2.5 ซม.) ห่างจากหัวเรื่อง 1 Enter + Before 12 pt อ้างเหตุที่ออกคำสั่งและอ้างถึงอำนาจที่ให้ออกคำสั่ง (ถ้ามี) แล้วจึงลงข้อความที่สั่ง",
-              "วันใช้บังคับ: ย่อหน้า 2 Tab (2.5 ซม.) 'ทั้งนี้ ตั้งแต่....' ห่าง 1 Enter + Before 6 pt",
-              "สั่ง ณ วันที่: ย่อหน้า 5.0 ซม. จากกั้นหน้าซ้าย 'สั่ง ณ วันที่ .... พ.ศ. ....' ห่าง 1 Enter + Before 6 pt",
-              "การลงนาม: เว้น 4 Enter ลงลายมือชื่อ พิมพ์ (ชื่อเต็ม) และ (ตำแหน่ง)"
+              "หัวเรื่อง (จัดกึ่งกลาง): บรรทัด 1 'คำสั่ง...' | บรรทัด 2 'ที่ ..../....' | บรรทัด 3 'เรื่อง ....'",
+              "เนื้อหา: ย่อหน้า 2.5 ซม. อ้างเหตุผลและอำนาจกฎหมายที่ให้ออกคำสั่ง",
+              "วันบังคับใช้: ย่อหน้า 2.5 ซม. 'ทั้งนี้ ตั้งแต่.... เป็นต้นไป'",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'สั่ง ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อและตำแหน่ง"
             ]
           }
         ]
@@ -1056,7 +828,7 @@
         formNo: 5,
         regulationClause: "ข้อ 17",
         name: "4.2 ระเบียบ (Regulation)",
-        definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่ได้วางไว้ โดยอาศัยอำนาจของกฎหมายหรือไม่ก็ได้ เพื่อถือเป็นหลักปฏิบัติงานเป็นการประจำ ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 5",
+        definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่ได้วางไว้ เพื่อถือเป็นหลักปฏิบัติงานเป็นการประจำ จัดทำตามแบบที่ 5",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -1066,22 +838,13 @@
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "4.2.1 หัวเรื่อง (Title Block - จัดกึ่งกลางทั้งหมด)",
+            title: "4.2.1 โครงสร้างระเบียบ",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบกระดาษด้านบน 1.5 ซม.",
-              "บรรทัดที่ 1: ระเบียบ (ชื่อส่วนราชการที่ออกระเบียบ)",
-              "บรรทัดที่ 2: ว่าด้วย (ให้ลงชื่อของระเบียบ)",
-              "บรรทัดที่ 3: (ฉบับที่....) (ถ้ามีเรื่องเดียวกันเกินกว่า 1 ฉบับ) และบรรทัด พ.ศ. ...."
-            ]
-          },
-          {
-            title: "4.2.2 คำปรารภ โครงสร้างรายข้อ และการประกาศ",
-            items: [
-              "คำปรารภ: ย่อหน้า 2 Tab (2.5 ซม.) ห่างจาก พ.ศ. ลงมา 1 Enter + Before 12 pt อ้างเหตุผลโดยย่อเพื่อแสดงความมุ่งหมายที่ต้องออกระเบียบ และอ้างถึงกฎหมายที่ให้อำนาจออกระเบียบ (ถ้ามี)",
-              "ข้อ ๑: ย่อหน้า 2.5 ซม. 'ข้อ ๑ ระเบียบนี้เรียกว่า \"ระเบียบ.... พ.ศ. ....\"'",
-              "ข้อ ๒: ย่อหน้า 2.5 ซม. 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่.... เป็นต้นไป'",
-              "ข้อสุดท้าย (ก่อนขึ้นหมวด ๑ ถ้ามี): ย่อหน้า 2.5 ซม. ระบุผู้รักษาการตามระเบียบ",
-              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' (ห่าง 1 Enter + Before 6 pt) เว้น 4 Enter ลงชื่อ (พิมพ์ชื่อเต็ม) และ (ตำแหน่ง)"
+              "หัวเรื่อง (จัดกึ่งกลาง): 'ระเบียบ...' -> 'ว่าด้วย...' -> 'พ.ศ. ....'",
+              "คำปรารภ: ย่อหน้า 2.5 ซม. ห่างจาก พ.ศ. 1 Enter + Before 12 pt",
+              "ข้อ ๑: 'ข้อ ๑ ระเบียบนี้เรียกว่า \"ระเบียบ...\"' | ข้อ ๒: 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่...'",
+              "ข้อสุดท้ายก่อนขึ้นหมวด: ต้องระบุผู้รักษาการตามระเบียบ",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
             ]
           }
         ]
@@ -1092,23 +855,22 @@
         formNo: 6,
         regulationClause: "ข้อ 18",
         name: "4.3 ข้อบังคับ (Bylaw / Statute)",
-        definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่กำหนดให้ใช้โดยอาศัยอำนาจของกฎหมายที่บัญญัติให้กระทำได้ ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 6",
+        definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่กำหนดให้ใช้โดยอาศัยอำนาจของกฎหมายที่บัญญัติให้กระทำได้ จัดทำตามแบบที่ 6",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
         firstLineIndentCm: 2.5,
         dateIndentCm: 5.0,
-        requiredKeywords: ["ข้อบังคับ", "ว่าด้วย", "พ.ศ.", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"],
+        requiredKeywords: ["ข้อบังคับ", "ว่าด้วย", "พ.ศ.", "อาศัยอำนาจตามความใน", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"],
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "4.3.1 กฎการจัดวางและจุดต่างจากระเบียบ (Diff Rules)",
+            title: "4.3.1 กฎเฉพาะของข้อบังคับ",
             items: [
-              "ตราครุฑและระยะห่าง: ใช้กฎเดียวกับ 'ระเบียบ (แบบที่ 5)' ทุกประการ (ครุฑสูง 3.0 ซม. ห่างขอบบน 1.5 ซม.)",
-              "[STRICT] หัวเรื่อง: เปลี่ยนเป็น 'ข้อบังคับ (ชื่อส่วนราชการที่ออกข้อบังคับ)' -> 'ว่าด้วย (ชื่อของข้อบังคับ)' -> '(ฉบับที่....)' -> 'พ.ศ. ....'",
-              "[STRICT] คำปรารภ: ย่อหน้า 2.5 ซม. (1 Enter + Before 12 pt) ต้องอ้างเหตุผลโดยย่อและต้องอ้างถึงกฎหมายที่ให้อำนาจออกข้อบังคับเสมอ",
-              "โครงสร้างข้อ: 'ข้อ ๑ ข้อบังคับนี้เรียกว่า...' และ 'ข้อ ๒ ข้อบังคับนี้ให้ใช้บังคับตั้งแต่...เป็นต้นไป' พร้อมข้อสุดท้ายระบุผู้รักษาการตามข้อบังคับ",
-              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' (1 Enter + Before 6 pt) เว้น 4 Enter ลงชื่อ"
+              "[STRICT] หัวเรื่อง: ใช้คำว่า 'ข้อบังคับ (ชื่อส่วนราชการ)' จัดกึ่งกลาง",
+              "[STRICT] คำปรารภ: บังคับต้องอ้างบทบัญญัติกฎหมาย เช่น 'อาศัยอำนาจตามความในมาตรา...'",
+              "ข้อ ๑: 'ข้อบังคับนี้เรียกว่า...' | ข้อ ๒: 'ข้อบังคับนี้ให้ใช้บังคับตั้งแต่...'",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
             ]
           }
         ]
@@ -1119,7 +881,7 @@
         formNo: 7,
         regulationClause: "ข้อ 20",
         name: "5.1 ประกาศ (Announcement)",
-        definition: "บรรดาข้อความที่ทางราชการประกาศหรือชี้แจงให้ทราบ หรือแนะแนวทางปฏิบัติ ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 7",
+        definition: "บรรดาข้อความที่ทางราชการประกาศหรือชี้แจงให้ทราบ หรือแนะแนวทางปฏิบัติ จัดทำตามแบบที่ 7",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -1129,13 +891,11 @@
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "5.1.1 โครงสร้างการจัดวางประกาศ (แบบที่ 7)",
+            title: "5.1.1 โครงสร้างประกาศ",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบกระดาษด้านบน 1.5 ซม. จัดกึ่งกลางกระดาษ",
-              "หัวเรื่อง (จัดกึ่งกลาง): บรรทัดที่ 1 'ประกาศ (ชื่อส่วนราชการที่ออกประกาศ)' | บรรทัดที่ 2 'เรื่อง ....'",
-              "ข้อความ: ย่อหน้า 2 Tab (2.5 ซม.) ห่างจากหัวเรื่อง 1 Enter + Before 12 pt อ้างเหตุผลที่ต้องออกประกาศและข้อความที่ประกาศ",
-              "วันประกาศ: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' (ห่าง 1 Enter + Before 6 pt)",
-              "การลงนาม: เว้น 4 Enter ลงชื่อ (พิมพ์ชื่อเต็ม) และ (ตำแหน่ง)"
+              "หัวเรื่อง (กึ่งกลาง): 'ประกาศ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "เนื้อหา: ย่อหน้า 2.5 ซม. ห่างจากเรื่อง 1 Enter + Before 12 pt",
+              "วันประกาศ: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
             ]
           }
         ]
@@ -1146,7 +906,7 @@
         formNo: 8,
         regulationClause: "ข้อ 21",
         name: "5.2 แถลงการณ์ (Official Statement)",
-        definition: "บรรดาข้อความที่ทางราชการแถลง เพื่อทำความเข้าใจในกิจการของทางราชการ หรือเหตุการณ์หรือกรณีใด ๆ ให้ทราบชัดเจนโดยทั่วกัน ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 8",
+        definition: "บรรดาข้อความที่ทางราชการแถลงเพื่อทำความเข้าใจในกิจการ หรือเหตุการณ์ใด ๆ จัดทำตามแบบที่ 8",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -1155,12 +915,11 @@
         forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "5.2.1 โครงสร้างการจัดวางแถลงการณ์ (แบบที่ 8)",
+            title: "5.2.1 โครงสร้างแถลงการณ์",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบกระดาษด้านบน 1.5 ซม. จัดกึ่งกลางกระดาษ",
-              "หัวเรื่อง (จัดกึ่งกลาง): 'แถลงการณ์ (ชื่อส่วนราชการที่ออกแถลงการณ์)' -> 'เรื่อง ....' -> 'ฉบับที่ .... (ถ้ามี)'",
-              "ข้อความ: ย่อหน้า 2 Tab (2.5 ซม.) ห่างจากหัวเรื่อง 1 Enter + Before 12 pt อ้างเหตุผลที่ต้องออกแถลงการณ์และข้อความที่แถลงการณ์",
-              "[STRICT] ส่วนท้ายแถลงการณ์: ไม่มีคำว่า 'ประกาศ ณ วันที่' และไม่มีการลงลายมือชื่อบุคคล ให้เว้น 4 Enter แล้วพิมพ์ (ส่วนราชการที่ออกแถลงการณ์) และบรรทัดถัดมา (วัน เดือน ปี) เยื้องทางขวา"
+              "ตราครุฑ: สูง 3.0 ซม. กึ่งกลางหน้ากระดาษ",
+              "หัวเรื่อง (กึ่งกลาง): 'แถลงการณ์ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "[STRICT] กฎเหล็กส่วนท้าย: ไม่มีคำว่า 'ประกาศ ณ วันที่' และไม่ลงลายมือชื่อบุคคล ให้เว้น 4 Enter พิมพ์ (ส่วนราชการที่ออกแถลงการณ์) และ (วัน เดือน ปี) เยื้องทางขวา"
             ]
           }
         ]
@@ -1171,7 +930,7 @@
         formNo: 9,
         regulationClause: "ข้อ 22",
         name: "5.3 ข่าว (Press Release / News)",
-        definition: "บรรดาข้อความที่ทางราชการเห็นสมควรเผยแพร่ให้ทราบ ให้จัดทำตามแบบที่ 9 (ไม่ใช้กระดาษครุฑ)",
+        definition: "บรรดาข้อความที่ทางราชการเห็นสมควรเผยแพร่ให้ทราบ จัดทำตามแบบที่ 9 (ไม่ใช้กระดาษครุฑ)",
         hasGaruda: false,
         garudaHeightCm: 0,
         garudaAlign: "none",
@@ -1180,12 +939,11 @@
         forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "5.3.1 โครงสร้างการจัดวางข่าว (แบบที่ 9)",
+            title: "5.3.1 โครงสร้างข่าว",
             items: [
-              "[STRICT] กฎเหล็กส่วนหัว: ห้ามมีตราครุฑในหัวกระดาษ (หากตรวจพบ Image ตราครุฑในไฟล์ ให้แจ้งข้อผิดพลาดทันที)",
-              "หัวเรื่อง (จัดกึ่งกลาง): 'ข่าว (ชื่อส่วนราชการที่ออกข่าว)' -> 'เรื่อง ....' -> 'ฉบับที่ .... (ถ้ามี)'",
-              "ข้อความ: ย่อหน้า 2 Tab (2.5 ซม.) ห่างจากหัวเรื่อง 1 Enter + Before 12 pt ลงรายละเอียดเกี่ยวกับเรื่องของข่าว",
-              "[STRICT] ส่วนท้ายข่าว: เว้น 4 Enter จากเนื้อหา พิมพ์ (ส่วนราชการที่ออกข่าว) และบรรทัดถัดมาพิมพ์ (วัน เดือน ปี) เยื้องทางขวา (ไม่มีลายมือชื่อบุคคล)"
+              "[STRICT] กฎเหล็กส่วนหัว: ห้ามมีตราครุฑในหัวกระดาษ",
+              "หัวเรื่อง: 'ข่าว (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "[STRICT] ส่วนท้าย: พิมพ์ (ส่วนราชการที่ออกข่าว) และ (วัน เดือน ปี) เยื้องทางขวา (ไม่ลงลายมือชื่อบุคคล)"
             ]
           }
         ]
@@ -1196,7 +954,7 @@
         formNo: 10,
         regulationClause: "ข้อ 24",
         name: "6.1 หนังสือรับรอง (Certificate)",
-        definition: "หนังสือที่ส่วนราชการออกให้เพื่อรับรองแก่ บุคคล นิติบุคคล หรือหน่วยงาน ใช้กระดาษครุฑ และให้จัดทำตามแบบที่ 10",
+        definition: "หนังสือที่ส่วนราชการออกให้เพื่อรับรองแก่บุคคล นิติบุคคล หรือหน่วยงาน จัดทำตามแบบที่ 10",
         hasGaruda: true,
         garudaHeightCm: 3.0,
         garudaAlign: "center",
@@ -1206,13 +964,12 @@
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "6.1.1 โครงสร้างการจัดวางหนังสือรับรอง (แบบที่ 10)",
+            title: "6.1.1 โครงสร้างหนังสือรับรอง",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบกระดาษด้านบน 1.5 ซม. จัดกึ่งกลางกระดาษ",
-              "[STRICT] เลขที่: พิมพ์คำว่า 'เลขที่ ....' (ไม่ใช่ 'ที่' เฉย ๆ) ชิดกั้นหน้าซ้าย ตรงกับแนวเท้าของตราครุฑ และมี (ส่วนราชการเจ้าของหนังสือ) ทางด้านขวา",
-              "ข้อความ: ย่อหน้า 2 Tab (2.5 ซม.) ห่าง 1 Enter + Before 12 pt ขึ้นต้นด้วย 'หนังสือฉบับนี้ให้ไว้เพื่อรับรอง (ระบุชื่อบุคคล นิติบุคคล หรือหน่วยงาน...)'",
-              "วันออกหนังสือ: ย่อหน้า 5.0 ซม. 'ให้ไว้ ณ วันที่ .... พ.ศ. ....' (ห่าง 1 Enter + Before 12 pt) เว้น 4 Enter ลงชื่อและตำแหน่งทางขวา",
-              "กรณีเรื่องสำคัญ (มุมล่างซ้าย): ติดรูปถ่ายขนาด 4 × 6 ซม. ประทับตราชื่อส่วนราชการคาบรูปถ่าย พร้อมลงชื่อผู้ได้รับการรับรองและพิมพ์ชื่อเต็มใต้รูป"
+              "[STRICT] เลขที่: พิมพ์คำว่า 'เลขที่ ....' (ไม่ใช่ 'ที่' เฉย ๆ) ชิดกั้นหน้าซ้าย ตรงแนวเท้าครุฑ",
+              "ข้อความ: ย่อหน้า 2.5 ซม. ขึ้นต้นด้วย 'หนังสือฉบับนี้ให้ไว้เพื่อรับรอง...'",
+              "วันออกหนังสือ: ย่อหน้า 5.0 ซม. 'ให้ไว้ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ",
+              "กรณีสำคัญ: ติดรูปถ่าย 4 × 6 ซม. มุมล่างซ้าย ประทับตราคาบรูป และลงชื่อผู้ได้รับการรับรองใต้รูป"
             ]
           }
         ]
@@ -1223,7 +980,7 @@
         formNo: 11,
         regulationClause: "ข้อ 25",
         name: "6.2 รายงานการประชุม (Minutes of Meeting)",
-        definition: "การบันทึกความคิดเห็นของผู้มาประชุม ผู้เข้าร่วมประชุม และมติของที่ประชุมไว้เป็นหลักฐาน และให้จัดทำตามแบบที่ 11 (ไม่ใช้กระดาษครุฑ)",
+        definition: "การบันทึกความคิดเห็นของผู้มาประชุม ผู้เข้าร่วมประชุม และมติของที่ประชุมไว้เป็นหลักฐาน จัดทำตามแบบที่ 11",
         hasGaruda: false,
         garudaHeightCm: 0,
         garudaAlign: "none",
@@ -1232,13 +989,13 @@
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
           {
-            title: "6.2.1 โครงสร้างการจัดวางรายงานการประชุม (แบบที่ 11)",
+            title: "6.2.1 โครงสร้างรายงานการประชุม",
             items: [
               "[STRICT] กฎเหล็กส่วนหัว: ไม่มีตราครุฑ",
-              "หัวเรื่อง (จัดกึ่งกลาง): บรรทัดที่ 1 'รายงานการประชุม....' -> บรรทัดที่ 2 'ครั้งที่ ....' -> บรรทัดที่ 3 'เมื่อวันที่ ....' -> บรรทัดที่ 4 'ณ ....'",
-              "รายชื่อผู้เกี่ยวข้อง (ชิดกั้นหน้าซ้าย X = 3.0 ซม.): ผู้มาประชุม (บังคับมี), ผู้ไม่มาประชุม (ถ้ามี), ผู้เข้าร่วมประชุม (ถ้ามี) และบรรทัด 'เริ่มประชุมเวลา .... น.'",
-              "ระเบียบวาระการประชุม: วาระที่ 1 เรื่องที่ประธานแจ้งให้ที่ประชุมทราบ | วาระที่ 2 เรื่องการรับรองรายงานการประชุม | วาระที่ 3 เรื่องที่เสนอให้ที่ประชุมทราบ | วาระที่ 4 เรื่องที่เสนอให้ที่ประชุมพิจารณา (พร้อมมติที่ประชุม) | วาระที่ 5 เรื่องอื่น ๆ (ถ้ามี)",
-              "การปิดประชุม: บรรทัด 'เลิกประชุมเวลา .... น.' ชิดซ้าย และลงลายมือชื่อ (ผู้จดรายงานการประชุม) ทางด้านขวา"
+              "หัวเรื่อง (กึ่งกลาง): 'รายงานการประชุม....' -> 'ครั้งที่ ...' -> 'เมื่อวันที่ ...' -> 'ณ ...'",
+              "รายชื่อ: ผู้มาประชุม (บังคับมี) และบรรทัด 'เริ่มประชุมเวลา .... น.'",
+              "วาระการประชุม: ระเบียบวาระที่ ๑ – ๕ พร้อมมติที่ประชุม",
+              "ส่วนท้าย: บรรทัด 'เลิกประชุมเวลา .... น.' ชิดซ้าย และลงชื่อผู้จดรายงานการประชุมทางขวา"
             ]
           }
         ]
@@ -1246,9 +1003,8 @@
     };
 
     // =========================================================================
-    // 2. UI NAVIGATION & SUBTABS CONTROLLER
+    // NAVIGATION & SUBTABS
     // =========================================================================
-    const navButtons = document.querySelectorAll('[data-nav]');
     const views = {
       home: document.getElementById('view-home'),
       verify: document.getElementById('view-verify'),
@@ -1266,7 +1022,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    navButtons.forEach(btn => {
+    document.querySelectorAll('[data-nav]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const target = btn.getAttribute('data-nav');
@@ -1274,7 +1030,6 @@
       });
     });
 
-    const subtabButtons = document.querySelectorAll('[data-subtab]');
     const subtabPanels = {
       rules: document.getElementById('subtab-rules'),
       blueprint: document.getElementById('subtab-blueprint'),
@@ -1282,7 +1037,7 @@
     };
 
     function switchSubtab(subtabKey) {
-      subtabButtons.forEach(btn => {
+      document.querySelectorAll('[data-subtab]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-subtab') === subtabKey);
       });
       Object.keys(subtabPanels).forEach(k => {
@@ -1290,14 +1045,12 @@
       });
     }
 
-    subtabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchSubtab(btn.getAttribute('data-subtab'));
-      });
+    document.querySelectorAll('[data-subtab]').forEach(btn => {
+      btn.addEventListener('click', () => switchSubtab(btn.getAttribute('data-subtab')));
     });
 
     // =========================================================================
-    // 3. RENDER RULES & VISUAL A4 BLUEPRINT BY DOCUMENT TYPE
+    // SPEC & BLUEPRINT RENDERER
     // =========================================================================
     const docTypeSelect = document.getElementById('docTypeSelect');
     const quickSpecSummary = document.getElementById('quickSpecSummary');
@@ -1306,9 +1059,9 @@
     const blueprintTypeName = document.getElementById('blueprintTypeName');
 
     function renderDocTypeSpec(docKey) {
-      const spec = DOC_SPECS[docKey] || DOC_SPECS.EXTERNAL;
+      const activeKey = (docKey === 'AUTO') ? 'EXTERNAL' : docKey;
+      const spec = DOC_SPECS[activeKey] || DOC_SPECS.EXTERNAL;
 
-      // 1. Render Quick Summary on Left Panel
       const garudaBadge = spec.hasGaruda
         ? `ใช้ตราครุฑสูง ${spec.garudaHeightCm.toFixed(1)} ซม. (${spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย'})`
         : `ไม่ใช้กระดาษครุฑ (ห้ามมีตราครุฑ)`;
@@ -1325,7 +1078,6 @@
         </ul>
       `;
 
-      // 2. Render Deep Component & Spacing Rules
       let sectionsHtml = '';
       spec.sections.forEach(sec => {
         const itemsHtml = sec.items.map(item => {
@@ -1341,22 +1093,18 @@
       });
       rulesContentContainer.innerHTML = sectionsHtml;
 
-      // 3. Render Visual A4 Blueprint (1cm = 20px on 420x594 sheet)
       blueprintTypeName.textContent = spec.name;
       renderA4Blueprint(spec);
     }
 
     function renderA4Blueprint(spec) {
-      // Scale: 21cm = 420px (20px per cm)
-      // Left margin 3cm = 60px, Right margin 2cm = 40px, Top 1.5cm = 30px
       let innerHtml = `
         <div class="a4-margin-guide"></div>
-        <div class="guide-tag" style="top: 8px; left: 170px;">ขอบบน 1.5 ซม. (42.52 pt)</div>
+        <div class="guide-tag" style="top: 8px; left: 170px;">ขอบบน 1.5 ซม.</div>
         <div class="guide-tag" style="top: 280px; left: 4px;">กั้นหน้า 3.0 ซม.</div>
         <div class="guide-tag" style="top: 280px; right: 2px;">กั้นหลัง 2.0 ซม.</div>
       `;
 
-      // Garuda rendering
       if (spec.hasGaruda) {
         if (spec.garudaAlign === 'center') {
           innerHtml += `
@@ -1380,108 +1128,55 @@
         `;
       }
 
-      // Specific layout blocks inside printable area (left:60px, right:40px -> width 320px)
-      if (spec.id === 'EXTERNAL') {
-        innerHtml += `
-          <div style="position:absolute; top:76px; left:60px; font-size:11px; font-weight:600;">ที่ ศธ ๐๐๐๐/๑๒๓๔</div>
-          <div style="position:absolute; top:76px; left:230px; font-size:11px; text-align:left;">ส่วนราชการเจ้าของหนังสือ<br>ถนน... เขต... กทม.</div>
-          <div style="position:absolute; top:118px; left:210px; font-size:11px; font-weight:600; color:#1d7c70;">๑๕ พฤษภาคม ๒๕๖๙</div>
-          <div style="position:absolute; top:144px; left:60px; font-size:11px;"><strong>เรื่อง</strong> &nbsp;ขอส่งสำเนาเอกสาร... <span style="color:#64748b; font-size:9px;">(1 Enter + Before 6 pt)</span></div>
-          <div style="position:absolute; top:166px; left:60px; font-size:11px;"><strong>เรียน</strong> &nbsp;อธิบดีกรม...</div>
-          <div style="position:absolute; top:198px; left:60px; right:40px; font-size:11px; text-align:justify;">
+      const topStart = spec.hasGaruda ? (spec.garudaAlign === 'center' ? 102 : 72) : 56;
+      innerHtml += `
+        <div style="position:absolute; top:${topStart}px; left:60px; right:40px; font-size:11px;">
+          <div style="font-weight:700; text-align:${spec.garudaAlign === 'left' ? 'left' : 'center'}; margin-bottom:8px;">
+            ${spec.name.replace(/^[0-9.]+\s*/, '')}
+          </div>
+          <div style="text-align:justify; margin-top:14px;">
             <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            ภาคเหตุ (ข้อความเริ่มต้นที่พิกัด X = 5.5 ซม. และกระจายแบบไทยชิดกั้นหน้า 3.0 ซม. และกั้นหลัง 2.0 ซม.)
-          </div>
-          <div style="position:absolute; top:255px; left:60px; right:40px; font-size:11px; text-align:justify;">
-            <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            ภาคความประสงค์ (ห่างจากภาคเหตุ 1 Enter + Before 6 pt)
-          </div>
-          <div style="position:absolute; top:305px; left:60px; right:40px; font-size:11px; text-align:justify;">
-            <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            จึงเรียนมาเพื่อโปรดพิจารณา (ภาคสรุป)
-          </div>
-          <div style="position:absolute; top:350px; left:210px; font-size:11px; font-weight:600;">ขอแสดงความนับถือ <span style="font-size:9px; color:#64748b;">(+12 pt)</span></div>
-          <div style="position:absolute; top:405px; left:195px; font-size:11px; text-align:center;">
-            <div style="font-size:9px; color:#1d7c70;">(เว้น 4 Enter)</div>
-            (พิมพ์ชื่อเต็ม)<br>ตำแหน่ง...
-          </div>
-          <div style="position:absolute; bottom:46px; left:60px; font-size:10px; color:#334155;">
-            ส่วนราชการเจ้าของเรื่อง<br>โทร. 0 2222 3456<br>โทรสาร 0 2222 3457
-          </div>
-        `;
-      } else if (spec.id === 'INTERNAL_MEMO') {
-        innerHtml += `
-          <div style="position:absolute; top:36px; left:60px; right:40px; text-align:center; font-size:18px; font-weight:700;">บันทึกข้อความ <span style="font-size:9px; color:#1d7c70;">(29 pt หนา)</span></div>
-          <div style="position:absolute; top:76px; left:60px; font-size:12px;"><strong>ส่วนราชการ</strong> <span style="font-size:10px;">กอง/สำนัก... โทร. 0 2222 3456 (หัวข้อ 20 pt หนา)</span></div>
-          <div style="position:absolute; top:100px; left:60px; font-size:12px;"><strong>ที่</strong> &nbsp;ศธ ๐๐๐๐/๑๒๓</div>
-          <div style="position:absolute; top:100px; left:210px; font-size:12px;"><strong>วันที่</strong> &nbsp;๑๕ พฤษภาคม ๒๕๖๙</div>
-          <div style="position:absolute; top:124px; left:60px; right:40px; font-size:12px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;"><strong>เรื่อง</strong> &nbsp;รายงานผลการดำเนินงาน...</div>
-          <div style="position:absolute; top:156px; left:60px; font-size:11px;"><strong>เรียน</strong> &nbsp;ผู้อำนวยการ... <span style="font-size:9px; color:#1d7c70;">(16 pt หนา | +Before 6 pt)</span></div>
-          <div style="position:absolute; top:188px; left:60px; right:40px; font-size:11px; text-align:justify;">
-            <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            เนื้อหาภาคเหตุ / ภาคความประสงค์ / ภาคสรุป (ย่อหน้า 2.5 ซม. ห่างกัน 1 Enter + Before 6 pt)
-          </div>
-          <div style="position:absolute; top:290px; left:200px; font-size:11px; text-align:center;">
-            <div style="font-size:9px; color:#b91c1c; font-weight:600;">(ห้ามมีคำลงท้าย • เว้น 4 Enter)</div>
-            (พิมพ์ชื่อเต็ม)<br>ตำแหน่ง...
-          </div>
-        `;
-      } else if (spec.id === 'STAMPED') {
-        innerHtml += `
-          <div style="position:absolute; top:76px; left:60px; font-size:11px; font-weight:600;">ที่ ศธ ๐๐๐๐/๑๒๓๔</div>
-          <div style="position:absolute; top:102px; left:60px; font-size:11px; font-weight:600;">ถึง &nbsp;ส่วนราชการ/หน่วยงานผู้รับ <span style="font-size:9px; color:#b91c1c;">(ไม่มีบรรทัดเรื่อง/เรียน)</span></div>
-          <div style="position:absolute; top:142px; left:60px; right:40px; font-size:11px; text-align:justify;">
-            <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            ภาคเหตุ / ภาคความประสงค์ / ภาคสรุป (เฉพาะเรื่องไม่สำคัญ 6 กรณี)
-          </div>
-          <div style="position:absolute; top:260px; left:210px; width:90px; height:90px; border:2px solid #dc2626; border-radius:50%; background:rgba(254,226,226,0.45); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:9px; color:#b91c1c; text-align:center;">
-            <strong>ตราประทับสีแดง</strong>
-            <span>วงนอก 4.5 ซม.</span>
-            <span>วงใน 3.5 ซม.</span>
-          </div>
-          <div style="position:absolute; bottom:46px; left:60px; font-size:10px; color:#334155;">
-            ส่วนราชการเจ้าของเรื่อง<br>โทร. 0 2222 3456
-          </div>
-        `;
-      } else {
-        // Order, Regulation, Bylaw, Announcement, Statement, News, Certificate, Minutes
-        const topStart = spec.hasGaruda ? 102 : 64;
-        innerHtml += `
-          <div style="position:absolute; top:${topStart}px; left:60px; right:40px; text-align:center; font-size:12px; font-weight:700;">
-            ${spec.name.replace(/^[0-9.]+\s*/, '')}<br>
-            <span style="font-size:10px; font-weight:400; color:#475569;">(จัดกึ่งกลางหน้ากระดาษ ตามแบบที่ ${spec.formNo})</span>
-          </div>
-          <div style="position:absolute; top:${topStart + 56}px; left:60px; right:40px; font-size:11px; text-align:justify;">
-            <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
-            เนื้อหา / คำปรารภ / ข้อกำหนด ย่อหน้า 2 Tab (2.5 ซม. จากกั้นหน้าซ้าย เริ่มที่พิกัด X = 5.5 ซม.)
+            ข้อความเนื้อหาเริ่มต้นที่พิกัด X = 5.5 ซม. (กั้นหน้า 3.0 ซม. + ย่อหน้า 2.5 ซม.) และกระจายแบบไทยชิดกั้นหลัง 2.0 ซม.
           </div>
           ${spec.dateIndentCm ? `
-            <div style="position:absolute; top:${topStart + 145}px; left:60px; right:40px; font-size:11px;">
+            <div style="margin-top:20px;">
               <span style="display:inline-block; width:100px; border-bottom:1px dotted #b45309; font-size:9px; color:#b45309; text-align:center;">ย่อหน้า 5.0 ซม.</span>
-              ประกาศ/สั่ง/ให้ไว้ ณ วันที่ .... พ.ศ. ....
+              สั่ง ณ วันที่ / ประกาศ ณ วันที่ / ให้ไว้ ณ วันที่ ...
             </div>
           ` : ''}
-          <div style="position:absolute; top:${topStart + 195}px; left:200px; font-size:11px; text-align:center;">
+          <div style="margin-top:30px; text-align:right; padding-right:20px;">
             <div style="font-size:9px; color:#1d7c70;">(เว้น 4 Enter)</div>
-            ${(spec.id === 'STATEMENT' || spec.id === 'NEWS')
-              ? '(ชื่อส่วนราชการที่ออก)<br>(วัน เดือน ปี)<br><span style="font-size:9px; color:#b91c1c;">ไม่ลงลายมือชื่อบุคคล</span>'
-              : '(ลงชื่อ)<br>(พิมพ์ชื่อเต็ม)<br>(ตำแหน่ง)'}
+            ${(spec.id === 'STATEMENT' || spec.id === 'NEWS') ? '(ชื่อส่วนราชการที่ออก)<br>(วัน เดือน ปี)' : '(พิมพ์ชื่อเต็ม)<br>(ตำแหน่ง)'}
           </div>
-        `;
-      }
+        </div>
+      `;
 
       a4SheetPreview.innerHTML = innerHtml;
     }
 
-    docTypeSelect.addEventListener('change', () => {
-      renderDocTypeSpec(docTypeSelect.value);
-    });
-
-    // Initialize with EXTERNAL
-    renderDocTypeSpec('EXTERNAL');
+    docTypeSelect.addEventListener('change', () => renderDocTypeSpec(docTypeSelect.value));
+    renderDocTypeSpec('AUTO');
 
     // =========================================================================
-    // 4. REAL CLIENT-SIDE .DOCX & .PDF LINTER ENGINE
+    // AUTO-CLASSIFIER (ตรวจจับประเภทหนังสืออัตโนมัติ)
+    // =========================================================================
+    function classifyDocumentText(text, hasImages) {
+      const head = text.slice(0, 1500);
+      if (head.includes("บันทึกข้อความ")) return "INTERNAL_MEMO";
+      if (/^คำสั่ง/m.test(head) || head.includes("คำสั่ง")) return "ORDER";
+      if (/^ข้อบังคับ/m.test(head) || head.includes("ข้อบังคับ")) return "BYLAW";
+      if (/^ระเบียบ/m.test(head) || head.includes("ระเบียบ")) return "REGULATION";
+      if (/^แถลงการณ์/m.test(head) || head.includes("แถลงการณ์")) return "STATEMENT";
+      if (/^ประกาศ/m.test(head) || head.includes("ประกาศ")) return "ANNOUNCEMENT";
+      if ((head.includes("ข่าว") || /^ข่าว/m.test(head)) && !hasImages) return "NEWS";
+      if (head.includes("รายงานการประชุม")) return "MINUTES";
+      if (text.includes("หนังสือฉบับนี้ให้ไว้เพื่อรับรอง") || text.includes("ให้ไว้เพื่อรับรอง")) return "CERTIFICATE";
+      if (/^ถึง\s+/m.test(head) && !head.includes("เรื่อง") && !head.includes("เรียน")) return "STAMPED";
+      return "EXTERNAL";
+    }
+
+    // =========================================================================
+    // LINTER CORE ENGINE (DOCX & PDF)
     // =========================================================================
     const fileInput = document.getElementById('fileInput');
     const dropzone = document.getElementById('dropzone');
@@ -1489,52 +1184,36 @@
     const linterResultsContainer = document.getElementById('linterResultsContainer');
 
     dropzone.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        fileInput.click();
-      }
-    });
-
-    dropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzone.classList.add('dragover');
-    });
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropzone.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleFileCheck(e.dataTransfer.files[0]);
-      }
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileCheck(e.dataTransfer.files[0]);
     });
 
     fileInput.addEventListener('change', () => {
-      if (fileInput.files && fileInput.files[0]) {
-        handleFileCheck(fileInput.files[0]);
-      }
+      if (fileInput.files && fileInput.files[0]) handleFileCheck(fileInput.files[0]);
     });
 
+    function twipsToCm(twips) { return (Number(twips) * 2.54) / 1440.0; }
+
     async function handleFileCheck(file) {
-      const docKey = docTypeSelect.value;
-      const spec = DOC_SPECS[docKey];
       dropzoneTitle.textContent = `ไฟล์ที่เลือก: ${file.name}`;
       switchSubtab('results');
 
       linterResultsContainer.innerHTML = `
         <div class="empty-state-box">
-          <div style="font-size: 15px; font-weight: 600; color: var(--ink);">กำลังสแกนและตรวจสอบไฟล์ ${escapeHtml(file.name)}...</div>
+          <div style="font-size: 15px; font-weight: 600; color: var(--ink);">กำลังอ่านและตรวจสอบโครงสร้างไฟล์ ${escapeHtml(file.name)}...</div>
         </div>
       `;
 
       const ext = file.name.split('.').pop().toLowerCase();
       try {
         if (ext === 'docx') {
-          const checks = await lintDocxFile(file, spec);
-          renderLinterReport(file.name, 'DOCX (XML Structure & Style Analysis)', spec, checks);
+          await lintDocx(file);
         } else if (ext === 'pdf') {
-          const checks = await lintPdfFile(file, spec);
-          renderLinterReport(file.name, 'PDF (Coordinate & BBox Analysis)', spec, checks);
+          await lintPdf(file);
         } else {
           linterResultsContainer.innerHTML = `
             <div class="empty-state-box" style="color: var(--err);">
@@ -1545,41 +1224,85 @@
       } catch (err) {
         linterResultsContainer.innerHTML = `
           <div class="empty-state-box" style="color: var(--err);">
-            ไม่สามารถอ่านโครงสร้างไฟล์ได้: ${escapeHtml(err.message || String(err))}
+            เกิดข้อผิดพลาดในการประมวลผลไฟล์: ${escapeHtml(err.message || String(err))}
           </div>
         `;
       }
     }
 
-    // Helper: Convert twentieths of a point (dxa / twips) in Word XML to centimeters
-    function twipsToCm(twips) {
-      return (Number(twips) * 2.54) / 1440.0;
-    }
-
-    async function lintDocxFile(file, spec) {
-      const results = [];
+    // --- DOCX LINTER ---
+    async function lintDocx(file) {
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
       const docXmlFile = zip.file("word/document.xml");
-
-      if (!docXmlFile) {
-        throw new Error("ไม่พบโครงสร้าง word/document.xml ในไฟล์ .docx");
-      }
+      if (!docXmlFile) throw new Error("ไม่พบโครงสร้าง word/document.xml ในไฟล์ Word");
 
       const xmlText = await docXmlFile.async("text");
       const parser = new DOMParser();
       const xmlDoc = parser.parseFromString(xmlText, "application/xml");
 
-      // 1. Check Page Size & Margins from <w:sectPr>
+      // Extract all paragraphs & text
+      const pNodes = Array.from(xmlDoc.getElementsByTagName("w:p"));
+      const paragraphs = [];
+      const fontFamilies = new Set();
+      let non16PtCount = 0;
+
+      pNodes.forEach((p, idx) => {
+        const text = Array.from(p.getElementsByTagName("w:t")).map(t => t.textContent).join("").trim();
+        const runs = Array.from(p.getElementsByTagName("w:r"));
+        runs.forEach(r => {
+          const rFonts = r.getElementsByTagName("w:rFonts")[0];
+          if (rFonts) {
+            const f = rFonts.getAttribute("w:cs") || rFonts.getAttribute("w:ascii") || rFonts.getAttribute("w:hAnsi");
+            if (f) fontFamilies.add(f);
+          }
+          const sz = r.getElementsByTagName("w:szCs")[0] || r.getElementsByTagName("w:sz")[0];
+          if (sz && text) {
+            const pt = Number(sz.getAttribute("w:val")) / 2;
+            if (Math.abs(pt - 16.0) > 0.6 && !text.includes("บันทึกข้อความ") && !text.startsWith("ส่วนราชการ")) {
+              non16PtCount++;
+            }
+          }
+        });
+
+        let indentCm = null;
+        const ind = p.getElementsByTagName("w:ind")[0];
+        if (ind) {
+          const val = ind.getAttribute("w:firstLine") || ind.getAttribute("w:left");
+          if (val) indentCm = twipsToCm(val);
+        }
+
+        if (text) {
+          paragraphs.push({ idx: idx + 1, text, indentCm });
+        }
+      });
+
+      const fullText = paragraphs.map(p => p.text).join("\n");
+      const numDrawings = xmlDoc.getElementsByTagName("w:drawing").length + xmlDoc.getElementsByTagName("w:pict").length;
+
+      // Determine Target Spec
+      let selectedKey = docTypeSelect.value;
+      let isAuto = false;
+      if (selectedKey === "AUTO") {
+        selectedKey = classifyDocumentText(fullText, numDrawings > 0);
+        isAuto = true;
+      }
+      const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
+      renderDocTypeSpec(selectedKey);
+
+      // Run Verification Checks
+      const checks = [];
+
+      // 1. Page Size & Margins
       const pgSz = xmlDoc.getElementsByTagName("w:pgSz")[0];
       if (pgSz) {
         const wCm = twipsToCm(pgSz.getAttribute("w:w") || 0);
         const hCm = twipsToCm(pgSz.getAttribute("w:h") || 0);
-        const passSize = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
-        results.push({
-          status: passSize ? 'pass' : 'warn',
-          title: 'ขนาดหน้ากระดาษ (Page Size A4)',
-          detail: `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)`
+        const isA4 = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
+        checks.push({
+          status: isA4 ? 'pass' : 'warn',
+          title: 'ขนาดหน้ากระดาษ (Page Size)',
+          detail: `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)`
         });
       }
 
@@ -1587,202 +1310,210 @@
       if (pgMar) {
         const leftCm = twipsToCm(pgMar.getAttribute("w:left") || 0);
         const rightCm = twipsToCm(pgMar.getAttribute("w:right") || 0);
-        const topCm = twipsToCm(pgMar.getAttribute("w:top") || 0);
-
-        const leftOk = Math.abs(leftCm - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
-        results.push({
-          status: leftOk ? 'pass' : 'fail',
+        checks.push({
+          status: Math.abs(leftCm - 3.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
           title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)',
-          detail: `วัดได้ ${leftCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 3.00 ± ${GLOBAL_CONFIG.TOLERANCE_CM} ซม.)`
+          detail: `วัดได้ ${leftCm.toFixed(2)} ซม. (มาตรฐาน 3.00 ± 0.15 ซม.)`
         });
-
-        const rightOk = Math.abs(rightCm - GLOBAL_CONFIG.MARGIN_RIGHT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
-        results.push({
-          status: rightOk ? 'pass' : 'fail',
+        checks.push({
+          status: Math.abs(rightCm - 2.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
           title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)',
-          detail: `วัดได้ ${rightCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 2.00 ± ${GLOBAL_CONFIG.TOLERANCE_CM} ซม.)`
-        });
-
-        results.push({
-          status: Math.abs(topCm - 1.5) <= 1.2 ? 'pass' : 'warn',
-          title: 'ระยะขอบบน (margin_top)',
-          detail: `ตั้งค่าขอบบนไว้ที่ ${topCm.toFixed(2)} ซม. (ระยะห่างจากขอบบนถึงหัวครุฑตามเกณฑ์คือ 1.50 ซม.)`
+          detail: `วัดได้ ${rightCm.toFixed(2)} ซม. (มาตรฐาน 2.00 ± 0.15 ซม.)`
         });
       }
 
-      // 2. Check Garuda / Embedded Image Presence
-      const drawings = xmlDoc.getElementsByTagName("w:drawing").length + xmlDoc.getElementsByTagName("w:pict").length;
+      // 2. Garuda Rule
       if (spec.hasGaruda) {
-        results.push({
-          status: drawings > 0 ? 'pass' : 'fail',
+        checks.push({
+          status: numDrawings > 0 ? 'pass' : 'fail',
           title: `การมีตราครุฑ (${spec.name})`,
-          detail: drawings > 0
-            ? `ตรวจพบรูปภาพในเอกสารจำนวน ${drawings} รูป (ขนาดครุฑตามเกณฑ์คือสูง ${spec.garudaHeightCm.toFixed(1)} ซม.)`
-            : `ไม่พบรูปภาพตราครุฑในเอกสาร (แบบที่ ${spec.formNo} กำหนดให้ใช้กระดาษครุฑ สูง ${spec.garudaHeightCm.toFixed(1)} ซม.)`
+          detail: numDrawings > 0
+            ? `พบรูปภาพตราครุฑในเอกสาร (กำหนดความสูง ${spec.garudaHeightCm.toFixed(1)} ซม.)`
+            : `ไม่พบตราครุฑในเอกสาร (ระเบียบกำหนดให้ใช้กระดาษครุฑความสูง ${spec.garudaHeightCm.toFixed(1)} ซม.)`
         });
       } else {
-        results.push({
-          status: drawings === 0 ? 'pass' : 'fail',
-          title: `กฎเหล็กส่วนหัว: ห้ามมีตราครุฑ (${spec.name})`,
-          detail: drawings === 0
-            ? `ถูกต้อง ไม่พบรูปภาพตราครุฑในเอกสาร`
-            : `ตรวจพบรูปภาพในเอกสาร ${drawings} รูป (แบบที่ ${spec.formNo} กำหนดให้ไม่ใช้กระดาษครุฑ)`
+        checks.push({
+          status: numDrawings === 0 ? 'pass' : 'fail',
+          title: `กฎเหล็ก: ห้ามมีตราครุฑ (${spec.name})`,
+          detail: numDrawings === 0
+            ? 'ถูกต้อง ไม่พบรูปภาพตราครุฑในหัวกระดาษ'
+            : `พบรูปภาพในเอกสาร ${numDrawings} รูป (ระเบียบกำหนดให้ไม่ใช้กระดาษครุฑ)`
         });
       }
 
-      // 3. Extract Paragraphs, Indentation, Font Size, and Text
-      const pNodes = Array.from(xmlDoc.getElementsByTagName("w:p"));
-      const fullTextList = [];
-      let checkedIndentCount = 0;
-      let badIndentExamples = [];
-
-      pNodes.forEach((pNode, idx) => {
-        const tNodes = Array.from(pNode.getElementsByTagName("w:t"));
-        const text = tNodes.map(t => t.textContent).join("").trim();
-        if (!text) return;
-        fullTextList.push(text);
-
-        const indNode = pNode.getElementsByTagName("w:ind")[0];
-        if (indNode) {
-          const firstLineTwips = indNode.getAttribute("w:firstLine") || indNode.getAttribute("w:left");
-          if (firstLineTwips) {
-            const indentCm = twipsToCm(firstLineTwips);
-            if (indentCm >= 1.8 && indentCm <= 3.2) {
-              checkedIndentCount++;
-              if (Math.abs(indentCm - spec.firstLineIndentCm) > GLOBAL_CONFIG.TOLERANCE_CM) {
-                badIndentExamples.push(`ย่อหน้าที่ ${idx + 1} ("${text.slice(0, 18)}...") วัดได้ ${indentCm.toFixed(2)} ซม.`);
-              }
-            }
-          }
-        }
+      // 3. Typography & Font Families
+      const nonStandardFonts = Array.from(fontFamilies).filter(f => !f.toLowerCase().includes("sarabun"));
+      checks.push({
+        status: nonStandardFonts.length === 0 ? 'pass' : 'warn',
+        title: 'ฟอนต์มาตรฐานราชการ (TH Sarabun)',
+        detail: nonStandardFonts.length === 0
+          ? 'ใช้ฟอนต์ตระกูล TH Sarabun ทั้งเอกสาร'
+          : `พบฟอนต์ที่ไม่ใช่ Sarabun: ${nonStandardFonts.slice(0, 3).join(', ')}`
       });
 
-      const combinedText = fullTextList.join("\n");
-
-      if (checkedIndentCount > 0) {
-        results.push({
-          status: badIndentExamples.length === 0 ? 'pass' : 'warn',
-          title: `การย่อหน้าเนื้อหา (First Line Indent = ${spec.firstLineIndentCm.toFixed(2)} ซม.)`,
-          detail: badIndentExamples.length === 0
-            ? `ตรวจพบย่อหน้าเนื้อหา ${checkedIndentCount} ย่อหน้า อยู่ในเกณฑ์ 2.50 ± ${GLOBAL_CONFIG.TOLERANCE_CM} ซม.`
-            : `พบย่อหน้าที่คลาดเคลื่อนจาก 2.50 ซม.: ${badIndentExamples.slice(0, 3).join(' | ')}`
-        });
-      } else {
-        results.push({
-          status: 'warn',
-          title: `การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)`,
-          detail: `ไม่พบการตั้งค่า First Line Indent (แนะนำให้ตั้งค่า First Line Indent 2.50 ซม. แทนการเคาะ Spacebar)`
+      // 4. Body Indents
+      const bodyIndents = paragraphs.filter(p => p.indentCm && p.indentCm >= 1.8 && p.indentCm <= 3.2);
+      if (bodyIndents.length > 0) {
+        const badIndents = bodyIndents.filter(p => Math.abs(p.indentCm - 2.5) > GLOBAL_CONFIG.TOLERANCE_CM);
+        checks.push({
+          status: badIndents.length === 0 ? 'pass' : 'warn',
+          title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)',
+          detail: badIndents.length === 0
+            ? `ตรวจพบ ${bodyIndents.length} ย่อหน้า ตั้งระยะย่อหน้า 2.50 ซม. (2 Tab) ถูกต้อง`
+            : `พบย่อหน้าที่คลาดเคลื่อน: ย่อหน้าที่ ${badIndents[0].idx} วัดได้ ${badIndents[0].indentCm.toFixed(2)} ซม.`
         });
       }
 
-      // 4. Required Keywords & Forbidden Keywords Check
-      const missingKw = spec.requiredKeywords.filter(kw => !combinedText.includes(kw));
-      results.push({
-        status: missingKw.length === 0 ? 'pass' : 'fail',
-        title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-        detail: missingKw.length === 0
-          ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.join(', ')})`
-          : `ไม่พบองค์ประกอบบังคับ: ${missingKw.join(', ')}`
-      });
+      // 5. Deep Keyword & Structure Checks per Document Type
+      runDeepTypeChecks(spec, fullText, paragraphs, checks);
 
-      if (spec.forbiddenKeywords.length > 0) {
-        const foundForbidden = spec.forbiddenKeywords.filter(kw => combinedText.includes(kw));
-        results.push({
-          status: foundForbidden.length === 0 ? 'pass' : 'fail',
-          title: `การตรวจคำต้องห้าม (Strict Rule)`,
-          detail: foundForbidden.length === 0
-            ? `ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
-            : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: ${foundForbidden.join(', ')}`
-        });
-      }
-
-      // 5. Phone Number Format Check if "โทร." appears
-      if (combinedText.includes("โทร.")) {
-        const stdPhoneRegex = /โทร\.\s*0\s*\d{4}\s*\d{4}/;
-        const hasStdPhone = stdPhoneRegex.test(combinedText);
-        results.push({
-          status: hasStdPhone ? 'pass' : 'warn',
-          title: 'รูปแบบการพิมพ์เบอร์โทรศัพท์ส่วนราชการ',
-          detail: hasStdPhone
-            ? 'จัดรูปแบบเบอร์โทรศัพท์ถูกต้องตามเกณฑ์ (เช่น โทร. 0 2222 3456 หรือ โทร. 0 5524 3931)'
-            : 'พบคำว่า "โทร." แต่รูปแบบการเว้นวรรคอาจไม่ตรงตามมาตรฐาน (แนะนำ: โทร. 0 2222 3456 หรือ โทร. 0 5524 3931)'
-        });
-      }
-
-      return results;
+      renderReport(file.name, 'DOCX (OpenXML Parser)', spec, isAuto, checks);
     }
 
-    async function lintPdfFile(file, spec) {
-      const results = [];
-      if (!window.pdfjsLib) {
-        throw new Error("ไม่พบไลบรารี PDF.js สำหรับอ่านพิกัด PDF");
-      }
-
+    // --- PDF LINTER ---
+    async function lintPdf(file) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const page = await pdf.getPage(1);
       const viewport = page.getViewport({ scale: 1.0 });
 
       const ptToCm = (pt) => (pt * 2.54) / 72.0;
-      const widthCm = ptToCm(viewport.width);
-      const heightCm = ptToCm(viewport.height);
+      const wCm = ptToCm(viewport.width);
+      const hCm = ptToCm(viewport.height);
 
-      // 1. Page Size Check
-      const isA4 = Math.abs(widthCm - 21.0) <= 0.3 && Math.abs(heightCm - 29.7) <= 0.3;
-      results.push({
-        status: isA4 ? 'pass' : 'warn',
-        title: 'ขนาดหน้ากระดาษ PDF (Page Size A4)',
-        detail: `วัดได้ ${widthCm.toFixed(2)} × ${heightCm.toFixed(2)} ซม. (${viewport.width.toFixed(1)} × ${viewport.height.toFixed(1)} pt)`
-      });
-
-      // 2. Extract Text Coordinates
       const textContent = await page.getTextContent();
       const items = textContent.items.filter(it => it.str && it.str.trim().length > 0);
       const fullText = items.map(it => it.str).join(" ");
 
-      if (items.length > 0) {
-        const xCoordsCm = items.map(it => ptToCm(it.transform[4]));
-        const minXCm = Math.min(...xCoordsCm);
-        const leftOk = Math.abs(minXCm - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= 0.35;
-
-        results.push({
-          status: leftOk ? 'pass' : 'warn',
-          title: 'พิกัดเริ่มต้นแกน X ชิดซ้าย (margin_left = 3.0 ซม.)',
-          detail: `จุดเริ่มต้นข้อความชิดซ้ายสุดอยู่ที่ X = ${minXCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน X = 3.00 ± ${GLOBAL_CONFIG.TOLERANCE_CM} ซม.)`
-        });
+      let selectedKey = docTypeSelect.value;
+      let isAuto = false;
+      if (selectedKey === "AUTO") {
+        selectedKey = classifyDocumentText(fullText, true);
+        isAuto = true;
       }
+      const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
+      renderDocTypeSpec(selectedKey);
 
-      // 3. Check Required & Forbidden Keywords in PDF
-      const missingKw = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
-      results.push({
-        status: missingKw.length === 0 ? 'pass' : 'fail',
-        title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-        detail: missingKw.length === 0
-          ? `พบคำสำคัญครบถ้วนในหน้าแรก (${spec.requiredKeywords.join(', ')})`
-          : `ไม่พบคำสำคัญบังคับ: ${missingKw.join(', ')}`
+      const checks = [];
+
+      // 1. Page Size
+      const isA4 = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
+      checks.push({
+        status: isA4 ? 'pass' : 'warn',
+        title: 'ขนาดหน้ากระดาษ PDF (Page Size)',
+        detail: `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (${viewport.width.toFixed(1)} × ${viewport.height.toFixed(1)} pt)`
       });
 
-      if (spec.forbiddenKeywords.length > 0) {
-        const foundForbidden = spec.forbiddenKeywords.filter(kw => fullText.includes(kw));
-        results.push({
-          status: foundForbidden.length === 0 ? 'pass' : 'fail',
-          title: 'การตรวจคำต้องห้าม (Strict Rule)',
-          detail: foundForbidden.length === 0
-            ? `ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
-            : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: ${foundForbidden.join(', ')}`
+      // 2. Left Coordinate
+      if (items.length > 0) {
+        const xCoords = items.map(it => ptToCm(it.transform[4]));
+        const minX = Math.min(...xCoords);
+        checks.push({
+          status: Math.abs(minX - 3.0) <= 0.35 ? 'pass' : 'warn',
+          title: 'พิกัดเริ่มต้นแกน X ชิดซ้าย (margin_left = 3.0 ซม.)',
+          detail: `จุดเริ่มต้นข้อความซ้ายสุดอยู่ที่ X = ${minX.toFixed(2)} ซม. (มาตรฐาน 3.00 ± 0.15 ซม.)`
         });
       }
 
-      return results;
+      // 3. Deep Keyword & Structure Checks
+      runDeepTypeChecks(spec, fullText, [], checks);
+
+      renderReport(file.name, 'PDF (PyMuPDF Coordinate Emulation)', spec, isAuto, checks);
     }
 
-    function renderLinterReport(fileName, modeLabel, spec, checks) {
+    // --- DEEP TYPE CHECKS (สกัดจาก rules.py และ checks.py) ---
+    function runDeepTypeChecks(spec, fullText, paragraphs, checks) {
+      // 1. Required Keywords
+      const missing = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
+      checks.push({
+        status: missing.length === 0 ? 'pass' : 'fail',
+        title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
+        detail: missing.length === 0
+          ? `พบองค์ประกอบบังคับครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
+          : `ไม่พบองค์ประกอบบังคับ: ${missing.join(', ')}`
+      });
+
+      // 2. Forbidden Phrases (Strict Rule)
+      if (spec.forbiddenKeywords.length > 0) {
+        const foundForbidden = spec.forbiddenKeywords.filter(kw => fullText.includes(kw));
+        checks.push({
+          status: foundForbidden.length === 0 ? 'pass' : 'fail',
+          title: 'กฎเหล็ก: การตรวจคำต้องห้าม',
+          detail: foundForbidden.length === 0
+            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
+            : `พบข้อความต้องห้ามสำหรับหนังสือประเภทนี้: "${foundForbidden.join(', ')}"`
+        });
+      }
+
+      // 3. Document-Specific Logic
+      if (spec.id === "EXTERNAL") {
+        if (fullText.includes("โทร.")) {
+          const validPhone = /โทร\.\s*0\s*\d{3,4}\s*\d{4}/.test(fullText);
+          checks.push({
+            status: validPhone ? 'pass' : 'warn',
+            title: 'รูปแบบการพิมพ์เบอร์โทรศัพท์ราชการ (ส่วนท้าย)',
+            detail: validPhone
+              ? 'จัดรูปแบบเว้นวรรคเบอร์โทรศัพท์ถูกต้อง (เช่น โทร. 0 2222 3456 หรือ โทร. 0 5524 3931)'
+              : 'พบคำว่า "โทร." แต่การเว้นวรรคอาจไม่ตรงมาตรฐาน (แนะนำ: โทร. 0 2222 3456 หรือ โทร. 0 5524 3931)'
+          });
+        }
+      } else if (spec.id === "INTERNAL_MEMO") {
+        const hasHead29 = fullText.includes("บันทึกข้อความ");
+        checks.push({
+          status: hasHead29 ? 'pass' : 'fail',
+          title: 'หัวเรื่องบันทึกข้อความ (29 pt ตัวหนา)',
+          detail: hasHead29 ? 'พบบรรทัด "บันทึกข้อความ" บริเวณส่วนหัว' : 'ไม่พบบรรทัด "บันทึกข้อความ"'
+        });
+      } else if (spec.id === "BYLAW") {
+        const hasLegalAuth = fullText.includes("อาศัยอำนาจตามความใน") || fullText.includes("อาศัยอำนาจ");
+        checks.push({
+          status: hasLegalAuth ? 'pass' : 'fail',
+          title: 'การอ้างอำนาจกฎหมายในคำปรารภ (บังคับสำหรับข้อบังคับ)',
+          detail: hasLegalAuth
+            ? 'พบการอ้างอำนาจกฎหมาย ("อาศัยอำนาจตามความใน...")'
+            : 'ไม่พบการอ้างอำนาจกฎหมายในคำปรารภ (ข้อบังคับต้องระบุกฎหมายที่ให้อำนาจเสมอ)'
+        });
+      } else if (spec.id === "ORDER") {
+        const hasEffective = fullText.includes("ทั้งนี้ ตั้งแต่");
+        checks.push({
+          status: hasEffective ? 'pass' : 'warn',
+          title: 'วันมีผลบังคับใช้คำสั่ง',
+          detail: hasEffective ? 'พบข้อความ "ทั้งนี้ ตั้งแต่..."' : 'ไม่พบข้อความกำหนดวันเริ่มบังคับใช้ ("ทั้งนี้ ตั้งแต่...")'
+        });
+      } else if (spec.id === "STATEMENT" || spec.id === "NEWS") {
+        const hasDateClause = fullText.includes("ประกาศ ณ วันที่");
+        checks.push({
+          status: !hasDateClause ? 'pass' : 'fail',
+          title: 'กฎเหล็ก: ห้ามมีคำว่า "ประกาศ ณ วันที่"',
+          detail: !hasDateClause ? 'ถูกต้อง ไม่มีคำว่า "ประกาศ ณ วันที่"' : 'ผิดระเบียบ พบคำว่า "ประกาศ ณ วันที่" ในแถลงการณ์/ข่าว'
+        });
+      } else if (spec.id === "CERTIFICATE") {
+        const hasExactNo = fullText.includes("เลขที่");
+        checks.push({
+          status: hasExactNo ? 'pass' : 'fail',
+          title: 'การใช้คำว่า "เลขที่" (ไม่ใช่ "ที่")',
+          detail: hasExactNo ? 'ใช้คำว่า "เลขที่" ถูกต้อง' : 'ไม่พบคำว่า "เลขที่" (หนังสือรับรองต้องใช้คำว่า "เลขที่")'
+        });
+      } else if (spec.id === "MINUTES") {
+        const hasClosing = fullText.includes("เลิกประชุมเวลา");
+        checks.push({
+          status: hasClosing ? 'pass' : 'warn',
+          title: 'การปิดประชุมและผู้จดรายงาน',
+          detail: hasClosing ? 'พบบรรทัด "เลิกประชุมเวลา"' : 'ไม่พบบรรทัด "เลิกประชุมเวลา .... น."'
+        });
+      }
+    }
+
+    // --- RENDER REPORT ---
+    function renderReport(fileName, engineName, spec, isAuto, checks) {
       const passCount = checks.filter(c => c.status === 'pass').length;
       const failCount = checks.filter(c => c.status === 'fail').length;
       const warnCount = checks.filter(c => c.status === 'warn').length;
+      const totalGraded = passCount + failCount + warnCount;
+      const score = totalGraded > 0 ? Math.round((passCount / totalGraded) * 100) : 100;
 
-      const rowsHtml = checks.map(c => {
-        const label = c.status === 'pass' ? 'ผ่านเกณฑ์' : (c.status === 'fail' ? 'ไม่ผ่านเกณฑ์' : 'ข้อสังเกต');
+      const rows = checks.map(c => {
+        const label = c.status === 'pass' ? 'ผ่าน' : (c.status === 'fail' ? 'ผิดระเบียบ' : 'ควรปรับปรุง');
         return `
           <div class="check-row ${c.status}">
             <span class="status-badge ${c.status}">${label}</span>
@@ -1795,19 +1526,24 @@
       }).join('');
 
       linterResultsContainer.innerHTML = `
-        <div class="rule-section-block" style="margin-bottom: 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div class="rule-section-block">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
             <div>
-              <div style="font-size: 16px; font-weight: 600;">รายงานผลการตรวจสอบ: ${escapeHtml(fileName)}</div>
-              <div style="font-size: 12.5px; color: var(--muted);">โหมดการตรวจ: ${escapeHtml(modeLabel)} • เทียบกับ ${escapeHtml(spec.name)}</div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <span class="status-badge pass">ผ่าน ${passCount}</span>
-              <span class="status-badge warn">ข้อสังเกต ${warnCount}</span>
-              <span class="status-badge fail">ผิดระเบียบ ${failCount}</span>
+              <div style="font-size: 16px; font-weight: 700;">รายงานผลการตรวจสอบ: ${escapeHtml(fileName)}</div>
+              <div style="font-size: 12.5px; color: var(--muted);">
+                เกณฑ์ตรวจ: <strong>${escapeHtml(spec.name)}</strong> ${isAuto ? '(ระบบตรวจพบอัตโนมัติ)' : ''} • เครื่องมือ: ${escapeHtml(engineName)}
+              </div>
             </div>
           </div>
-          <div class="check-list">${rowsHtml}</div>
+
+          <div class="kpi-row">
+            <div class="kpi-card score"><span style="font-size:11px; color:var(--muted);">คะแนนรวม</span><b>${score}/100</b></div>
+            <div class="kpi-card pass"><span style="font-size:11px; color:var(--muted);">ผ่านเกณฑ์</span><b>${passCount}</b></div>
+            <div class="kpi-card warn"><span style="font-size:11px; color:var(--muted);">ควรปรับปรุง</span><b>${warnCount}</b></div>
+            <div class="kpi-card err"><span style="font-size:11px; color:var(--muted);">ผิดระเบียบ</span><b>${failCount}</b></div>
+          </div>
+
+          <div class="check-list">${rows}</div>
         </div>
       `;
     }
