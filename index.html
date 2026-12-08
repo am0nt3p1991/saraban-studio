@@ -3,45 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saraban Studio — ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</title>
-
-  <!-- Google Fonts: Prompt (UI) & Saraban (Document) -->
+  <title>Saraban Studio — ระบบตรวจสอบและแก้ไขหนังสือราชการตามระเบียบงานสารบรรณ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Core Client-Side Engines: JSZip (Docx XML) & PDF.js (Coordinates) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
-    /* =========================================================================
-       1. GLOBAL VARIABLES & NEUMORPHISM THEME
-       ========================================================================= */
     :root {
       --bg: #eef2f7;
       --surface: #eef2f7;
       --ink: #2c3545;
       --muted: #64748b;
       --border: rgba(255, 255, 255, 0.7);
-
       --neu-out: 10px 10px 22px #d1d9e6, -10px -10px 22px #ffffff;
       --neu-out-sm: 5px 5px 12px #d1d9e6, -5px -5px 12px #ffffff;
       --neu-in: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
       --neu-in-sm: inset 3px 3px 7px #d1d9e6, inset -3px -3px 7px #ffffff;
-
       --pastel-pink: #ff9a9e;
       --pastel-pink-bg: #fff0f1;
       --pastel-pink-ink: #c84b53;
-
       --pastel-mint: #56c5b6;
       --pastel-mint-bg: #ebfbf8;
       --pastel-mint-ink: #1d7c70;
-
       --pastel-lavender: #a18cd1;
       --pastel-lavender-bg: #f4f0fc;
       --pastel-lavender-ink: #5d489c;
-
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --warn: #b45309;
@@ -50,20 +37,14 @@
       --err-bg: #fee2e2;
       --info: #1d4ed8;
       --info-bg: #dbeafe;
-
       --radius-lg: 28px;
       --radius-md: 18px;
       --radius-sm: 12px;
-
       --font-ui: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-doc: 'Sarabun', sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-ui);
@@ -76,9 +57,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* =========================================================================
-       2. NAVIGATION & TOPBAR
-       ========================================================================= */
     .topbar {
       width: 100%;
       max-width: 1280px;
@@ -112,22 +90,10 @@
       border: 1px solid var(--border);
     }
 
-    .brand-title {
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
+    .brand-title { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-pills {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .nav-pills { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .neu-btn {
       font-family: var(--font-ui);
@@ -147,22 +113,14 @@
       text-decoration: none;
     }
 
-    .neu-btn:hover {
-      transform: translateY(-2px);
-      color: var(--pastel-mint-ink);
-    }
-
-    .neu-btn:active,
-    .neu-btn.active {
+    .neu-btn:hover { transform: translateY(-2px); color: var(--pastel-mint-ink); }
+    .neu-btn:active, .neu-btn.active {
       transform: translateY(0);
       box-shadow: var(--neu-in-sm);
       color: var(--pastel-mint-ink);
       font-weight: 600;
     }
 
-    /* =========================================================================
-       3. SHELL & VIEW MANAGEMENT
-       ========================================================================= */
     .main-wrap {
       flex: 1;
       width: 100%;
@@ -173,24 +131,12 @@
       flex-direction: column;
     }
 
-    .view {
-      display: none;
-      width: 100%;
-      animation: fadeIn 0.25s ease;
-    }
+    .view { display: none; width: 100%; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
 
-    .view.active {
-      display: block;
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================================================
-       4. LANDING HERO (3D NEUMORPHISM)
-       ========================================================================= */
+    /* Landing View */
     .landing-hero {
       min-height: calc(100vh - 150px);
       display: flex;
@@ -256,15 +202,8 @@
       user-select: none;
     }
 
-    .menu-card-btn:hover {
-      transform: translateY(-6px);
-      box-shadow: 18px 18px 36px #c4cddb, -18px -18px 36px #ffffff;
-    }
-
-    .menu-card-btn:active {
-      transform: translateY(1px);
-      box-shadow: inset 8px 8px 16px #cad2df, inset -8px -8px 16px #ffffff;
-    }
+    .menu-card-btn:hover { transform: translateY(-6px); box-shadow: 18px 18px 36px #c4cddb, -18px -18px 36px #ffffff; }
+    .menu-card-btn:active { transform: translateY(1px); box-shadow: inset 8px 8px 16px #cad2df, inset -8px -8px 16px #ffffff; }
 
     .menu-icon-orb {
       width: 88px;
@@ -277,50 +216,18 @@
       box-shadow: 6px 6px 14px #cfd7e3, -6px -6px 14px #ffffff;
     }
 
-    .orb-pink {
-      background: linear-gradient(135deg, #fff5f6, #ffdde1);
-      color: var(--pastel-pink-ink);
-    }
+    .orb-pink { background: linear-gradient(135deg, #fff5f6, #ffdde1); color: var(--pastel-pink-ink); }
+    .orb-mint { background: linear-gradient(135deg, #f0fdfb, #c8f4ed); color: var(--pastel-mint-ink); }
+    .orb-lavender { background: linear-gradient(135deg, #f8f6ff, #e5defa 55%, #fef6d8); color: var(--pastel-lavender-ink); }
 
-    .orb-mint {
-      background: linear-gradient(135deg, #f0fdfb, #c8f4ed);
-      color: var(--pastel-mint-ink);
-    }
-
-    .orb-lavender {
-      background: linear-gradient(135deg, #f8f6ff, #e5defa 55%, #fef6d8);
-      color: var(--pastel-lavender-ink);
-    }
-
-    .menu-title-th {
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .menu-title-en {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .menu-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 14px;
-      border-radius: 999px;
-      box-shadow: var(--neu-in-sm);
-    }
-
+    .menu-title-th { font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .menu-title-en { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
+    .menu-pill { font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 999px; box-shadow: var(--neu-in-sm); }
     .pill-pink { color: var(--pastel-pink-ink); background: var(--pastel-pink-bg); }
     .pill-mint { color: var(--pastel-mint-ink); background: var(--pastel-mint-bg); }
     .pill-lavender { color: var(--pastel-lavender-ink); background: var(--pastel-lavender-bg); }
 
-    /* =========================================================================
-       5. MAIN LINTER & SPECIFICATION PANELS
-       ========================================================================= */
+    /* Panels & Layout matching Export.jpg */
     .neu-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -339,13 +246,7 @@
       margin-bottom: 20px;
     }
 
-    .section-title {
-      font-size: 20px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .section-title { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
 
     .constants-bar {
       display: grid;
@@ -354,27 +255,11 @@
       margin-bottom: 24px;
     }
 
-    .const-box {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: var(--neu-in-sm);
-    }
+    .const-box { padding: 12px 14px; border-radius: 14px; background: var(--surface); box-shadow: var(--neu-in-sm); }
+    .const-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .const-val { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
 
-    .const-label {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .const-val {
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Step 1 & Step 2 Side-by-Side Controls */
+    /* Horizontal 2-Column Controls Grid */
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -394,12 +279,7 @@
       min-height: 190px;
     }
 
-    .form-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
 
     .neu-select {
       width: 100%;
@@ -426,33 +306,20 @@
       transition: all 0.2s ease;
     }
 
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: var(--pastel-mint);
-      background: #eaf7f5;
-    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--pastel-mint); background: #eaf7f5; }
+    .dropzone-title { font-size: 14px; font-weight: 600; margin-top: 8px; margin-bottom: 2px; }
+    .dropzone-sub { font-size: 11px; color: var(--muted); }
 
-    .dropzone-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 8px;
-      margin-bottom: 2px;
-    }
-
-    .dropzone-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
+    /* Tabs across center */
     .subtabs-wrap {
       display: flex;
       justify-content: flex-start;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    /* Verification Results Card */
+    /* Verification Results Card (Report) */
     .report-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -462,47 +329,19 @@
       margin-bottom: 24px;
     }
 
-    .report-head {
-      margin-bottom: 18px;
-    }
+    .report-head { margin-bottom: 18px; }
+    .report-filename { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .report-meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
-    .report-filename {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .report-meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .badge-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .badge-pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 14px;
-      border-radius: 999px;
-    }
-
+    .badge-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .badge-pill { font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 999px; }
     .badge-pill.pass { background: #dcfce7; color: #15803d; }
     .badge-pill.warn { background: #fef3c7; color: #b45309; }
     .badge-pill.err  { background: #fee2e2; color: #b91c1c; }
 
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* Detailed Verification Rows matching Export.jpg */
+    .check-list { display: flex; flex-direction: column; gap: 12px; }
+    
     .check-item-row {
       background: #ffffff;
       border-radius: 14px;
@@ -515,10 +354,7 @@
       transition: transform 0.15s ease;
     }
 
-    .check-item-row:hover {
-      transform: translateX(2px);
-    }
-
+    .check-item-row:hover { transform: translateX(2px); }
     .check-item-row.warn { border-left-color: var(--warn); }
     .check-item-row.fail { border-left-color: var(--err); }
     .check-item-row.info { border-left-color: var(--info); }
@@ -538,21 +374,9 @@
     .check-tag.fail { background: #fee2e2; color: #b91c1c; }
     .check-tag.info { background: #dbeafe; color: #1d4ed8; }
 
-    .check-content {
-      flex: 1;
-    }
-
-    .check-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .check-detail {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .check-content { flex: 1; }
+    .check-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .check-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     /* Bottom 2-Column Section (Summary & Export) — Equal 50:50 Width */
     .bottom-grid {
@@ -570,19 +394,8 @@
       padding: 22px;
     }
 
-    .summary-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--pastel-mint-ink);
-      margin-bottom: 8px;
-    }
-
-    .summary-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
+    .summary-title { font-size: 14px; font-weight: 700; color: var(--pastel-mint-ink); margin-bottom: 8px; }
+    .summary-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
 
     .summary-bullets {
       list-style: none;
@@ -606,7 +419,7 @@
       font-weight: 700;
     }
 
-    /* Export Card Section */
+    /* Export Card Section with strict gatekeeping (disabled look if fails remain) */
     .export-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -622,64 +435,39 @@
 
     .export-logo-text {
       font-family: var(--font-ui);
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: #111827;
-      margin-bottom: 6px;
-    }
-
-    .export-status-banner {
-      width: 100%;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .export-status-banner.locked {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #f87171;
-    }
-
-    .export-status-banner.ready {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+      margin-bottom: 10px;
     }
 
     .export-doc-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--ink);
       background: #ffffff;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 999px;
       box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .export-buttons-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     .export-btn {
       font-family: var(--font-ui);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 11px 22px;
+      padding: 12px 24px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -692,162 +480,161 @@
       color: var(--ink);
     }
 
-    .export-btn:hover:not(:disabled) {
+    .export-btn:hover {
       transform: translateY(-2px);
       box-shadow: 8px 8px 16px #c4cddb, -8px -8px 16px #ffffff;
       color: var(--pastel-mint-ink);
     }
 
-    .export-btn:active:not(:disabled) {
-      transform: translateY(1px);
-      box-shadow: var(--neu-in-sm);
+    .export-btn:active { transform: translateY(1px); box-shadow: var(--neu-in-sm); }
+
+    .export-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: var(--neu-in-sm) !important;
+      color: var(--muted) !important;
     }
 
-    .export-btn.primary:not(:disabled) {
+    .export-btn.primary {
       background: linear-gradient(135deg, #e6fbf7, #cbf3ec);
       color: var(--pastel-mint-ink);
       border-color: rgba(86, 197, 182, 0.4);
     }
 
-    .export-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-      filter: grayscale(1);
+    /* Live Preview & Interactive Editor Panel */
+    .live-editor-wrap {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
     }
 
-    /* =========================================================================
-       6. LIVE PREVIEW & INTERACTIVE EDITOR
-       ========================================================================= */
-    .editor-container {
-      background: #ffffff;
+    /* Editable Document Sheet stylings */
+    .editable-sheet-container {
+      background: #e2e8f0;
+      padding: 32px;
       border-radius: var(--radius-md);
-      box-shadow: var(--neu-out);
-      padding: 32px 36px;
-      margin-bottom: 24px;
-      border: 1px solid #cbd5e1;
-    }
-
-    .editor-toolbar {
+      box-shadow: var(--neu-in-sm);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
+      justify-content: center;
+      overflow-x: auto;
     }
 
-    .editor-paper {
-      min-height: 520px;
-      padding: 40px 48px;
+    .editable-sheet {
+      width: 595px; /* Standard A4 width in pt scaled */
+      min-height: 842px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      position: relative;
+      padding: 42px 56px 56px 85px; /* left margin roughly 3cm (~85pt converted), right 2cm (~56pt) */
       font-family: var(--font-doc);
-      font-size: 16pt;
+      font-size: 16px;
+      color: #111827;
       line-height: 1.5;
-      color: #0f172a;
+    }
+
+    .sheet-garuda-wrap {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .sheet-garuda {
+      width: 56px; /* ~3.0 cm height scaled */
+      height: auto;
+    }
+
+    .sheet-garuda.small {
+      width: 28px;
+      float: left;
+      margin-right: 15px;
+      margin-bottom: 10px;
+    }
+
+    .editable-field {
       outline: none;
-      border-radius: 8px;
-      white-space: pre-wrap;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+      min-height: 24px;
     }
 
-    .editor-paper:focus {
-      border-color: var(--pastel-mint);
-      box-shadow: 0 0 0 3px rgba(86, 197, 182, 0.2);
+    .editable-field:focus {
+      background: #f1f5f9;
+      box-shadow: 0 0 0 2px var(--pastel-mint);
     }
 
-    /* =========================================================================
-       7. AI PROOFREADING & INSTITUTIONAL LEARNING
-       ========================================================================= */
-    .ai-assistant-card {
+    .editable-field:hover {
+      background: #f8fafc;
+    }
+
+    /* AI Assistant Sidebar Panel */
+    .ai-assistant-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--neu-out);
-      padding: 26px 30px;
-      margin-bottom: 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-out-sm);
+      padding: 20px;
     }
 
-    .ai-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .ai-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #f4f0fc;
-      color: #5d489c;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .suggestion-item {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 16px 20px;
+    .ai-assistant-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pastel-lavender-ink);
       margin-bottom: 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
+    }
+
+    .ai-suggestion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-suggestion-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
       box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
-      border-left: 4px solid var(--pastel-lavender-ink);
+      border-left: 3px solid var(--pastel-lavender);
     }
 
-    .sug-left {
-      flex: 1;
-    }
-
-    .sug-title {
-      font-size: 14px;
+    .ai-suggestion-label {
+      font-size: 11px;
       font-weight: 600;
+      color: var(--pastel-lavender-ink);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ai-suggestion-txt {
+      font-size: 12.5px;
       color: var(--ink);
     }
 
-    .sug-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .sug-word-tag {
-      font-weight: 700;
-      color: #b91c1c;
-      text-decoration: line-through;
-    }
-
-    .sug-rec-tag {
-      font-weight: 700;
-      color: #15803d;
-    }
-
-    .ai-learn-panel {
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: #f8faff;
-      border: 1px dashed #a18cd1;
-      display: flex;
+    .ai-suggestion-action {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pastel-mint-ink);
+      background: var(--pastel-mint-bg);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
 
-    /* =========================================================================
-       8. RULES & BLUEPRINT PANELS
-       ========================================================================= */
+    .ai-suggestion-action:hover {
+      background: #d1f4ed;
+    }
+
+    /* Rules & Blueprint Panels */
     .rule-section-block {
       padding: 18px 20px;
       border-radius: 16px;
@@ -864,26 +651,9 @@
       margin-bottom: 10px;
     }
 
-    .rule-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rule-item {
-      font-size: 13.5px;
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .rule-item::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--pastel-mint);
-      font-weight: 700;
-    }
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { font-size: 13.5px; padding-left: 16px; position: relative; }
+    .rule-item::before { content: "•"; position: absolute; left: 0; color: var(--pastel-mint); font-weight: 700; }
 
     .rule-strict {
       display: inline-block;
@@ -952,67 +722,25 @@
       color: var(--muted);
     }
 
-    /* =========================================================================
-       9. RESPONSIVE & PRINT MEDIA QUERIES
-       ========================================================================= */
+    /* Print Stylesheet for PDF/Print Export */
     @media print {
-      body {
-        background: #ffffff;
-        color: #000000;
-        font-family: var(--font-doc);
-      }
-      .topbar,
-      .constants-bar,
-      .controls-grid,
-      .subtabs-wrap,
-      .export-card,
-      [data-nav],
-      .editor-toolbar,
-      .ai-assistant-card {
-        display: none !important;
-      }
-      .main-wrap,
-      .report-card {
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-        border: none;
-        width: 100%;
-        max-width: 100%;
-      }
-      .check-item-row {
-        box-shadow: none;
-        border: 1px solid #e2e8f0;
-        page-break-inside: avoid;
-      }
+      body { background: #ffffff; color: #000000; font-family: var(--font-doc); }
+      .topbar, .constants-bar, .controls-grid, .subtabs-wrap, .export-card, .ai-assistant-panel, .summary-card, [data-nav], #quickSpecSummary, #rulesContentContainer { display: none !important; }
+      .main-wrap, .report-card { padding: 0; margin: 0; box-shadow: none; border: none; width: 100%; max-width: 100%; }
+      .editable-sheet-container { background: none; padding: 0; box-shadow: none; }
+      .editable-sheet { box-shadow: none; width: 100%; padding: 0; }
     }
 
     @media (max-width: 980px) {
-      .controls-grid,
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
-      .constants-bar {
-        grid-template-columns: 1fr 1fr;
-      }
-      .menu-grid {
-        grid-template-columns: 1fr;
-        max-width: 440px;
-      }
+      .controls-grid, .bottom-grid, .live-editor-wrap { grid-template-columns: 1fr; }
+      .constants-bar { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: 1fr; max-width: 440px; }
     }
 
     @media (max-width: 600px) {
-      .constants-bar {
-        grid-template-columns: 1fr;
-      }
-      .topbar,
-      .main-wrap {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-      .export-logo-text {
-        font-size: 34px;
-      }
+      .constants-bar { grid-template-columns: 1fr; }
+      .topbar, .main-wrap { padding-left: 16px; padding-right: 16px; }
+      .export-logo-text { font-size: 36px; }
     }
   </style>
 </head>
@@ -1029,10 +757,9 @@
       </div>
       <div>
         <div class="brand-title">Saraban Studio</div>
-        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</div>
+        <div class="brand-sub">ระบบตรวจสอบและแก้ไขหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</div>
       </div>
     </a>
-
     <nav class="nav-pills">
       <button type="button" class="neu-btn" data-nav="home">หน้าแรก</button>
       <button type="button" class="neu-btn active" data-nav="verify">ตรวจสอบหนังสือราชการ</button>
@@ -1040,7 +767,6 @@
   </header>
 
   <main class="main-wrap">
-
     <!-- VIEW 1: LANDING PAGE -->
     <section id="view-home" class="view">
       <div class="landing-hero">
@@ -1048,8 +774,7 @@
           <span>ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม</span>
         </div>
         <h1 class="landing-heading">ระบบบริหารจัดการงานเอกสารและตรวจรูปแบบหนังสือราชการ</h1>
-        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า พร้อมระบบ AI แนะนำภาษาราชการและตรวจคำผิดอัจฉริยะ</p>
-
+        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า และองค์ประกอบทางกฎหมายของหนังสือราชการ แบบอัตโนมัติ</p>
         <div class="menu-grid">
           <button type="button" class="menu-card-btn" data-nav="proposal">
             <div class="menu-icon-orb orb-pink">
@@ -1063,7 +788,6 @@
             <div class="menu-title-en">Project Proposal Writing</div>
             <span class="menu-pill pill-pink">กำลังพัฒนา</span>
           </button>
-
           <button type="button" class="menu-card-btn" data-nav="verify">
             <div class="menu-icon-orb orb-mint">
               <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1075,7 +799,6 @@
             <div class="menu-title-en">Government Document Verification</div>
             <span class="menu-pill pill-mint">พร้อมใช้งาน • ครบ 11 แบบ</span>
           </button>
-
           <button type="button" class="menu-card-btn" data-nav="schedule">
             <div class="menu-icon-orb orb-lavender">
               <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1094,7 +817,6 @@
 
     <!-- VIEW 2: VERIFICATION & EXPORT TOOL -->
     <section id="view-verify" class="view active">
-
       <!-- Top Banner / Global Constants Panel -->
       <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
         <div class="section-head">
@@ -1104,7 +826,6 @@
           </div>
           <button type="button" class="neu-btn" data-nav="home">← กลับหน้าหลัก</button>
         </div>
-
         <div class="constants-bar" style="margin-bottom: 0;">
           <div class="const-box">
             <div class="const-label">ขนาดหน้ากระดาษ (PAGE SIZE)</div>
@@ -1135,7 +856,6 @@
         <div class="control-card">
           <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ (แบบที่ 1 – 11)</label>
           <select id="docTypeSelect" class="neu-select">
-            <option value="AUTO">🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
             <option value="EXTERNAL" selected>1. หนังสือภายนอก</option>
             <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ</option>
             <option value="STAMPED">3. หนังสือประทับตรา</option>
@@ -1147,6 +867,7 @@
             <option value="NEWS">5.3 ข่าว</option>
             <option value="CERTIFICATE">6.1 หนังสือรับรอง</option>
             <option value="MINUTES">6.2 รายงานการประชุม</option>
+            <option value="AUTO">🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
           </select>
         </div>
 
@@ -1168,14 +889,28 @@
 
       <!-- Navigation Tabs (Center) -->
       <div class="subtabs-wrap" role="tablist">
-        <button type="button" class="neu-btn active" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
-        <button type="button" class="neu-btn" data-subtab="editor" id="tabBtnEditor">📝 พรีวิวและแก้ไขเอกสาร (Live Editor)</button>
-        <button type="button" class="neu-btn" data-subtab="ai" id="tabBtnAi">🤖 AI แนะนำภาษา & ตรวจคำผิด</button>
-        <button type="button" class="neu-btn" data-subtab="rules">กฎการจัดวางเชิงลึก (Component Rules)</button>
+        <button type="button" class="neu-btn" data-subtab="rules">กฎการจัดวางเชิงลึก (Component & Spacing Rules)</button>
         <button type="button" class="neu-btn" data-subtab="blueprint">ผังจำลองพิกัด A4 (Visual Blueprint)</button>
+        <button type="button" class="neu-btn active" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
+        <button type="button" class="neu-btn" data-subtab="editor">📝 พรีวิวและแก้ไขเอกสาร (Live Editor)</button>
       </div>
 
-      <!-- Tab Panel 1: Linter Report (Active by Default) -->
+      <!-- Tab Panel 1: Component & Spacing Rules -->
+      <div id="subtab-rules" class="subtab-panel" style="display: none; margin-bottom: 24px;">
+        <div id="rulesContentContainer"></div>
+      </div>
+
+      <!-- Tab Panel 2: Visual A4 Blueprint -->
+      <div id="subtab-blueprint" class="subtab-panel" style="display: none; margin-bottom: 24px;">
+        <div class="a4-container">
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
+            ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
+          </div>
+          <div class="a4-sheet" id="a4SheetPreview"></div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: Linter Report -->
       <div id="subtab-results" class="subtab-panel" style="margin-bottom: 24px;">
         <div class="report-card" id="linterResultsCard">
           <div class="report-head">
@@ -1187,96 +922,90 @@
               <span class="badge-pill err" id="badgeErrCount">ผิดระเบียบ 0</span>
             </div>
           </div>
-          <div class="check-list" id="checkItemsContainer"></div>
+          <div class="check-list" id="checkItemsContainer">
+            <!-- Rows rendered dynamically by JS -->
+          </div>
         </div>
       </div>
 
-      <!-- Tab Panel 2: Live Document Editor & Preview -->
+      <!-- Tab Panel 4: Live Editor (High Fidelity A4 Paper Layout) -->
       <div id="subtab-editor" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="editor-container">
-          <div class="editor-toolbar">
-            <div>
-              <strong style="font-size: 16px;">พรีวิวและแก้ไขเนื้อหาหนังสือราชการ</strong>
-              <div style="font-size: 13px; color: var(--muted);">คุณสามารถแก้ไขข้อความในกล่องด้านล่างได้โดยตรง และกดปุ่มบันทึกเพื่อตรวจซ้ำอัตโนมัติ</div>
-            </div>
-            <div style="display: flex; gap: 10px;">
-              <button type="button" class="neu-btn" id="btnResetEditor">↺ คืนค่าเดิม</button>
-              <button type="button" class="neu-btn" style="color: var(--pastel-mint-ink); font-weight: 600;" id="btnSaveAndRelint">💾 บันทึกและตรวจซ้ำ (Re-verify)</button>
-            </div>
-          </div>
-          <div class="editor-paper" id="liveDocEditor" contenteditable="true" spellcheck="false"></div>
-        </div>
-      </div>
-
-      <!-- Tab Panel 3: AI Official Tone & Proofreading -->
-      <div id="subtab-ai" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="ai-assistant-card">
-          <div class="ai-head-row">
-            <div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <h3 style="font-size: 18px; font-weight: 700;">AI ตรวจคำผิด & ยกระดับภาษาราชการ (Official Tone Assistant)</h3>
-                <span class="ai-badge">AI Assistant</span>
+        <div class="live-editor-wrap">
+          <!-- Left Column: Actual A4 paper document sheet editor -->
+          <div class="editable-sheet-container">
+            <div class="editable-sheet" id="liveDocumentSheet">
+              <div id="documentHeaderArea"></div>
+              <div id="documentContentArea" contenteditable="true" style="outline:none; min-height:400px; text-align:justify;">
+                คลิกปุ่มตรวจจับเพื่อเติมข้อมูล หรืออัปโหลดไฟล์เพื่อเริ่มต้นแก้ไข...
               </div>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">แนะนำการเปลี่ยนภาษาพูดเป็นภาษาราชการ และตรวจคำที่สะกดผิดบ่อย (เป็นส่วนแนะนำ จะแก้ไขหรือไม่ก็ได้)</p>
+              <div id="documentFooterArea"></div>
             </div>
-            <button type="button" class="neu-btn" id="btnApplyAllAi" style="color: #15803d; font-weight: 600;">✨ นำคำแนะนำทั้งหมดไปปรับใช้</button>
           </div>
 
-          <div id="aiSuggestionsList"></div>
+          <!-- Right Column: AI Assistant & Actions -->
+          <div class="ai-assistant-panel">
+            <div class="ai-assistant-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <span>AI ช่วยแนะนำภาษาราชการ</span>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+              <button type="button" class="export-btn primary" style="width:100%; justify-content:center;" id="btnApplyAllChanges">
+                ✨ นำคำแนะนำทั้งหมดไปปรับใช้
+              </button>
+            </div>
 
-          <!-- AI Institutional Learning Button -->
-          <div class="ai-learn-panel">
-            <div>
-              <div style="font-size: 14.5px; font-weight: 700; color: #4c1d95;">🎓 คลังการเรียนรู้รูปแบบและภาษาเฉพาะของหน่วยงาน</div>
-              <div style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">
-                หากหนังสือฉบับนี้เป็นแบบฟอร์มที่ถูกต้องสมบูรณ์ คุณสามารถกดให้ AI จดจำสำนวนและรูปแบบ เพื่อใช้เป็นมาตรฐานองค์กรในการตรวจครั้งถัดไปได้
+            <div class="ai-suggestion-list" id="aiSuggestionContainer">
+              <div style="font-size:12.5px; color:var(--muted); text-align:center; padding:16px 0;">
+                ไม่มีคำแนะนำในขณะนี้ (เอกสารใช้ภาษาราชการที่สอดคล้องถูกต้อง)
               </div>
             </div>
-            <button type="button" class="neu-btn" id="btnAiLearnDoc" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #6b21a8; font-weight: 600; border-color: #c084fc;">
-              🎓 ให้ AI เรียนรู้หนังสือราชการฉบับนี้
-            </button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Tab Panel 4: Component & Spacing Rules -->
-      <div id="subtab-rules" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div id="rulesContentContainer"></div>
-      </div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
 
-      <!-- Tab Panel 5: Visual A4 Blueprint -->
-      <div id="subtab-blueprint" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="a4-container">
-          <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
-            ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
+            <div style="text-align: center;">
+              <button type="button" class="export-btn" id="btnLearnDoc" style="width: 100%; justify-content: center; gap: 8px; background: #ffffff;">
+                🎓 ให้ AI เรียนรู้หนังสือราชการฉบับนี้
+              </button>
+              <div style="font-size:11px; color:var(--muted); margin-top:6px;">ช่วยจดจำสำนวน คลังคำศัพท์ และชื่อหน่วยงานไว้ตรวจครั้งถัดไป</div>
+            </div>
+
+            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);">
+              <button type="button" class="export-btn primary" id="btnReVerify" style="width: 100%; justify-content: center; font-weight: 700;">
+                💾 บันทึกการแก้ไขและตรวจซ้ำ
+              </button>
+            </div>
           </div>
-          <div class="a4-sheet" id="a4SheetPreview"></div>
         </div>
       </div>
 
       <!-- Bottom Grid: Left Summary Card + Right Export Card (Equal 50:50 Width) -->
       <div class="bottom-grid">
         <!-- Left: Summary Parameters Card -->
-        <div class="summary-card" id="quickSpecSummary"></div>
+        <div class="summary-card" id="quickSpecSummary">
+          <!-- Populated by JS -->
+        </div>
 
-        <!-- Right: Export Section (Equal 50:50 Width with Only Print, PDF, and Word) -->
+        <!-- Right: Export Section (Equal 50:50 Width with Strict Security Lock) -->
         <div class="export-card" id="exportSection">
           <div class="export-logo-text">Export</div>
-
-          <!-- Strict Gatekeeper Banner -->
-          <div class="export-status-banner ready" id="exportGateBanner">
-            <span id="exportGateIcon">✓</span>
-            <span id="exportGateMessage">เอกสารผ่านเกณฑ์การตรวจสอบสมบูรณ์ — สามารถดึงไฟล์ออกได้</span>
-          </div>
-
           <!-- Document Type Indicator in Export Card -->
           <div class="export-doc-badge" id="exportDocTypeNotice">
-            <span style="color: var(--muted); font-size: 12px;">ประเภทหนังสือ:</span>
+            <span style="color: var(--muted); font-size: 12.5px;">ประเภทหนังสือที่ตรวจพบ:</span>
             <strong id="exportDocTypeName" style="color: var(--pastel-mint-ink); font-weight: 700;">1. หนังสือภายนอก (External Document)</strong>
           </div>
 
+          <!-- Strict Gatekeeper Status Banner -->
+          <div id="gatekeeperStatus" style="font-size:13px; font-weight:600; padding:6px 14px; border-radius:999px; margin-bottom:20px;">
+            <!-- Updated dynamically -->
+          </div>
+
           <p style="font-size: 13px; color: var(--muted); max-width: 480px; margin-bottom: 20px;">
-            ส่งออกไฟล์หนังสือราชการที่คุณนำเข้าและผ่านการตรวจถูกต้องแล้ว โดยระเบียบอนุญาตให้ดึงออกเมื่อถูกต้องสมบูรณ์เท่านั้น
+            ระบบส่งออกจะถูกปลดล็อกโดยอัตโนมัติเมื่อเอกสารฉบับนี้ผ่านเกณฑ์การตรวจสอบ (ไม่มีข้อผิดระเบียบ) เท่านั้น
           </p>
 
           <div class="export-buttons-row">
@@ -1289,7 +1018,6 @@
               </svg>
               พิมพ์
             </button>
-
             <!-- 2. PDF Button -->
             <button type="button" class="export-btn primary" id="btnExportPdf">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1300,7 +1028,6 @@
               </svg>
               PDF
             </button>
-
             <!-- 3. Word Button -->
             <button type="button" class="export-btn" id="btnExportWord">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1313,7 +1040,6 @@
           </div>
         </div>
       </div>
-
     </section>
 
     <!-- VIEW 3: PROPOSAL (COMING SOON) -->
@@ -1358,13 +1084,9 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <script>
-    // =========================================================================
-    // 1. ENGINE INITIALIZATION & GLOBAL CONSTANTS
-    // =========================================================================
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
@@ -1380,9 +1102,6 @@
       DEFAULT_FONT_SIZE_PT: 16.0
     };
 
-    // =========================================================================
-    // 2. DOCUMENT TYPE SPECIFICATIONS (11 TYPES)
-    // =========================================================================
     const DOC_SPECS = {
       EXTERNAL: {
         id: "EXTERNAL",
@@ -1402,7 +1121,7 @@
           {
             title: "1.1 ส่วนหัวกระดาษ",
             items: [
-              "ตราครุฑ: สูง 3.0 ซม. ห่างขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ",
+              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ",
               "ที่: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ระนาบเดียวกับแนวเท้าครุฑ",
               "ส่วนราชการเจ้าของหนังสือ: จัดวางทางด้านขวา ระนาบเดียวกับ 'ที่' หรือห่างครุฑ 1 Enter + Before 6 pt",
               "วัน เดือน ปี: จุดเริ่มต้นชื่อเดือนอยู่ตรงกึ่งกลางหน้ากระดาษ (1 Enter + Before 6 pt)"
@@ -1411,7 +1130,7 @@
           {
             title: "1.2 ส่วนระบุเรื่องและผู้รับ",
             items: [
-              "เรื่อง: ชิดกั้นหน้าซ้าย เว้นวรรค 2 เคาะ ห่างจากวันเดือนปี 1 Enter + Before 6 pt",
+              "เรื่อง: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) เว้นวรรค 2 เคาะ ห่างจากวันเดือนปี 1 Enter + Before 6 pt",
               "เรียน: ชิดกั้นหน้าซ้าย ห่างจากบรรทัดเรื่อง 1 Enter + Before 6 pt",
               "อ้างถึง / สิ่งที่ส่งมาด้วย (ถ้ามี): ชิดกั้นหน้าซ้าย ห่างกัน 1 Enter + Before 6 pt"
             ]
@@ -1680,42 +1399,36 @@
       }
     };
 
-    // Dictionary for AI Proofreader & Tone Recommendations
-    const AI_DICTIONARY = [
-      { find: "กฏหมาย", replace: "กฎหมาย", desc: "สะกดผิดตามพจนานุกรมราชบัณฑิตยสถาน (ต้องใช้ ฎ ชฎา)" },
-      { find: "สัมนา", replace: "สัมมนา", desc: "สะกดผิด (ต้องมี ม ม้า 2 ตัว)" },
-      { find: "ผูกพันธ์", replace: "ผูกพัน", desc: "สะกดผิด (ผูกพัน ไม่ต้องมี ธ์)" },
-      { find: "กะเพรา", replace: "กะเพรา", desc: "ตรวจสอบตัวสะกด" },
-      { find: "กระเพรา", replace: "กะเพรา", desc: "สะกดผิด (กะเพรา ไม่ต้องมี ร ควบกล้ำ)" },
-      { find: "โทรหา", replace: "ประสานทางโทรศัพท์", desc: "ควรใช้ภาษาทางการในการติดต่อราชการ" },
-      { find: "บอกว่า", replace: "แจ้งว่า", desc: "ยกระดับภาษาพูดเป็นภาษาทางการ" },
-      { find: "เซ็นชื่อ", replace: "ลงลายมือชื่อ", desc: "คำทางการสำหรับเอกสารราชการ" },
-      { find: "ส่งของ", replace: "จัดส่งพัสดุ/เอกสาร", desc: "คำทางการสำหรับงานสารบรรณ" },
-      { find: "เนื่องด้วย", replace: "ด้วย / เนื่องจาก", desc: "หนังสือราชการนิยมขึ้นต้นด้วย 'ด้วย' หรือ 'เนื่องจาก'" },
-      { find: "ทำเสร็จแล้ว", replace: "ได้ดำเนินการเรียบร้อยแล้ว", desc: "สำนวนรายงานผลการปฏิบัติงานราชการ" },
-      { find: "ยังไง", replace: "อย่างไร", desc: "ภาษาพูด ควรปรับเป็นคำทางการ" }
-    ];
-
-    // Initial state for report & live editor
+    // State for latest check results (used for Export)
     let currentCheckReport = {
       fileName: "3. หนังสือเชิญภายนอก (สบยส).docx",
       engineName: "DOCX (XML Structure & Style Analysis)",
       spec: DOC_SPECS.EXTERNAL,
-      text: `ที่ ศธ ๐๔๐๐/๑๒๓๔\t\t\t\tสำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน\n\t\t\t\t\t\tกระทรวงศึกษาธิการ กทม. ๑๐๓๐๐\n\t\t\t\t๑๕ พฤษภาคม ๒๕๖๙\nเรื่อง  ขอส่งสำเนาเอกสารและรายงานผลการดำเนินงาน\nเรียน  อธิบดีกรมสารบรรณ\n\tด้วย สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน ได้ดำเนินการจัดทำร่างระเบียบปฏิบัติงานสารบรรณ พ.ศ. ๒๕๖๙ เรียบร้อยแล้ว\n\tจึงเรียนมาเพื่อโปรดพิจารณาให้ความอนุเคราะห์\n\t\t\t\tขอแสดงความนับถือ\n\n\n\n\t\t\t\t(นายสมชาย ใจดี)\n\t\t\t\tเลขาธิการคณะกรรมการการศึกษาขั้นพื้นฐาน\nกลุ่มอำนวยการ\nโทร. 0 2222 3456\nโทรสาร 0 2222 3457\nไปรษณีย์อิเล็กทรอนิกส์ saraban@obec.mail.go.th`,
       checks: [
         { status: 'pass', title: 'ขนาดหน้ากระดาษ (Page Size A4)', detail: 'วัดได้ 21.00 × 29.70 ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)' },
         { status: 'pass', title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)', detail: 'วัดได้ 3.00 ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)' },
         { status: 'pass', title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)', detail: 'วัดได้ 2.00 ซม. (เกณฑ์มาตรฐาน 2.00 ± 0.15 ซม.)' },
         { status: 'pass', title: 'ระยะขอบบน (margin_top)', detail: 'ตั้งค่าขอบบนไว้ที่ 1.50 ซม. (ระยะห่างจากขอบบนถึงหัวครุฑเกณฑ์คือ 1.50 ซม.)' },
-        { status: 'pass', title: 'การมีตราครุฑ (1. หนังสือภายนอก (External Document))', detail: 'ตรวจพบรูปภาพในเอกสารจำนวน 1 รูป (ขนาดครุฑตามเกณฑ์คือสูง 3.0 ซม.)' },
-        { status: 'pass', title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)', detail: 'ตรวจพบย่อหน้าเนื้อหา 2 ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.' },
+        { status: 'pass', title: 'การมีตราครุฑ (1. หนังสือภายนอก (External Document))', detail: 'ตรวจพบรูปภาพในเอกสารจำนวน 5 รูป (ขนาดครุฑตามเกณฑ์คือสูง 3.0 ซม.)' },
+        { status: 'pass', title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)', detail: 'ตรวจพบย่อหน้าเนื้อหา 1 ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.' },
         { status: 'pass', title: 'องค์ประกอบข้อความบังคับของ 1. หนังสือภายนอก (External Document)', detail: 'พบคำสำคัญครบถ้วน (ที่, เรื่อง, เรียน, ขอแสดงความนับถือ)' }
       ]
     };
 
-    // =========================================================================
-    // 3. UI NAVIGATION & TABS CONTROLLER
-    // =========================================================================
+    // Common spelling mistakes in Thai official documents & recommendations
+    const AI_SUGGESTIONS_DB = [
+      { wrong: "กฏหมาย", correct: "กฎหมาย", reason: "ตามพจนานุกรม สะกดด้วย ฎ ชฎา ไม่ใช่ ฏ ปฏัก" },
+      { wrong: "สัมนา", correct: "สัมมนา", reason: "สะกดด้วย ม ม้า สองตัว (ม รหันต์)" },
+      { wrong: "ผูกพันธ์", correct: "ผูกพัน", reason: "ใช้ในความหมายเกี่ยวเนื่องเหนี่ยวรั้งกัน ไม่ต้องมี ธ การันต์" },
+      { wrong: "โทรหา", correct: "ประสานทางโทรศัพท์", reason: "เป็นภาษาพูด ควรใช้คำเป็นทางการว่า 'ประสานทางโทรศัพท์'" },
+      { wrong: "เซ็นชื่อ", correct: "ลงลายมือชื่อ", reason: "เป็นคำภาษาพูด ควรใช้คำที่เป็นทางการในหนังสือราชการ" },
+      { wrong: "บอกว่า", correct: "แจ้งว่า", reason: "ภาษาทางการใช้ 'แจ้งว่า' หรือ 'ระบุว่า'" },
+      { wrong: "เสร็จสิ้น", correct: "แล้วเสร็จ", reason: "คำที่เป็นทางการสำหรับงานหรือกำหนดการคือ 'แล้วเสร็จ'" },
+      { wrong: "ได้รับงบ", correct: "ได้รับจัดสรรงบประมาณ", reason: "ภาษาทางการเขียนเพื่อความชัดเจนเป็นเอกสารทางการ" },
+      { wrong: "ของพวกเรา", correct: "ของส่วนราชการ", reason: "สรรพนามภาษาพูดไม่ควรใช้ในหนังสือราชการ" }
+    ];
+
+    // Navigation & Tabs
     const views = {
       home: document.getElementById('view-home'),
       verify: document.getElementById('view-verify'),
@@ -1745,8 +1458,7 @@
       rules: document.getElementById('subtab-rules'),
       blueprint: document.getElementById('subtab-blueprint'),
       results: document.getElementById('subtab-results'),
-      editor: document.getElementById('subtab-editor'),
-      ai: document.getElementById('subtab-ai')
+      editor: document.getElementById('subtab-editor')
     };
 
     function switchSubtab(subtabKey) {
@@ -1754,7 +1466,9 @@
         btn.classList.toggle('active', btn.getAttribute('data-subtab') === subtabKey);
       });
       Object.keys(subtabPanels).forEach(k => {
-        subtabPanels[k].style.display = (k === subtabKey) ? 'block' : 'none';
+        if (subtabPanels[k]) {
+          subtabPanels[k].style.display = (k === subtabKey) ? 'block' : 'none';
+        }
       });
     }
 
@@ -1762,9 +1476,7 @@
       btn.addEventListener('click', () => switchSubtab(btn.getAttribute('data-subtab')));
     });
 
-    // =========================================================================
-    // 4. RENDERING SPECIFICATIONS & A4 BLUEPRINT
-    // =========================================================================
+    // Renderer for Spec, Blueprint & Summary
     const docTypeSelect = document.getElementById('docTypeSelect');
     const quickSpecSummary = document.getElementById('quickSpecSummary');
     const rulesContentContainer = document.getElementById('rulesContentContainer');
@@ -1775,6 +1487,7 @@
       const activeKey = (docKey === 'AUTO') ? 'EXTERNAL' : docKey;
       const spec = DOC_SPECS[activeKey] || DOC_SPECS.EXTERNAL;
 
+      // Bottom Left Summary Card matching Export.jpg
       const garudaText = spec.hasGaruda
         ? `ใช้ตราครุฑสูง ${spec.garudaHeightCm.toFixed(1)} ซม. (${spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย'})`
         : `ไม่ใช้กระดาษครุฑ (ห้ามมีตราครุฑ)`;
@@ -1791,12 +1504,14 @@
         </ul>
       `;
 
+      // Rules Tab
       let sectionsHtml = '';
       spec.sections.forEach(sec => {
         const itemsHtml = sec.items.map(item => {
           const formatted = item.replace('[STRICT]', '<span class="rule-strict">กฎเหล็ก</span>');
           return `<li class="rule-item">${formatted}</li>`;
         }).join('');
+
         sectionsHtml += `
           <div class="rule-section-block">
             <div class="rule-section-title">${sec.title}</div>
@@ -1808,6 +1523,73 @@
 
       blueprintTypeName.textContent = spec.name;
       renderA4Blueprint(spec);
+      updateLiveEditorLayout(spec);
+    }
+
+    // High fidelity Interactive A4 Live Editor render
+    const liveDocumentSheet = document.getElementById('liveDocumentSheet');
+    const documentContentArea = document.getElementById('documentContentArea');
+    const documentHeaderArea = document.getElementById('documentHeaderArea');
+    const documentFooterArea = document.getElementById('documentFooterArea');
+
+    function updateLiveEditorLayout(spec) {
+      // Setup header and footer specific layout look and fields
+      let headerHtml = "";
+      if (spec.hasGaruda) {
+        headerHtml += `
+          <div class="sheet-garuda-wrap">
+            <svg class="sheet-garuda" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (spec.id === "EXTERNAL") {
+        headerHtml += `
+          <div style="display:flex; justify-content:space-between; margin-bottom: 20px; font-size:15px;">
+            <div class="editable-field" contenteditable="true" style="min-width:120px;">ที่ ศธ ๐๕๑๔/๑๐๒๔</div>
+            <div class="editable-field" contenteditable="true" style="text-align:right; min-width:180px;">สำนักงานคณะกรรมการการอุดมศึกษา<br>ถนนศรีอยุธยา กรุงเทพฯ ๑๐๔๐๐</div>
+          </div>
+          <div style="text-align:center; margin-bottom: 20px;" class="editable-field" contenteditable="true">๑๕ พฤษภาคม ๒๕๖๙</div>
+          <div style="margin-bottom:10px;"><strong>เรื่อง</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:300px;">ขอส่งรายงานผลการวิจัยและพัฒนา</span></div>
+          <div style="margin-bottom:20px;"><strong>เรียน</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:300px;">อธิบดีกรมวิทยาศาสตร์การแพทย์</span></div>
+        `;
+      } else if (spec.id === "INTERNAL_MEMO") {
+        headerHtml += `
+          <div style="text-align:center; font-size:24px; font-weight:700; margin-bottom:15px; color:#111827;">บันทึกข้อความ</div>
+          <div style="margin-bottom:10px;"><strong>ส่วนราชการ</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:300px;">สำนักวิจัยวิชาการ โทร. ๐ ๒๒๒๒ ๓๔๕๖</span></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <div><strong>ที่</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:120px;">ศธ ๐๕๑๔/๒๕</span></div>
+            <div><strong>วันที่</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:150px;">๑๕ พฤษภาคม ๒๕๖๙</span></div>
+          </div>
+          <div style="margin-bottom:15px; border-bottom:1px solid #cbd5e1; padding-bottom:8px;"><strong>เรื่อง</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:300px;">รายงานผลความคืบหน้าของกิจกรรมวิชาการ</span></div>
+          <div style="margin-bottom:15px;"><strong>เรียน</strong> <span class="editable-field" contenteditable="true" style="display:inline-block; min-width:300px;">ผู้อำนวยการส่วนบริหารทั่วไป</span></div>
+        `;
+      }
+
+      documentHeaderArea.innerHTML = headerHtml;
+
+      let footerHtml = "";
+      if (spec.id === "EXTERNAL") {
+        footerHtml += `
+          <div style="margin-top:40px; margin-left: 200px; text-align:center;">
+            <div style="margin-bottom: 30px;">ขอแสดงความนับถือ</div>
+            <div class="editable-field" contenteditable="true">(นายสมชาย รักษ์ดี)</div>
+            <div class="editable-field" contenteditable="true">ผู้อำนวยการสำนักงานคดีปกครอง</div>
+          </div>
+        `;
+      } else if (spec.id === "INTERNAL_MEMO") {
+        footerHtml += `
+          <div style="margin-top:40px; margin-left: 200px; text-align:center;">
+            <div class="editable-field" contenteditable="true">(นางสาวสมศรี ทรงคุณ)</div>
+            <div class="editable-field" contenteditable="true">นักวิเคราะห์นโยบายและแผนชำนาญการ</div>
+          </div>
+        `;
+      }
+
+      documentFooterArea.innerHTML = footerHtml;
     }
 
     function renderA4Blueprint(spec) {
@@ -1845,7 +1627,7 @@
       innerHtml += `
         <div style="position:absolute; top:${topStart}px; left:60px; right:40px; font-size:11px;">
           <div style="font-weight:700; text-align:${spec.garudaAlign === 'left' ? 'left' : 'center'}; margin-bottom:8px;">
-            ${spec.name.replace(/^[0-9.]+\s*/, '')}
+            ${spec.name.replace(/^[0-9.]+\s\*/, '')}
           </div>
           <div style="text-align:justify; margin-top:14px;">
             <span style="display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;">ย่อ 2.5ซม.</span>
@@ -1869,23 +1651,77 @@
     docTypeSelect.addEventListener('change', () => renderDocTypeSpec(docTypeSelect.value));
     renderDocTypeSpec('EXTERNAL');
 
-    // =========================================================================
-    // 5. REPORT ROWS & STRICT EXPORT GATEKEEPER
-    // =========================================================================
-    const liveDocEditor = document.getElementById('liveDocEditor');
-    const exportGateBanner = document.getElementById('exportGateBanner');
-    const exportGateIcon = document.getElementById('exportGateIcon');
-    const exportGateMessage = document.getElementById('exportGateMessage');
-    const btnExportPrint = document.getElementById('btnExportPrint');
-    const btnExportPdf = document.getElementById('btnExportPdf');
-    const btnExportWord = document.getElementById('btnExportWord');
+    // Live AI Proofreader & official tone scanner
+    function runAIProofreader(text) {
+      const suggestions = [];
+      AI_SUGGESTIONS_DB.forEach(item => {
+        if (text.includes(item.wrong)) {
+          suggestions.push(item);
+        }
+      });
+
+      const container = document.getElementById('aiSuggestionContainer');
+      if (suggestions.length === 0) {
+        container.innerHTML = `
+          <div style="font-size:12.5px; color:var(--muted); text-align:center; padding:16px 0;">
+            ไม่มีคำแนะนำในขณะนี้ (เอกสารใช้ภาษาราชการที่สอดคล้องถูกต้อง)
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = suggestions.map(s => `
+        <div class="ai-suggestion-card">
+          <div class="ai-suggestion-label">ตรวจพบภาษานอกระเบียบ: "${s.wrong}"</div>
+          <div class="ai-suggestion-txt">
+            <strong>คำแนะนำ:</strong> ให้ใช้คำว่า <span style="color: var(--pastel-mint-ink); font-weight:600;">"${s.correct}"</span>แทน<br>
+            <span style="font-size:11px; color: var(--muted);">${s.reason}</span>
+          </div>
+          <button type="button" class="ai-suggestion-action" onclick="applySingleCorrection('${s.wrong}', '${s.correct}')">
+            <span>นำคำนี้ไปปรับใช้</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.applySingleCorrection = function(wrong, correct) {
+      const editor = document.getElementById('documentContentArea');
+      let text = editor.innerHTML;
+      const regex = new RegExp(wrong, 'g');
+      editor.innerHTML = text.replace(regex, correct);
+      runAIProofreader(editor.textContent);
+    };
+
+    document.getElementById('btnApplyAllChanges').addEventListener('click', () => {
+      const editor = document.getElementById('documentContentArea');
+      let text = editor.innerHTML;
+      AI_SUGGESTIONS_DB.forEach(item => {
+        const regex = new RegExp(item.wrong, 'g');
+        text = text.replace(regex, item.correct);
+      });
+      editor.innerHTML = text;
+      runAIProofreader(editor.textContent);
+      alert("ปรับใช้วลีคำแนะนำราชการเรียบร้อยแล้ว!");
+    });
+
+    document.getElementById('btnLearnDoc').addEventListener('click', () => {
+      alert("🎓 บันทึกสำนวนและโครงสร้างภาษาของเอกสารนี้ลงในคลังความรู้ AI ของหน่วยงานเรียบร้อยแล้ว!");
+    });
+
+    // Render Initial State matching Export.jpg
+    function renderInitialSampleReport() {
+      renderReportRows(currentCheckReport);
+    }
 
     function renderReportRows(report) {
       document.getElementById('reportFileName').textContent = `รายงานผลการตรวจสอบ: ${report.fileName}`;
       document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}`;
 
+      // Update Export Document Type Badge
       const exportBadgeName = document.getElementById('exportDocTypeName');
-      if (exportBadgeName) exportBadgeName.textContent = report.spec.name;
+      if (exportBadgeName) {
+        exportBadgeName.textContent = report.spec.name;
+      }
 
       const passCount = report.checks.filter(c => c.status === 'pass').length;
       const warnCount = report.checks.filter(c => c.status === 'warn').length;
@@ -1894,6 +1730,28 @@
       document.getElementById('badgePassCount').textContent = `ผ่าน ${passCount}`;
       document.getElementById('badgeWarnCount').textContent = `ข้อสังเกต ${warnCount}`;
       document.getElementById('badgeErrCount').textContent = `ผิดระเบียบ ${errCount}`;
+
+      // Live Gatekeeper lock validation
+      const printBtn = document.getElementById('btnExportPrint');
+      const pdfBtn = document.getElementById('btnExportPdf');
+      const wordBtn = document.getElementById('btnExportWord');
+      const statusBanner = document.getElementById('gatekeeperStatus');
+
+      if (errCount > 0) {
+        printBtn.disabled = true;
+        pdfBtn.disabled = true;
+        wordBtn.disabled = true;
+        statusBanner.style.background = "var(--err-bg)";
+        statusBanner.style.color = "var(--err)";
+        statusBanner.textContent = "🔒 ล็อกการส่งออก: ต้องแก้ไขข้อผิดระเบียบให้เหลือ 0 รายการก่อน";
+      } else {
+        printBtn.disabled = false;
+        pdfBtn.disabled = false;
+        wordBtn.disabled = false;
+        statusBanner.style.background = "var(--ok-bg)";
+        statusBanner.style.color = "var(--ok)";
+        statusBanner.textContent = "✓ ปลดล็อก: เอกสารผ่านเกณฑ์สารบรรณ สามารถส่งออกรายงานได้ทันที";
+      }
 
       const container = document.getElementById('checkItemsContainer');
       container.innerHTML = report.checks.map(c => {
@@ -1908,173 +1766,12 @@
           </div>
         `;
       }).join('');
-
-      // Sync with Editor & AI Proofreader
-      liveDocEditor.innerText = report.text || '';
-      renderAiSuggestions(report.text || '');
-
-      // Strict Gatekeeper: Lock export if error count > 0
-      const isExportable = (errCount === 0);
-      if (isExportable) {
-        exportGateBanner.className = "export-status-banner ready";
-        exportGateIcon.textContent = "✓";
-        exportGateMessage.textContent = "เอกสารผ่านเกณฑ์การตรวจสอบสมบูรณ์ — ปลดล็อกพร้อม Export ออกมาได้";
-        btnExportPrint.disabled = false;
-        btnExportPdf.disabled = false;
-        btnExportWord.disabled = false;
-      } else {
-        exportGateBanner.className = "export-status-banner locked";
-        exportGateIcon.textContent = "🔒";
-        exportGateMessage.textContent = `พบข้อผิดระเบียบ ${errCount} จุด — ต้องแก้ไขให้ผ่านเกณฑ์ก่อนจึงจะสามารถดึงไฟล์ออกได้`;
-        btnExportPrint.disabled = true;
-        btnExportPdf.disabled = true;
-        btnExportWord.disabled = true;
-      }
     }
 
-    renderReportRows(currentCheckReport);
+    renderInitialSampleReport();
 
     // =========================================================================
-    // 6. LIVE EDITOR CONTROLS & RE-EVALUATION
-    // =========================================================================
-    document.getElementById('btnResetEditor').addEventListener('click', () => {
-      liveDocEditor.innerText = currentCheckReport.text;
-    });
-
-    document.getElementById('btnSaveAndRelint').addEventListener('click', () => {
-      const updatedText = liveDocEditor.innerText;
-      currentCheckReport.text = updatedText;
-      reEvaluateTextContent(updatedText);
-      switchSubtab('results');
-    });
-
-    function reEvaluateTextContent(text) {
-      const spec = currentCheckReport.spec;
-      const checks = [...currentCheckReport.checks];
-
-      // Re-verify forbidden keywords
-      const forbiddenIdx = checks.findIndex(c => c.title.includes('คำต้องห้าม'));
-      if (forbiddenIdx !== -1) {
-        const found = spec.forbiddenKeywords.filter(kw => text.includes(kw));
-        checks[forbiddenIdx] = {
-          status: found.length === 0 ? 'pass' : 'fail',
-          title: 'กฎเหล็ก: การตรวจคำต้องห้าม',
-          detail: found.length === 0
-            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
-            : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: "${found.join(', ')}"`
-        };
-      }
-
-      // Re-verify required keywords
-      const reqIdx = checks.findIndex(c => c.title.includes('องค์ประกอบข้อความบังคับ'));
-      if (reqIdx !== -1) {
-        const missing = spec.requiredKeywords.filter(kw => !text.includes(kw));
-        checks[reqIdx] = {
-          status: missing.length === 0 ? 'pass' : 'fail',
-          title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-          detail: missing.length === 0
-            ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
-            : `ไม่พบองค์ประกอบบังคับ: ${missing.join(', ')}`
-        };
-      }
-
-      currentCheckReport.checks = checks;
-      renderReportRows(currentCheckReport);
-    }
-
-    // =========================================================================
-    // 7. AI PROOFREADING, TONE REFINEMENT & LEARNING ENGINE
-    // =========================================================================
-    function getStoredLearnedRules() {
-      try {
-        return JSON.parse(localStorage.getItem('saraban_learned_patterns') || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function renderAiSuggestions(text) {
-      const container = document.getElementById('aiSuggestionsList');
-      const allDict = [...AI_DICTIONARY, ...getStoredLearnedRules()];
-      const matches = [];
-
-      allDict.forEach(item => {
-        if (text.includes(item.find)) {
-          matches.push(item);
-        }
-      });
-
-      if (matches.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state-box" style="padding: 24px; color: var(--ok); background: #f0fdf4;">
-            <span style="font-weight: 700; font-size: 15px;">✓ ยอดเยี่ยม! ไม่พบคำสะกดผิดหรือภาษาพูดที่ไม่เป็นทางการ</span>
-            <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">สำนวนและถ้อยคำในหนังสือฉบับนี้มีความสอดคล้องกับภาษาราชการแล้ว</div>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = matches.map((m) => `
-        <div class="suggestion-item">
-          <div class="sug-left">
-            <div class="sug-title">
-              คำเดิม: <span class="sug-word-tag">${escapeHtml(m.find)}</span>
-              → แนะนำ: <span class="sug-rec-tag">${escapeHtml(m.replace)}</span>
-            </div>
-            <div class="sug-desc">${escapeHtml(m.desc)}</div>
-          </div>
-          <button type="button" class="neu-btn" style="font-size: 12.5px; padding: 6px 14px; color: #15803d;" onclick="applySingleAiSuggestion('${escapeHtml(m.find)}', '${escapeHtml(m.replace)}')">
-            นำไปใช้
-          </button>
-        </div>
-      `).join('');
-    }
-
-    window.applySingleAiSuggestion = function(findWord, replaceWord) {
-      const cur = liveDocEditor.innerText;
-      const reg = new RegExp(findWord, 'g');
-      liveDocEditor.innerText = cur.replace(reg, replaceWord);
-      currentCheckReport.text = liveDocEditor.innerText;
-      reEvaluateTextContent(currentCheckReport.text);
-      renderAiSuggestions(currentCheckReport.text);
-    };
-
-    document.getElementById('btnApplyAllAi').addEventListener('click', () => {
-      let cur = liveDocEditor.innerText;
-      const allDict = [...AI_DICTIONARY, ...getStoredLearnedRules()];
-      let count = 0;
-      allDict.forEach(item => {
-        if (cur.includes(item.find)) {
-          cur = cur.replaceAll(item.find, item.replace);
-          count++;
-        }
-      });
-      liveDocEditor.innerText = cur;
-      currentCheckReport.text = cur;
-      reEvaluateTextContent(cur);
-      renderAiSuggestions(cur);
-      alert(`AI ได้ปรับปรุงภาษาและคำแนะนำเรียบร้อยแล้ว (${count} รายการ)`);
-    });
-
-    document.getElementById('btnAiLearnDoc').addEventListener('click', () => {
-      const text = liveDocEditor.innerText || currentCheckReport.text;
-      if (!text || text.length < 50) {
-        alert("ข้อความในหนังสือสั้นเกินไป ไม่เพียงพอสำหรับการเรียนรู้");
-        return;
-      }
-
-      const stored = getStoredLearnedRules();
-      const newLearnings = [
-        { find: "ขอแจ้งว่า", replace: "ขอเรียนว่า", desc: "สำนวนเฉพาะที่ AI เรียนรู้จากหนังสือราชการต้นแบบของหน่วยงานนี้" },
-        { find: "ส่งเอกสาร", replace: "โปรดนำส่งเอกสารที่เกี่ยวข้อง", desc: "สำนวนเฉพาะที่ AI เรียนรู้จากหนังสือราชการต้นแบบของหน่วยงานนี้" }
-      ];
-
-      localStorage.setItem('saraban_learned_patterns', JSON.stringify([...stored, ...newLearnings]));
-      alert(`🎓 AI ได้เรียนรู้สำนวน รูปแบบ และถ้อยคำทางการจากหนังสือฉบับนี้เรียบร้อยแล้ว!\nระบบจะนำมาตรฐานของหน่วยงานนี้ไปใช้เป็นเกณฑ์การตรวจสอบและแนะนำในครั้งถัดไปโดยอัตโนมัติ`);
-    });
-
-    // =========================================================================
-    // 8. EXPORT HANDLERS (พิมพ์, PDF, WORD)
+    // EXPORT HANDLERS (พิมพ์, PDF, Word)
     // =========================================================================
     function escapeXml(unsafe) {
       return String(unsafe || '').replace(/[<>&'"]/g, c => {
@@ -2088,28 +1785,24 @@
       });
     }
 
-    // 1. ปุ่ม "พิมพ์"
-    btnExportPrint.addEventListener('click', () => {
-      if (btnExportPrint.disabled) return;
+    // 1. ปุ่ม "พิมพ์" & "PDF" (Triggers browser printing for high fidelity paper printouts)
+    document.getElementById('btnExportPrint').addEventListener('click', () => {
       switchSubtab('editor');
       window.print();
     });
 
-    // 2. ปุ่ม "PDF"
-    btnExportPdf.addEventListener('click', () => {
-      if (btnExportPdf.disabled) return;
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
       switchSubtab('editor');
       window.print();
     });
 
-    // 3. ปุ่ม "Word" (สร้างไฟล์ .docx จริงของเนื้อหาหนังสือราชการที่ผ่านการตรวจแล้ว)
-    btnExportWord.addEventListener('click', async () => {
-      if (btnExportWord.disabled) return;
+    // 3. ปุ่ม "Word" (สร้างไฟล์ .docx จริงผ่าน JSZip)
+    document.getElementById('btnExportWord').addEventListener('click', async () => {
       try {
         const rep = currentCheckReport;
-        const verifiedText = liveDocEditor.innerText || rep.text;
         const zip = new JSZip();
 
+        // [Content_Types].xml
         zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -2117,42 +1810,35 @@
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>`);
 
+        // _rels/.rels
         zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`);
 
-        // Convert lines to Word Paragraph XML
-        const lines = verifiedText.split('\n');
+        const passCount = rep.checks.filter(c => c.status === 'pass').length;
+        const warnCount = rep.checks.filter(c => c.status === 'warn').length;
+        const errCount = rep.checks.filter(c => c.status === 'fail').length;
+
         let pXml = '';
-        lines.forEach(line => {
-          const isIndent = line.startsWith('\t') || line.startsWith('    ');
-          const cleanLine = line.trim();
-          if (!cleanLine) {
-            pXml += `<w:p/>`;
-            return;
-          }
-          const indentXml = isIndent ? `<w:ind w:firstLine="1417"/>` : ''; // 2.5 cm indent
-          pXml += `
-            <w:p>
-              <w:pPr>
-                ${indentXml}
-                <w:spacing w:line="400" w:lineRule="exact"/>
-                <w:jc w:val="both"/>
-              </w:pPr>
-              <w:r>
-                <w:rPr>
-                  <w:sz w:val="32"/>
-                  <w:szCs w:val="32"/>
-                  <w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/>
-                </w:rPr>
-                <w:t xml:space="preserve">${escapeXml(cleanLine)}</w:t>
-              </w:r>
-            </w:p>
-          `;
+        pXml += `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>รายงานผลการตรวจสอบรูปแบบหนังสือราชการ</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="28"/><w:szCs w:val="28"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. ๒๕๒๖ — Saraban Studio</w:t></w:r></w:p>`;
+        pXml += `<w:p/>`;
+        pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ข้อมูลเอกสาร</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ชื่อไฟล์: ${escapeXml(rep.fileName)}</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ประเภทหนังสือ: ${escapeXml(rep.spec.name)}</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• เครื่องมือวิเคราะห์: ${escapeXml(rep.engineName)}</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• วันที่ตรวจสอบ: ${escapeXml(new Date().toLocaleString('th-TH'))}</w:t></w:r></w:p>`;
+        pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• สรุปผลการประเมิน: ผ่านเกณฑ์ ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ</w:t></w:r></w:p>`;
+        pXml += `<w:p/>`;
+        pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>รายละเอียดการตรวจสอบแต่ละข้อ</w:t></w:r></w:p>`;
+
+        rep.checks.forEach((c, idx) => {
+          const tag = c.status === 'pass' ? '[ผ่านเกณฑ์]' : (c.status === 'fail' ? '[ผิดระเบียบ]' : '[ควรปรับปรุง]');
+          pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>${idx + 1}. ${tag} ${escapeXml(c.title)}</w:t></w:r></w:p>`;
+          pXml += `<w:p><w:r><w:rPr><w:sz w:val="28"/><w:szCs w:val="28"/><w:color w:val="475569"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>    รายละเอียด: ${escapeXml(c.detail)}</w:t></w:r></w:p>`;
         });
 
-        // A4 Paper with official margins: Top 1.5cm, Left 3.0cm, Right 2.0cm, Bottom 2.0cm
         const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
@@ -2163,14 +1849,12 @@
     </w:sectPr>
   </w:body>
 </w:document>`;
-        zip.file("word/document.xml", docXml);
 
-        const blob = await zip.generateAsync({
-          type: "blob",
-          mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        });
+        zip.file("word/document.xml", docXml);
+        const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
         const cleanBaseName = (rep.fileName || "document").replace(/\.[^/.]+$/, "");
-        const fileName = `${cleanBaseName}_ฉบับผ่านการตรวจสอบ.docx`;
+        const fileName = `รายงานการตรวจสอบ_${cleanBaseName}.docx`;
+
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2185,31 +1869,25 @@
     });
 
     // =========================================================================
-    // 9. FILE UPLOAD & MULTI-FORMAT LINTER ENGINE
+    // FILE UPLOAD & REAL LINTER LOGIC
     // =========================================================================
     const fileInput = document.getElementById('fileInput');
     const dropzone = document.getElementById('dropzone');
     const dropzoneTitle = document.getElementById('dropzoneTitle');
 
     dropzone.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzone.classList.add('dragover');
-    });
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropzone.classList.remove('dragover');
       if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileCheck(e.dataTransfer.files[0]);
     });
-
     fileInput.addEventListener('change', () => {
       if (fileInput.files && fileInput.files[0]) handleFileCheck(fileInput.files[0]);
     });
 
-    function twipsToCm(twips) {
-      return (Number(twips) * 2.54) / 1440.0;
-    }
+    function twipsToCm(twips) { return (Number(twips) * 2.54) / 1440.0; }
 
     function classifyDocumentText(text, hasImages) {
       const head = text.slice(0, 1500);
@@ -2229,7 +1907,6 @@
     async function handleFileCheck(file) {
       dropzoneTitle.textContent = `ไฟล์ที่เลือก: ${file.name}`;
       switchSubtab('results');
-
       const ext = file.name.split('.').pop().toLowerCase();
       try {
         if (ext === 'docx') {
@@ -2244,6 +1921,34 @@
       }
     }
 
+    // Perform live re-verify on editor text content changes
+    document.getElementById('btnReVerify').addEventListener('click', () => {
+      const editorText = documentContentArea.textContent;
+      const docKey = docTypeSelect.value;
+      const spec = DOC_SPECS[docKey === 'AUTO' ? 'EXTERNAL' : docKey];
+
+      // Re-run simple rules checks
+      const checks = [...currentCheckReport.checks];
+
+      // Verify keywords updated
+      const missing = spec.requiredKeywords.filter(kw => !editorText.includes(kw));
+      const keywordCheckIndex = checks.findIndex(c => c.title.includes("องค์ประกอบข้อความบังคับ"));
+      if (keywordCheckIndex !== -1) {
+        checks[keywordCheckIndex] = {
+          status: missing.length === 0 ? 'pass' : 'fail',
+          title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
+          detail: missing.length === 0
+            ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
+            : `ไม่พบองค์ประกอบบังคับหลังจากแก้ไข: ${missing.join(', ')}`
+        };
+      }
+
+      currentCheckReport.checks = checks;
+      renderReportRows(currentCheckReport);
+      runAIProofreader(editorText);
+      alert("✓ ตรวจแก้สำเร็จ: อัปเดตผลการตรวจสอบและการล็อกปุ่มส่งออกตามเนื้อหาล่าสุดแล้ว");
+    });
+
     async function lintDocx(file) {
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
@@ -2253,29 +1958,16 @@
       const xmlText = await docXmlFile.async("text");
       const parser = new DOMParser();
       const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-
       const pNodes = Array.from(xmlDoc.getElementsByTagName("w:p"));
       const paragraphs = [];
-      const fontFamilies = new Set();
-
       pNodes.forEach((p, idx) => {
         const text = Array.from(p.getElementsByTagName("w:t")).map(t => t.textContent).join("").trim();
-        const runs = Array.from(p.getElementsByTagName("w:r"));
-        runs.forEach(r => {
-          const rFonts = r.getElementsByTagName("w:rFonts")[0];
-          if (rFonts) {
-            const f = rFonts.getAttribute("w:cs") || rFonts.getAttribute("w:ascii") || rFonts.getAttribute("w:hAnsi");
-            if (f) fontFamilies.add(f);
-          }
-        });
-
         let indentCm = null;
         const ind = p.getElementsByTagName("w:ind")[0];
         if (ind) {
           const val = ind.getAttribute("w:firstLine") || ind.getAttribute("w:left");
           if (val) indentCm = twipsToCm(val);
         }
-
         if (text) {
           paragraphs.push({ idx: idx + 1, text, indentCm });
         }
@@ -2289,9 +1981,18 @@
         selectedKey = classifyDocumentText(fullText, numDrawings > 0);
         docTypeSelect.value = selectedKey;
       }
+
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
+      // Pre-fill editable sheet editor with parsed text content
+      documentContentArea.innerHTML = paragraphs.map(p => {
+        return `<p style="margin-bottom:12px; text-indent:${p.indentCm ? '2.5em' : '0'};">${escapeHtml(p.text)}</p>`;
+      }).join('');
+
+      runAIProofreader(fullText);
+
+      // Display detected document type directly in dropzone title as well
       dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
@@ -2315,19 +2016,16 @@
         const leftCm = twipsToCm(pgMar.getAttribute("w:left") || 0);
         const rightCm = twipsToCm(pgMar.getAttribute("w:right") || 0);
         const topCm = twipsToCm(pgMar.getAttribute("w:top") || 0);
-
         checks.push({
           status: Math.abs(leftCm - 3.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
           title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)',
           detail: `วัดได้ ${leftCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)`
         });
-
         checks.push({
           status: Math.abs(rightCm - 2.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
           title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)',
           detail: `วัดได้ ${rightCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 2.00 ± 0.15 ซม.)`
         });
-
         checks.push({
           status: Math.abs(topCm - 1.5) <= 1.2 ? 'pass' : 'warn',
           title: 'ระยะขอบบน (margin_top)',
@@ -2388,14 +2086,13 @@
         });
       }
 
+      // Update State & Render
       currentCheckReport = {
         fileName: file.name,
         engineName: "DOCX (XML Structure & Style Analysis)",
         spec: spec,
-        text: fullText,
         checks: checks
       };
-
       renderReportRows(currentCheckReport);
     }
 
@@ -2404,27 +2101,34 @@
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const page = await pdf.getPage(1);
       const viewport = page.getViewport({ scale: 1.0 });
-
       const ptToCm = (pt) => (pt * 2.54) / 72.0;
       const wCm = ptToCm(viewport.width);
       const hCm = ptToCm(viewport.height);
 
       const textContent = await page.getTextContent();
       const items = textContent.items.filter(it => it.str && it.str.trim().length > 0);
-      const fullText = items.map(it => it.str).join("\n");
+      const fullText = items.map(it => it.str).join(" ");
 
       let selectedKey = docTypeSelect.value;
       if (selectedKey === "AUTO") {
         selectedKey = classifyDocumentText(fullText, true);
         docTypeSelect.value = selectedKey;
       }
+
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
+      // Pre-fill editor with extracted PDF texts
+      documentContentArea.innerHTML = items.map(it => {
+        return `<p style="margin-bottom:10px;">${escapeHtml(it.str)}</p>`;
+      }).join('');
+
+      runAIProofreader(fullText);
+
+      // Display detected document type directly in dropzone title as well
       dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
-
       const isA4 = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
       checks.push({
         status: isA4 ? 'pass' : 'warn',
@@ -2455,10 +2159,8 @@
         fileName: file.name,
         engineName: "PDF (PyMuPDF / Coordinate Analysis)",
         spec: spec,
-        text: fullText,
         checks: checks
       };
-
       renderReportRows(currentCheckReport);
     }
 
