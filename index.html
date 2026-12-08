@@ -45,6 +45,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: var(--font-ui);
       background-color: var(--bg);
@@ -91,6 +92,7 @@
 
     .brand-title { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
     .brand-sub { font-size: 12px; color: var(--muted); }
+
     .nav-pills { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .neu-btn {
@@ -219,12 +221,13 @@
 
     .menu-title-th { font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .menu-title-en { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
+
     .menu-pill { font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 999px; box-shadow: var(--neu-in-sm); }
     .pill-pink { color: var(--pastel-pink-ink); background: var(--pastel-pink-bg); }
     .pill-mint { color: var(--pastel-mint-ink); background: var(--pastel-mint-bg); }
     .pill-lavender { color: var(--pastel-lavender-ink); background: var(--pastel-lavender-bg); }
 
-    /* Panels & Layout */
+    /* Panels & Layout matching Export.jpg */
     .neu-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -256,6 +259,7 @@
     .const-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .const-val { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
 
+    /* Horizontal 2-Column Controls Grid (Step 1 & Step 2 Side-by-Side) */
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -306,15 +310,16 @@
     .dropzone-title { font-size: 14px; font-weight: 600; margin-top: 8px; margin-bottom: 2px; }
     .dropzone-sub { font-size: 11px; color: var(--muted); }
 
+    /* Tabs across center */
     .subtabs-wrap {
       display: flex;
       justify-content: flex-start;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    /* Verification Results Card */
+    /* Verification Results Card (Report) */
     .report-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -324,17 +329,47 @@
       margin-bottom: 24px;
     }
 
-    .report-head { margin-bottom: 18px; }
-    .report-filename { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-    .report-meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .report-head {
+      margin-bottom: 18px;
+    }
 
-    .badge-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-    .badge-pill { font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 999px; }
+    .report-filename {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .report-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .badge-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
     .badge-pill.pass { background: #dcfce7; color: #15803d; }
     .badge-pill.warn { background: #fef3c7; color: #b45309; }
     .badge-pill.err  { background: #fee2e2; color: #b91c1c; }
 
-    .check-list { display: flex; flex-direction: column; gap: 12px; }
+    /* Detailed Verification Rows matching Export.jpg */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
     .check-item-row {
       background: #ffffff;
@@ -362,6 +397,7 @@
       min-width: 68px;
       text-align: center;
     }
+
     .check-tag.pass { background: #dcfce7; color: #15803d; }
     .check-tag.warn { background: #fef3c7; color: #b45309; }
     .check-tag.fail { background: #fee2e2; color: #b91c1c; }
@@ -371,10 +407,10 @@
     .check-title { font-size: 14px; font-weight: 600; color: var(--ink); }
     .check-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Bottom 2-Column Section (Summary & Export) — Equal 50:50 Width */
+    /* Bottom 2-Column Section (Summary & Export) matching Export.jpg */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 24px;
       align-items: stretch;
     }
@@ -387,11 +423,41 @@
       padding: 22px;
     }
 
-    .summary-title { font-size: 14px; font-weight: 700; color: var(--pastel-mint-ink); margin-bottom: 8px; }
-    .summary-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-    .summary-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .summary-bullet-item { font-size: 12.5px; color: var(--ink); padding-left: 14px; position: relative; }
-    .summary-bullet-item::before { content: "•"; position: absolute; left: 0; color: var(--pastel-mint); font-weight: 700; }
+    .summary-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pastel-mint-ink);
+      margin-bottom: 8px;
+    }
+
+    .summary-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-bullet-item {
+      font-size: 12.5px;
+      color: var(--ink);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .summary-bullet-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--pastel-mint);
+      font-weight: 700;
+    }
 
     /* Export Card Section */
     .export-card {
@@ -407,41 +473,18 @@
       text-align: center;
     }
 
-    .export-logo-text { font-family: var(--font-ui); font-size: 44px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 6px; }
-
-    .export-status-banner {
-      width: 100%;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+    .export-logo-text {
+      font-family: var(--font-ui);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
       margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .export-status-banner.locked { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
-    .export-status-banner.ready { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-
-    .export-doc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      background: #ffffff;
-      padding: 6px 16px;
-      border-radius: 999px;
-      box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
-      margin-bottom: 16px;
     }
 
     .export-buttons-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -450,7 +493,7 @@
       font-family: var(--font-ui);
       font-size: 13.5px;
       font-weight: 600;
-      padding: 11px 22px;
+      padding: 12px 22px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -463,135 +506,114 @@
       color: var(--ink);
     }
 
-    .export-btn:hover:not(:disabled) {
+    .export-btn:hover {
       transform: translateY(-2px);
       box-shadow: 8px 8px 16px #c4cddb, -8px -8px 16px #ffffff;
       color: var(--pastel-mint-ink);
     }
 
-    .export-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--neu-in-sm); }
+    .export-btn:active {
+      transform: translateY(1px);
+      box-shadow: var(--neu-in-sm);
+    }
 
-    .export-btn.primary:not(:disabled) {
+    .export-btn.primary {
       background: linear-gradient(135deg, #e6fbf7, #cbf3ec);
       color: var(--pastel-mint-ink);
       border-color: rgba(86, 197, 182, 0.4);
     }
 
-    .export-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-      filter: grayscale(1);
-    }
-
-    /* Live Preview & Interactive Editor Panel */
-    .editor-container {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      box-shadow: var(--neu-out);
-      padding: 32px 36px;
-      margin-bottom: 24px;
-      border: 1px solid #cbd5e1;
-    }
-
-    .editor-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .editor-paper {
-      min-height: 520px;
-      padding: 40px 48px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-      font-family: var(--font-doc);
-      font-size: 16pt;
-      line-height: 1.5;
-      color: #0f172a;
-      outline: none;
-      border-radius: 8px;
-      white-space: pre-wrap;
-    }
-
-    .editor-paper:focus {
-      border-color: var(--pastel-mint);
-      box-shadow: 0 0 0 3px rgba(86, 197, 182, 0.2);
-    }
-
-    /* AI Proofreading & Learning Styles */
-    .ai-assistant-card {
+    /* Rules & Blueprint Panels */
+    .rule-section-block {
+      padding: 18px 20px;
+      border-radius: 16px;
       background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      margin-bottom: 16px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--neu-out);
-      padding: 26px 30px;
-      margin-bottom: 24px;
     }
 
-    .ai-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .ai-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #f4f0fc;
-      color: #5d489c;
-      font-size: 12px;
+    .rule-section-title {
+      font-size: 15px;
       font-weight: 600;
+      color: var(--pastel-mint-ink);
+      margin-bottom: 10px;
     }
 
-    .suggestion-item {
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { font-size: 13.5px; padding-left: 16px; position: relative; }
+    .rule-item::before { content: "•"; position: absolute; left: 0; color: var(--pastel-mint); font-weight: 700; }
+    .rule-strict {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--err-bg);
+      color: var(--err);
+      margin-right: 6px;
+    }
+
+    /* Visual A4 Blueprint */
+    .a4-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      width: 420px;
+      height: 594px;
       background: #ffffff;
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
-      border-left: 4px solid var(--pastel-lavender-ink);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      position: relative;
+      font-family: var(--font-doc);
+      color: #111827;
+      flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .sug-left { flex: 1; }
-    .sug-title { font-size: 14px; font-weight: 600; color: var(--ink); }
-    .sug-desc { font-size: 13px; color: var(--muted); margin-top: 3px; }
-    .sug-word-tag { font-weight: 700; color: #b91c1c; text-decoration: line-through; }
-    .sug-rec-tag { font-weight: 700; color: #15803d; }
-
-    .ai-learn-panel {
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: #f8faff;
-      border: 1px dashed #a18cd1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+    .a4-margin-guide {
+      position: absolute;
+      top: 30px;
+      left: 60px;
+      right: 40px;
+      bottom: 40px;
+      border: 1px dashed rgba(86, 197, 182, 0.65);
+      pointer-events: none;
     }
 
-    /* Print Stylesheet */
+    .guide-tag {
+      position: absolute;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(235, 251, 248, 0.92);
+      color: var(--pastel-mint-ink);
+      border: 1px solid rgba(86, 197, 182, 0.4);
+      white-space: nowrap;
+    }
+
+    .empty-state-box {
+      padding: 48px 24px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      color: var(--muted);
+    }
+
+    /* Print Stylesheet for PDF/Print Export */
     @media print {
       body { background: #ffffff; color: #000000; font-family: var(--font-doc); }
-      .topbar, .constants-bar, .controls-grid, .subtabs-wrap, .export-card, [data-nav], .editor-toolbar, .ai-assistant-card { display: none !important; }
+      .topbar, .constants-bar, .controls-grid, .subtabs-wrap, .export-card, [data-nav] { display: none !important; }
       .main-wrap, .report-card { padding: 0; margin: 0; box-shadow: none; border: none; width: 100%; max-width: 100%; }
       .check-item-row { box-shadow: none; border: 1px solid #e2e8f0; page-break-inside: avoid; }
     }
@@ -605,7 +627,7 @@
     @media (max-width: 600px) {
       .constants-bar { grid-template-columns: 1fr; }
       .topbar, .main-wrap { padding-left: 16px; padding-right: 16px; }
-      .export-logo-text { font-size: 34px; }
+      .export-logo-text { font-size: 36px; }
     }
   </style>
 </head>
@@ -641,7 +663,7 @@
           <span>ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม</span>
         </div>
         <h1 class="landing-heading">ระบบบริหารจัดการงานเอกสารและตรวจรูปแบบหนังสือราชการ</h1>
-        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า พร้อมระบบ AI แนะนำภาษาราชการและตรวจคำผิดอัจฉริยะ</p>
+        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า และองค์ประกอบทางกฎหมายของหนังสือราชการทั้ง 11 ชนิดแบบอัตโนมัติ</p>
 
         <div class="menu-grid">
           <button type="button" class="menu-card-btn" data-nav="proposal">
@@ -666,7 +688,7 @@
             </div>
             <div class="menu-title-th">ตรวจสอบหนังสือราชการ</div>
             <div class="menu-title-en">Government Document Verification</div>
-            <span class="menu-pill pill-mint">พร้อมใช้งาน • ครบ 11 แบบ</span>
+            <span class="menu-pill pill-mint">พร้อมใช้งาน •</span>
           </button>
 
           <button type="button" class="menu-card-btn" data-nav="schedule">
@@ -685,9 +707,9 @@
       </div>
     </section>
 
-    <!-- VIEW 2: VERIFICATION & EXPORT TOOL -->
+    <!-- VIEW 2: VERIFICATION & EXPORT TOOL (LAYOUT MATCHING Export.jpg) -->
     <section id="view-verify" class="view active">
-
+      
       <!-- Top Banner / Global Constants Panel -->
       <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
         <div class="section-head">
@@ -726,7 +748,7 @@
       <div class="controls-grid">
         <!-- Left: Step 1 Select Document Type -->
         <div class="control-card">
-          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ (แบบที่ 1 – 11)</label>
+          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ</label>
           <select id="docTypeSelect" class="neu-select">
             <option value="EXTERNAL" selected>1. หนังสือภายนอก</option>
             <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ</option>
@@ -761,14 +783,27 @@
 
       <!-- Navigation Tabs (Center) -->
       <div class="subtabs-wrap" role="tablist">
-        <button type="button" class="neu-btn active" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
-        <button type="button" class="neu-btn" data-subtab="editor" id="tabBtnEditor">📝 พรีวิวและแก้ไขเอกสาร (Live Editor)</button>
-        <button type="button" class="neu-btn" data-subtab="ai" id="tabBtnAi">🤖 AI แนะนำภาษา & ตรวจคำผิด</button>
-        <button type="button" class="neu-btn" data-subtab="rules">กฎการจัดวางเชิงลึก (Component Rules)</button>
+        <button type="button" class="neu-btn" data-subtab="rules">กฎการจัดวางเชิงลึก (Component & Spacing Rules)</button>
         <button type="button" class="neu-btn" data-subtab="blueprint">ผังจำลองพิกัด A4 (Visual Blueprint)</button>
+        <button type="button" class="neu-btn active" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
       </div>
 
-      <!-- Tab Panel 1: Linter Report (Active by Default) -->
+      <!-- Tab Panel 1: Component & Spacing Rules -->
+      <div id="subtab-rules" class="subtab-panel" style="display: none; margin-bottom: 24px;">
+        <div id="rulesContentContainer"></div>
+      </div>
+
+      <!-- Tab Panel 2: Visual A4 Blueprint -->
+      <div id="subtab-blueprint" class="subtab-panel" style="display: none; margin-bottom: 24px;">
+        <div class="a4-container">
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
+            ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
+          </div>
+          <div class="a4-sheet" id="a4SheetPreview"></div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: Linter Report (Active by Default as in Export.jpg) -->
       <div id="subtab-results" class="subtab-panel" style="margin-bottom: 24px;">
         <div class="report-card" id="linterResultsCard">
           <div class="report-head">
@@ -780,128 +815,48 @@
               <span class="badge-pill err" id="badgeErrCount">ผิดระเบียบ 0</span>
             </div>
           </div>
-          <div class="check-list" id="checkItemsContainer"></div>
-        </div>
-      </div>
 
-      <!-- Tab Panel 2: Live Document Editor & Preview -->
-      <div id="subtab-editor" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="editor-container">
-          <div class="editor-toolbar">
-            <div>
-              <strong style="font-size: 16px;">พรีวิวและแก้ไขเนื้อหาหนังสือราชการ</strong>
-              <div style="font-size: 13px; color: var(--muted);">คุณสามารถแก้ไขข้อความในกล่องด้านล่างได้โดยตรง และกดปุ่มบันทึกเพื่อตรวจซ้ำอัตโนมัติ</div>
-            </div>
-            <div style="display: flex; gap: 10px;">
-              <button type="button" class="neu-btn" id="btnResetEditor">↺ คืนค่าเดิม</button>
-              <button type="button" class="neu-btn" style="color: var(--pastel-mint-ink); font-weight: 600;" id="btnSaveAndRelint">💾 บันทึกและตรวจซ้ำ (Re-verify)</button>
-            </div>
-          </div>
-          <div class="editor-paper" id="liveDocEditor" contenteditable="true" spellcheck="false"></div>
-        </div>
-      </div>
-
-      <!-- Tab Panel 3: AI Official Tone & Proofreading -->
-      <div id="subtab-ai" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="ai-assistant-card">
-          <div class="ai-head-row">
-            <div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <h3 style="font-size: 18px; font-weight: 700;">AI ตรวจคำผิด & ยกระดับภาษาราชการ (Official Tone Assistant)</h3>
-                <span class="ai-badge">AI Assistant</span>
-              </div>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">แนะนำการเปลี่ยนภาษาพูดเป็นภาษาราชการ และตรวจคำที่สะกดผิดบ่อย (เป็นส่วนแนะนำ จะแก้ไขหรือไม่ก็ได้)</p>
-            </div>
-            <button type="button" class="neu-btn" id="btnApplyAllAi" style="color: #15803d; font-weight: 600;">✨ นำคำแนะนำทั้งหมดไปปรับใช้</button>
-          </div>
-
-          <div id="aiSuggestionsList"></div>
-
-          <!-- Section 4: AI Institutional Learning Button -->
-          <div class="ai-learn-panel">
-            <div>
-              <div style="font-size: 14.5px; font-weight: 700; color: #4c1d95;">🎓 คลังการเรียนรู้รูปแบบและภาษาเฉพาะของหน่วยงาน</div>
-              <div style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">
-                หากหนังสือฉบับนี้เป็นแบบฟอร์มที่ถูกต้องสมบูรณ์ คุณสามารถกดให้ AI จดจำสำนวนและรูปแบบ เพื่อใช้เป็นมาตรฐานองค์กรในการตรวจครั้งถัดไปได้
-              </div>
-            </div>
-            <button type="button" class="neu-btn" id="btnAiLearnDoc" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #6b21a8; font-weight: 600; border-color: #c084fc;">
-              🎓 ให้ AI เรียนรู้หนังสือราชการฉบับนี้
-            </button>
+          <div class="check-list" id="checkItemsContainer">
+            <!-- Rows rendered dynamically by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Tab Panel 4: Component & Spacing Rules -->
-      <div id="subtab-rules" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div id="rulesContentContainer"></div>
-      </div>
-
-      <!-- Tab Panel 5: Visual A4 Blueprint -->
-      <div id="subtab-blueprint" class="subtab-panel" style="display: none; margin-bottom: 24px;">
-        <div class="a4-container">
-          <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
-            ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
-          </div>
-          <div class="a4-sheet" id="a4SheetPreview"></div>
-        </div>
-      </div>
-
-      <!-- Bottom Grid: Left Summary Card + Right Export Card (Equal 50:50 Width) -->
+      <!-- Bottom Grid: Left Summary Card + Right Export Card -->
       <div class="bottom-grid">
         <!-- Left: Summary Parameters Card -->
-        <div class="summary-card" id="quickSpecSummary"></div>
+        <div class="summary-card" id="quickSpecSummary">
+          <!-- Populated by JS -->
+        </div>
 
-        <!-- Right: Export Section (Equal 50:50 Width with Only Print, PDF, and Word) -->
+        <!-- Right: Export Section -->
         <div class="export-card" id="exportSection">
           <div class="export-logo-text">Export</div>
-
-          <!-- Strict Gatekeeper Banner -->
-          <div class="export-status-banner ready" id="exportGateBanner">
-            <span id="exportGateIcon">✓</span>
-            <span id="exportGateMessage">เอกสารผ่านเกณฑ์การตรวจสอบสมบูรณ์ — สามารถดึงไฟล์ออกได้</span>
-          </div>
-
-          <!-- Document Type Indicator in Export Card -->
-          <div class="export-doc-badge" id="exportDocTypeNotice">
-            <span style="color: var(--muted); font-size: 12px;">ประเภทหนังสือ:</span>
-            <strong id="exportDocTypeName" style="color: var(--pastel-mint-ink); font-weight: 700;">1. หนังสือภายนอก (External Document)</strong>
-          </div>
-
           <p style="font-size: 13px; color: var(--muted); max-width: 480px; margin-bottom: 20px;">
-            ส่งออกไฟล์หนังสือราชการที่คุณนำเข้าและผ่านการตรวจถูกต้องแล้ว โดยระเบียบอนุญาตให้ดึงออกเมื่อถูกต้องสมบูรณ์เท่านั้น
+            ส่งออกผลการตรวจสอบรูปแบบหนังสือราชการเป็นรายงานทางการเพื่อใช้แนบประกอบการพิจารณาหรืออ้างอิง
           </p>
-
           <div class="export-buttons-row">
-            <!-- 1. Print Button -->
-            <button type="button" class="export-btn" id="btnExportPrint">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              พิมพ์
-            </button>
-
-            <!-- 2. PDF Button -->
             <button type="button" class="export-btn primary" id="btnExportPdf">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <path d="M6 14h12v8H6z"/>
               </svg>
-              PDF
+              พิมพ์ / บันทึกรายงาน PDF
             </button>
-
-            <!-- 3. Word Button -->
-            <button type="button" class="export-btn" id="btnExportWord">
+            <button type="button" class="export-btn" id="btnExportTxt">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <path d="M8 13l2 5 2-5 2 5 2-5"></path>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
               </svg>
-              Word
+              ดาวน์โหลด Text (.txt)
+            </button>
+            <button type="button" class="export-btn" id="btnExportJson">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="m10 12-2 2 2 2m4-4 2 2-2 2"/>
+              </svg>
+              ดาวน์โหลดข้อมูล JSON
             </button>
           </div>
         </div>
@@ -972,151 +927,323 @@
 
     const DOC_SPECS = {
       EXTERNAL: {
-        id: "EXTERNAL", formNo: 1, regulationClause: "ข้อ 11",
+        id: "EXTERNAL",
+        formNo: 1,
+        regulationClause: "ข้อ 11",
         name: "1. หนังสือภายนอก (External Document)",
         definition: "หนังสือติดต่อราชการที่เป็นแบบพิธี โดยใช้กระดาษครุฑ เป็นหนังสือติดต่อระหว่างส่วนราชการ หรือส่วนราชการมีถึงหน่วยงานอื่นใดซึ่งมิใช่ส่วนราชการ หรือที่มีถึงบุคคลภายนอก จัดทำตามแบบที่ 1",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 0.0, closingIndentCm: 5.0,
-        requiredKeywords: ["ที่", "เรื่อง", "เรียน", "ขอแสดงความนับถือ"], forbiddenKeywords: [],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 0.0,
+        closingIndentCm: 5.0,
+        requiredKeywords: ["ที่", "เรื่อง", "เรียน", "ขอแสดงความนับถือ"],
+        forbiddenKeywords: [],
         sections: [
-          { title: "1.1 ส่วนหัวกระดาษ", items: ["ตราครุฑ: สูง 3.0 ซม. ห่างขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ", "ที่: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ระนาบเดียวกับแนวเท้าครุฑ", "ส่วนราชการเจ้าของหนังสือ: จัดวางทางด้านขวา ระนาบเดียวกับ 'ที่' หรือห่างครุฑ 1 Enter + Before 6 pt", "วัน เดือน ปี: จุดเริ่มต้นชื่อเดือนอยู่ตรงกึ่งกลางหน้ากระดาษ (1 Enter + Before 6 pt)"] },
-          { title: "1.2 ส่วนระบุเรื่องและผู้รับ", items: ["เรื่อง: ชิดกั้นหน้าซ้าย เว้นวรรค 2 เคาะ ห่างจากวันเดือนปี 1 Enter + Before 6 pt", "เรียน: ชิดกั้นหน้าซ้าย ห่างจากบรรทัดเรื่อง 1 Enter + Before 6 pt", "อ้างถึง / สิ่งที่ส่งมาด้วย (ถ้ามี): ชิดกั้นหน้าซ้าย ห่างกัน 1 Enter + Before 6 pt"] },
-          { title: "1.3 ส่วนเนื้อหาและการลงนาม", items: ["เนื้อหา 3 ภาค: ย่อหน้า 2.5 ซม. (2 Tab) จากกั้นหน้าซ้าย แต่ละภาคห่างกัน 1 Enter + Before 6 pt", "คำลงท้าย ('ขอแสดงความนับถือ'): เยื้องขวา ห่างจากภาคสรุป 1 Enter + Before 12 pt", "การลงชื่อ: เว้น 4 Enter พิมพ์ (ชื่อเต็ม) และตำแหน่ง จัดกึ่งกลางเทียบกับคำลงท้าย", "ส่วนราชการเจ้าของเรื่อง (มุมล่างซ้าย): ชิดกั้นหน้าซ้าย มีชื่อหน่วยงาน โทร. และไปรษณีย์อิเล็กทรอนิกส์"] }
+          {
+            title: "1.1 ส่วนหัวกระดาษ",
+            items: [
+              "ตราครุฑ: สูง 3.0 ซม. ห่างจากขอบบน 1.5 ซม. จัดกึ่งกลางหน้ากระดาษ",
+              "ที่: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) ระนาบเดียวกับแนวเท้าครุฑ",
+              "ส่วนราชการเจ้าของหนังสือ: จัดวางทางด้านขวา ระนาบเดียวกับ 'ที่' หรือห่างครุฑ 1 Enter + Before 6 pt",
+              "วัน เดือน ปี: จุดเริ่มต้นชื่อเดือนอยู่ตรงกึ่งกลางหน้ากระดาษ (1 Enter + Before 6 pt)"
+            ]
+          },
+          {
+            title: "1.2 ส่วนระบุเรื่องและผู้รับ",
+            items: [
+              "เรื่อง: ชิดกั้นหน้าซ้าย (X = 3.0 ซม.) เว้นวรรค 2 เคาะ ห่างจากวันเดือนปี 1 Enter + Before 6 pt",
+              "เรียน: ชิดกั้นหน้าซ้าย ห่างจากบรรทัดเรื่อง 1 Enter + Before 6 pt",
+              "อ้างถึง / สิ่งที่ส่งมาด้วย (ถ้ามี): ชิดกั้นหน้าซ้าย ห่างกัน 1 Enter + Before 6 pt"
+            ]
+          },
+          {
+            title: "1.3 ส่วนเนื้อหาและการลงนาม",
+            items: [
+              "เนื้อหา 3 ภาค: ย่อหน้า 2.5 ซม. (2 Tab) จากกั้นหน้าซ้าย แต่ละภาคห่างกัน 1 Enter + Before 6 pt",
+              "คำลงท้าย ('ขอแสดงความนับถือ'): เยื้องขวา ห่างจากภาคสรุป 1 Enter + Before 12 pt",
+              "การลงชื่อ: เว้น 4 Enter พิมพ์ (ชื่อเต็ม) และตำแหน่ง จัดกึ่งกลางเทียบกับคำลงท้าย",
+              "ส่วนราชการเจ้าของเรื่อง (มุมล่างซ้าย): ชิดกั้นหน้าซ้าย มีชื่อหน่วยงาน โทร. และไปรษณีย์อิเล็กทรอนิกส์"
+            ]
+          }
         ]
       },
+
       INTERNAL_MEMO: {
-        id: "INTERNAL_MEMO", formNo: 2, regulationClause: "ข้อ 12",
+        id: "INTERNAL_MEMO",
+        formNo: 2,
+        regulationClause: "ข้อ 12",
         name: "2. หนังสือภายใน / บันทึกข้อความ (Internal Memo)",
         definition: "หนังสือติดต่อราชการที่เป็นแบบพิธีน้อยกว่าหนังสือภายนอก ติดต่อภายในกระทรวง ทบวง กรม หรือจังหวัดเดียวกัน โดยใช้กระดาษบันทึกข้อความ แบบที่ 2",
-        hasGaruda: true, garudaHeightCm: 1.5, garudaAlign: "left", firstLineIndentCm: 2.5,
+        hasGaruda: true,
+        garudaHeightCm: 1.5,
+        garudaAlign: "left",
+        firstLineIndentCm: 2.5,
         requiredKeywords: ["บันทึกข้อความ", "ส่วนราชการ", "ที่", "วันที่", "เรื่อง", "เรียน"],
         forbiddenKeywords: ["ขอแสดงความนับถือ", "ขอแสดงความเคารพ"],
         sections: [
-          { title: "2.1 ส่วนหัวบันทึกข้อความ", items: ["ตราครุฑ: สูง 1.5 ซม. ชิดด้านซ้าย ห่างขอบบน 1.5 ซม.", "คำว่า 'บันทึกข้อความ': ขนาด 29 pt ตัวหนา จัดกึ่งกลางกระดาษ ระดับเดียวกับเท้าครุฑ", "ส่วนราชการ / ที่ / วันที่ / เรื่อง: คำนำหน้าขนาด 20 pt ตัวหนา (ข้อความต่อท้าย 16 pt ปกติ)", "เรียน: ขนาด 16 pt ตัวหนา ชิดกั้นหน้าซ้าย ห่างจากเรื่อง 1 Enter + Before 6 pt"] },
-          { title: "2.2 ส่วนเนื้อหาและการลงนาม", items: ["เนื้อหา: ย่อหน้า 2.5 ซม. (2 Tab) ห่างกันภาคละ 1 Enter + Before 6 pt", "[STRICT] กฎเหล็ก: ห้ามมีคำลงท้าย เว้น 4 Enter ลงชื่อและตำแหน่งทางขวา"] }
+          {
+            title: "2.1 ส่วนหัวบันทึกข้อความ",
+            items: [
+              "ตราครุฑ: สูง 1.5 ซม. ชิดด้านซ้าย ห่างขอบบน 1.5 ซม.",
+              "คำว่า 'บันทึกข้อความ': ขนาด 29 pt ตัวหนา จัดกึ่งกลางกระดาษ ระดับเดียวกับเท้าครุฑ",
+              "ส่วนราชการ / ที่ / วันที่ / เรื่อง: คำนำหน้าขนาด 20 pt ตัวหนา (ข้อความต่อท้าย 16 pt ปกติ)",
+              "เรียน: ขนาด 16 pt ตัวหนา ชิดกั้นหน้าซ้าย ห่างจากเรื่อง 1 Enter + Before 6 pt"
+            ]
+          },
+          {
+            title: "2.2 ส่วนเนื้อหาและการลงนาม",
+            items: [
+              "เนื้อหา: ย่อหน้า 2.5 ซม. (2 Tab) ห่างกันภาคละ 1 Enter + Before 6 pt",
+              "[STRICT] กฎเหล็ก: ห้ามมีคำลงท้าย เว้น 4 Enter ลงชื่อและตำแหน่งทางขวา"
+            ]
+          }
         ]
       },
+
       STAMPED: {
-        id: "STAMPED", formNo: 3, regulationClause: "ข้อ 13 และ 14",
+        id: "STAMPED",
+        formNo: 3,
+        regulationClause: "ข้อ 13 และ 14",
         name: "3. หนังสือประทับตรา (Stamped Document)",
         definition: "หนังสือที่ใช้ประทับตราแทนการลงชื่อหัวหน้าส่วนราชการระดับกรมขึ้นไป ใช้ในกรณีไม่ใช่เรื่องสำคัญ 6 กรณี จัดทำตามแบบที่ 3",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5,
-        requiredKeywords: ["ที่", "ถึง"], forbiddenKeywords: ["เรียน", "เรื่อง", "ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        requiredKeywords: ["ที่", "ถึง"],
+        forbiddenKeywords: ["เรียน", "เรื่อง", "ขอแสดงความนับถือ"],
         sections: [
-          { title: "3.1 โครงสร้างและเงื่อนไข", items: ["[STRICT] คำขึ้นต้น: ใช้คำว่า 'ถึง' เท่านั้น (ห้ามมีคำว่า 'เรียน' และไม่มีบรรทัด 'เรื่อง')", "[STRICT] ส่วนหัว: ไม่มีส่วนราชการเจ้าของหนังสือมุมบนขวา และไม่มีวันเดือนปีในส่วนหัว", "ตราประทับกลมสีแดง: เส้นผ่านศูนย์กลางวงนอก 4.5 ซม. / วงใน 3.5 ซม. ประทับทับชื่อส่วนราชการ", "การลงชื่อกำกับ: เว้น 4 Enter ให้ผู้รับผิดชอบลงชื่อย่อกำกับตรา พร้อมวันเดือนปี"] }
+          {
+            title: "3.1 โครงสร้างและเงื่อนไข",
+            items: [
+              "[STRICT] คำขึ้นต้น: ใช้คำว่า 'ถึง' เท่านั้น (ห้ามมีคำว่า 'เรียน' และไม่มีบรรทัด 'เรื่อง')",
+              "[STRICT] ส่วนหัว: ไม่มีส่วนราชการเจ้าของหนังสือมุมบนขวา และไม่มีวันเดือนปีในส่วนหัว",
+              "ตราประทับกลมสีแดง: เส้นผ่านศูนย์กลางวงนอก 4.5 ซม. / วงใน 3.5 ซม. ประทับทับชื่อส่วนราชการ",
+              "การลงชื่อกำกับ: เว้น 4 Enter ให้ผู้รับผิดชอบลงชื่อย่อกำกับตรา พร้อมวันเดือนปี"
+            ]
+          }
         ]
       },
+
       ORDER: {
-        id: "ORDER", formNo: 4, regulationClause: "ข้อ 16",
+        id: "ORDER",
+        formNo: 4,
+        regulationClause: "ข้อ 16",
         name: "4.1 คำสั่ง (Order)",
         definition: "บรรดาข้อความที่ผู้บังคับบัญชาสั่งการให้ปฏิบัติโดยชอบด้วยกฎหมาย ใช้กระดาษครุฑ จัดทำตามแบบที่ 4",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 5.0,
-        requiredKeywords: ["คำสั่ง", "ที่", "เรื่อง", "ทั้งนี้ ตั้งแต่", "สั่ง ณ วันที่"], forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 5.0,
+        requiredKeywords: ["คำสั่ง", "ที่", "เรื่อง", "ทั้งนี้ ตั้งแต่", "สั่ง ณ วันที่"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "4.1.1 หัวเรื่องและข้อกำหนด", items: ["หัวเรื่อง (จัดกึ่งกลาง): บรรทัด 1 'คำสั่ง...' | บรรทัด 2 'ที่ ..../....' | บรรทัด 3 'เรื่อง ....'", "เนื้อหา: ย่อหน้า 2.5 ซม. อ้างเหตุผลและอำนาจกฎหมายที่ให้ออกคำสั่ง", "วันบังคับใช้: ย่อหน้า 2.5 ซม. 'ทั้งนี้ ตั้งแต่.... เป็นต้นไป'", "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'สั่ง ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อและตำแหน่ง"] }
+          {
+            title: "4.1.1 หัวเรื่องและข้อกำหนด",
+            items: [
+              "หัวเรื่อง (จัดกึ่งกลาง): บรรทัด 1 'คำสั่ง...' | บรรทัด 2 'ที่ ..../....' | บรรทัด 3 'เรื่อง ....'",
+              "เนื้อหา: ย่อหน้า 2.5 ซม. อ้างเหตุผลและอำนาจกฎหมายที่ให้ออกคำสั่ง",
+              "วันบังคับใช้: ย่อหน้า 2.5 ซม. 'ทั้งนี้ ตั้งแต่.... เป็นต้นไป'",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'สั่ง ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อและตำแหน่ง"
+            ]
+          }
         ]
       },
+
       REGULATION: {
-        id: "REGULATION", formNo: 5, regulationClause: "ข้อ 17",
+        id: "REGULATION",
+        formNo: 5,
+        regulationClause: "ข้อ 17",
         name: "4.2 ระเบียบ (Regulation)",
         definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่ได้วางไว้ เพื่อถือเป็นหลักปฏิบัติงานเป็นการประจำ จัดทำตามแบบที่ 5",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 5.0,
-        requiredKeywords: ["ระเบียบ", "ว่าด้วย", "พ.ศ.", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"], forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 5.0,
+        requiredKeywords: ["ระเบียบ", "ว่าด้วย", "พ.ศ.", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "4.2.1 โครงสร้างระเบียบ", items: ["หัวเรื่อง (จัดกึ่งกลาง): 'ระเบียบ...' -> 'ว่าด้วย...' -> 'พ.ศ. ....'", "คำปรารภ: ย่อหน้า 2.5 ซม. ห่างจาก พ.ศ. 1 Enter + Before 12 pt", "ข้อ ๑: 'ข้อ ๑ ระเบียบนี้เรียกว่า \"ระเบียบ...\"' | ข้อ ๒: 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่...'", "ข้อสุดท้ายก่อนขึ้นหมวด: ต้องระบุผู้รักษาการตามระเบียบ", "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"] }
+          {
+            title: "4.2.1 โครงสร้างระเบียบ",
+            items: [
+              "หัวเรื่อง (จัดกึ่งกลาง): 'ระเบียบ...' -> 'ว่าด้วย...' -> 'พ.ศ. ....'",
+              "คำปรารภ: ย่อหน้า 2.5 ซม. ห่างจาก พ.ศ. 1 Enter + Before 12 pt",
+              "ข้อ ๑: 'ข้อ ๑ ระเบียบนี้เรียกว่า \"ระเบียบ...\"' | ข้อ ๒: 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่...'",
+              "ข้อสุดท้ายก่อนขึ้นหมวด: ต้องระบุผู้รักษาการตามระเบียบ",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
+            ]
+          }
         ]
       },
+
       BYLAW: {
-        id: "BYLAW", formNo: 6, regulationClause: "ข้อ 18",
+        id: "BYLAW",
+        formNo: 6,
+        regulationClause: "ข้อ 18",
         name: "4.3 ข้อบังคับ (Bylaw / Statute)",
         definition: "บรรดาข้อความที่ผู้มีอำนาจหน้าที่กำหนดให้ใช้โดยอาศัยอำนาจของกฎหมายที่บัญญัติให้กระทำได้ จัดทำตามแบบที่ 6",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 5.0,
-        requiredKeywords: ["ข้อบังคับ", "ว่าด้วย", "พ.ศ.", "อาศัยอำนาจตามความใน", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"], forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 5.0,
+        requiredKeywords: ["ข้อบังคับ", "ว่าด้วย", "พ.ศ.", "อาศัยอำนาจตามความใน", "ข้อ ๑", "ข้อ ๒", "ประกาศ ณ วันที่"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "4.3.1 กฎเฉพาะของข้อบังคับ", items: ["[STRICT] หัวเรื่อง: ใช้คำว่า 'ข้อบังคับ (ชื่อส่วนราชการ)' จัดกึ่งกลาง", "[STRICT] คำปรารภ: บังคับต้องอ้างบทบัญญัติกฎหมาย เช่น 'อาศัยอำนาจตามความในมาตรา...'", "ข้อ ๑: 'ข้อบังคับนี้เรียกว่า...' | ข้อ ๒: 'ข้อบังคับนี้ให้ใช้บังคับตั้งแต่...'", "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"] }
+          {
+            title: "4.3.1 กฎเฉพาะของข้อบังคับ",
+            items: [
+              "[STRICT] หัวเรื่อง: ใช้คำว่า 'ข้อบังคับ (ชื่อส่วนราชการ)' จัดกึ่งกลาง",
+              "[STRICT] คำปรารภ: บังคับต้องอ้างบทบัญญัติกฎหมาย เช่น 'อาศัยอำนาจตามความในมาตรา...'",
+              "ข้อ ๑: 'ข้อบังคับนี้เรียกว่า...' | ข้อ ๒: 'ข้อบังคับนี้ให้ใช้บังคับตั้งแต่...'",
+              "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
+            ]
+          }
         ]
       },
+
       ANNOUNCEMENT: {
-        id: "ANNOUNCEMENT", formNo: 7, regulationClause: "ข้อ 20",
+        id: "ANNOUNCEMENT",
+        formNo: 7,
+        regulationClause: "ข้อ 20",
         name: "5.1 ประกาศ (Announcement)",
         definition: "บรรดาข้อความที่ทางราชการประกาศหรือชี้แจงให้ทราบ หรือแนะแนวทางปฏิบัติ จัดทำตามแบบที่ 7",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 5.0,
-        requiredKeywords: ["ประกาศ", "เรื่อง", "ประกาศ ณ วันที่"], forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 5.0,
+        requiredKeywords: ["ประกาศ", "เรื่อง", "ประกาศ ณ วันที่"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "5.1.1 โครงสร้างประกาศ", items: ["หัวเรื่อง (กึ่งกลาง): 'ประกาศ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'", "เนื้อหา: ย่อหน้า 2.5 ซม. ห่างจากเรื่อง 1 Enter + Before 12 pt", "วันประกาศ: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"] }
+          {
+            title: "5.1.1 โครงสร้างประกาศ",
+            items: [
+              "หัวเรื่อง (กึ่งกลาง): 'ประกาศ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "เนื้อหา: ย่อหน้า 2.5 ซม. ห่างจากเรื่อง 1 Enter + Before 12 pt",
+              "วันประกาศ: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
+            ]
+          }
         ]
       },
+
       STATEMENT: {
-        id: "STATEMENT", formNo: 8, regulationClause: "ข้อ 21",
+        id: "STATEMENT",
+        formNo: 8,
+        regulationClause: "ข้อ 21",
         name: "5.2 แถลงการณ์ (Official Statement)",
         definition: "บรรดาข้อความที่ทางราชการแถลงเพื่อทำความเข้าใจในกิจการ หรือเหตุการณ์ใด ๆ จัดทำตามแบบที่ 8",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5,
-        requiredKeywords: ["แถลงการณ์", "เรื่อง"], forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        requiredKeywords: ["แถลงการณ์", "เรื่อง"],
+        forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
         sections: [
-          { title: "5.2.1 โครงสร้างแถลงการณ์", items: ["ตราครุฑ: สูง 3.0 ซม. กึ่งกลางหน้ากระดาษ", "หัวเรื่อง (กึ่งกลาง): 'แถลงการณ์ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'", "[STRICT] กฎเหล็กส่วนท้าย: ไม่มีคำว่า 'ประกาศ ณ วันที่' และไม่ลงลายมือชื่อบุคคล ให้เว้น 4 Enter พิมพ์ (ส่วนราชการที่ออกแถลงการณ์) และ (วัน เดือน ปี) เยื้องทางขวา"] }
+          {
+            title: "5.2.1 โครงสร้างแถลงการณ์",
+            items: [
+              "ตราครุฑ: สูง 3.0 ซม. กึ่งกลางหน้ากระดาษ",
+              "หัวเรื่อง (กึ่งกลาง): 'แถลงการณ์ (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "[STRICT] กฎเหล็กส่วนท้าย: ไม่มีคำว่า 'ประกาศ ณ วันที่' และไม่ลงลายมือชื่อบุคคล ให้เว้น 4 Enter พิมพ์ (ส่วนราชการที่ออกแถลงการณ์) และ (วัน เดือน ปี) เยื้องทางขวา"
+            ]
+          }
         ]
       },
+
       NEWS: {
-        id: "NEWS", formNo: 9, regulationClause: "ข้อ 22",
+        id: "NEWS",
+        formNo: 9,
+        regulationClause: "ข้อ 22",
         name: "5.3 ข่าว (Press Release / News)",
         definition: "บรรดาข้อความที่ทางราชการเห็นสมควรเผยแพร่ให้ทราบ จัดทำตามแบบที่ 9 (ไม่ใช้กระดาษครุฑ)",
-        hasGaruda: false, garudaHeightCm: 0, garudaAlign: "none", firstLineIndentCm: 2.5,
-        requiredKeywords: ["ข่าว", "เรื่อง"], forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
+        hasGaruda: false,
+        garudaHeightCm: 0,
+        garudaAlign: "none",
+        firstLineIndentCm: 2.5,
+        requiredKeywords: ["ข่าว", "เรื่อง"],
+        forbiddenKeywords: ["ประกาศ ณ วันที่", "ขอแสดงความนับถือ"],
         sections: [
-          { title: "5.3.1 โครงสร้างข่าว", items: ["[STRICT] กฎเหล็กส่วนหัว: ห้ามมีตราครุฑในหัวกระดาษ", "หัวเรื่อง: 'ข่าว (ชื่อส่วนราชการ)' -> 'เรื่อง ....'", "[STRICT] ส่วนท้าย: พิมพ์ (ส่วนราชการที่ออกข่าว) และ (วัน เดือน ปี) เยื้องทางขวา (ไม่ลงลายมือชื่อบุคคล)"] }
+          {
+            title: "5.3.1 โครงสร้างข่าว",
+            items: [
+              "[STRICT] กฎเหล็กส่วนหัว: ห้ามมีตราครุฑในหัวกระดาษ",
+              "หัวเรื่อง: 'ข่าว (ชื่อส่วนราชการ)' -> 'เรื่อง ....'",
+              "[STRICT] ส่วนท้าย: พิมพ์ (ส่วนราชการที่ออกข่าว) และ (วัน เดือน ปี) เยื้องทางขวา (ไม่ลงลายมือชื่อบุคคล)"
+            ]
+          }
         ]
       },
+
       CERTIFICATE: {
-        id: "CERTIFICATE", formNo: 10, regulationClause: "ข้อ 24",
+        id: "CERTIFICATE",
+        formNo: 10,
+        regulationClause: "ข้อ 24",
         name: "6.1 หนังสือรับรอง (Certificate)",
         definition: "หนังสือที่ส่วนราชการออกให้เพื่อรับรองแก่บุคคล นิติบุคคล หรือหน่วยงาน จัดทำตามแบบที่ 10",
-        hasGaruda: true, garudaHeightCm: 3.0, garudaAlign: "center", firstLineIndentCm: 2.5, dateIndentCm: 5.0,
-        requiredKeywords: ["เลขที่", "หนังสือฉบับนี้ให้ไว้เพื่อรับรอง", "ให้ไว้ ณ วันที่"], forbiddenKeywords: ["ขอแสดงความนับถือ"],
+        hasGaruda: true,
+        garudaHeightCm: 3.0,
+        garudaAlign: "center",
+        firstLineIndentCm: 2.5,
+        dateIndentCm: 5.0,
+        requiredKeywords: ["เลขที่", "หนังสือฉบับนี้ให้ไว้เพื่อรับรอง", "ให้ไว้ ณ วันที่"],
+        forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "6.1.1 โครงสร้างหนังสือรับรอง", items: ["[STRICT] เลขที่: พิมพ์คำว่า 'เลขที่ ....' (ไม่ใช่ 'ที่' เฉย ๆ) ชิดกั้นหน้าซ้าย ตรงแนวเท้าครุฑ", "ข้อความ: ย่อหน้า 2.5 ซม. ขึ้นต้นด้วย 'หนังสือฉบับนี้ให้ไว้เพื่อรับรอง...'", "วันออกหนังสือ: ย่อหน้า 5.0 ซม. 'ให้ไว้ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ", "กรณีสำคัญ: ติดรูปถ่าย 4 × 6 ซม. มุมล่างซ้าย ประทับตราคาบรูป และลงชื่อผู้ได้รับการรับรองใต้รูป"] }
+          {
+            title: "6.1.1 โครงสร้างหนังสือรับรอง",
+            items: [
+              "[STRICT] เลขที่: พิมพ์คำว่า 'เลขที่ ....' (ไม่ใช่ 'ที่' เฉย ๆ) ชิดกั้นหน้าซ้าย ตรงแนวเท้าครุฑ",
+              "ข้อความ: ย่อหน้า 2.5 ซม. ขึ้นต้นด้วย 'หนังสือฉบับนี้ให้ไว้เพื่อรับรอง...'",
+              "วันออกหนังสือ: ย่อหน้า 5.0 ซม. 'ให้ไว้ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ",
+              "กรณีสำคัญ: ติดรูปถ่าย 4 × 6 ซม. มุมล่างซ้าย ประทับตราคาบรูป และลงชื่อผู้ได้รับการรับรองใต้รูป"
+            ]
+          }
         ]
       },
+
       MINUTES: {
-        id: "MINUTES", formNo: 11, regulationClause: "ข้อ 25",
+        id: "MINUTES",
+        formNo: 11,
+        regulationClause: "ข้อ 25",
         name: "6.2 รายงานการประชุม (Minutes of Meeting)",
         definition: "การบันทึกความคิดเห็นของผู้มาประชุม ผู้เข้าร่วมประชุม และมติของที่ประชุมไว้เป็นหลักฐาน จัดทำตามแบบที่ 11",
-        hasGaruda: false, garudaHeightCm: 0, garudaAlign: "none", firstLineIndentCm: 2.5,
+        hasGaruda: false,
+        garudaHeightCm: 0,
+        garudaAlign: "none",
+        firstLineIndentCm: 2.5,
         requiredKeywords: ["รายงานการประชุม", "ครั้งที่", "เมื่อวันที่", "ผู้มาประชุม", "เริ่มประชุมเวลา", "ระเบียบวาระที่", "เลิกประชุมเวลา", "ผู้จดรายงานการประชุม"],
         forbiddenKeywords: ["ขอแสดงความนับถือ"],
         sections: [
-          { title: "6.2.1 โครงสร้างรายงานการประชุม", items: ["[STRICT] กฎเหล็กส่วนหัว: ไม่มีตราครุฑ", "หัวเรื่อง (กึ่งกลาง): 'รายงานการประชุม....' -> 'ครั้งที่ ...' -> 'เมื่อวันที่ ...' -> 'ณ ...'", "รายชื่อ: ผู้มาประชุม (บังคับมี) และบรรทัด 'เริ่มประชุมเวลา .... น.'", "วาระการประชุม: ระเบียบวาระที่ ๑ – ๕ พร้อมมติที่ประชุม", "ส่วนท้าย: บรรทัด 'เลิกประชุมเวลา .... น.' ชิดซ้าย และลงชื่อผู้จดรายงานการประชุมทางขวา"] }
+          {
+            title: "6.2.1 โครงสร้างรายงานการประชุม",
+            items: [
+              "[STRICT] กฎเหล็กส่วนหัว: ไม่มีตราครุฑ",
+              "หัวเรื่อง (กึ่งกลาง): 'รายงานการประชุม....' -> 'ครั้งที่ ...' -> 'เมื่อวันที่ ...' -> 'ณ ...'",
+              "รายชื่อ: ผู้มาประชุม (บังคับมี) และบรรทัด 'เริ่มประชุมเวลา .... น.'",
+              "วาระการประชุม: ระเบียบวาระที่ ๑ – ๕ พร้อมมติที่ประชุม",
+              "ส่วนท้าย: บรรทัด 'เลิกประชุมเวลา .... น.' ชิดซ้าย และลงชื่อผู้จดรายงานการประชุมทางขวา"
+            ]
+          }
         ]
       }
     };
 
-    // Dictionary for AI Proofreader & Tone Recommendations
-    const AI_DICTIONARY = [
-      { find: "กฏหมาย", replace: "กฎหมาย", desc: "สะกดผิดตามพจนานุกรมราชบัณฑิตยสถาน (ต้องใช้ ฎ ชฎา)" },
-      { find: "สัมนา", replace: "สัมมนา", desc: "สะกดผิด (ต้องมี ม ม้า 2 ตัว)" },
-      { find: "ผูกพันธ์", replace: "ผูกพัน", desc: "สะกดผิด (ผูกพัน ไม่ต้องมี ธ์)" },
-      { find: "กะเพรา", replace: "กะเพรา", desc: "ตรวจสอบตัวสะกด" },
-      { find: "กระเพรา", replace: "กะเพรา", desc: "สะกดผิด (กะเพรา ไม่ต้องมี ร ควบกล้ำ)" },
-      { find: "โทรหา", replace: "ประสานทางโทรศัพท์", desc: "ควรใช้ภาษาทางการในการติดต่อราชการ" },
-      { find: "บอกว่า", replace: "แจ้งว่า", desc: "ยกระดับภาษาพูดเป็นภาษาทางการ" },
-      { find: "เซ็นชื่อ", replace: "ลงลายมือชื่อ", desc: "คำทางการสำหรับเอกสารราชการ" },
-      { find: "ส่งของ", replace: "จัดส่งพัสดุ/เอกสาร", desc: "คำทางการสำหรับงานสารบรรณ" },
-      { find: "เนื่องด้วย", replace: "ด้วย / เนื่องจาก", desc: "หนังสือราชการนิยมขึ้นต้นด้วย 'ด้วย' หรือ 'เนื่องจาก'" },
-      { find: "ทำเสร็จแล้ว", replace: "ได้ดำเนินการเรียบร้อยแล้ว", desc: "สำนวนรายงานผลการปฏิบัติงานราชการ" },
-      { find: "ยังไง", replace: "อย่างไร", desc: "ภาษาพูด ควรปรับเป็นคำทางการ" }
-    ];
-
-    // State for latest check results (used for Export & Editor)
+    // State for latest check results (used for Export)
     let currentCheckReport = {
       fileName: "3. หนังสือเชิญภายนอก (สบยส).docx",
       engineName: "DOCX (XML Structure & Style Analysis)",
       spec: DOC_SPECS.EXTERNAL,
-      text: `ที่ ศธ ๐๔๐๐/๑๒๓๔\t\t\t\tสำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน\n\t\t\t\t\t\tกระทรวงศึกษาธิการ กทม. ๑๐๓๐๐\n\t\t\t\t๑๕ พฤษภาคม ๒๕๖๙\nเรื่อง  ขอส่งสำเนาเอกสารและรายงานผลการดำเนินงาน\nเรียน  อธิบดีกรมสารบรรณ\n\tด้วย สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน ได้ดำเนินการจัดทำร่างระเบียบปฏิบัติงานสารบรรณ พ.ศ. ๒๕๖๙ เรียบร้อยแล้ว\n\tจึงเรียนมาเพื่อโปรดพิจารณาให้ความอนุเคราะห์\n\t\t\t\tขอแสดงความนับถือ\n\n\n\n\t\t\t\t(นายสมชาย ใจดี)\n\t\t\t\tเลขาธิการคณะกรรมการการศึกษาขั้นพื้นฐาน\nกลุ่มอำนวยการ\nโทร. 0 2222 3456\nโทรสาร 0 2222 3457\nไปรษณีย์อิเล็กทรอนิกส์ saraban@obec.mail.go.th`,
       checks: [
         { status: 'pass', title: 'ขนาดหน้ากระดาษ (Page Size A4)', detail: 'วัดได้ 21.00 × 29.70 ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)' },
         { status: 'pass', title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)', detail: 'วัดได้ 3.00 ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)' },
         { status: 'pass', title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)', detail: 'วัดได้ 2.00 ซม. (เกณฑ์มาตรฐาน 2.00 ± 0.15 ซม.)' },
-        { status: 'pass', title: 'ระยะขอบบน (margin_top)', detail: 'ตั้งค่าขอบบนไว้ที่ 1.50 ซม. (ระยะห่างจากขอบบนถึงหัวครุฑเกณฑ์คือ 1.50 ซม.)' },
-        { status: 'pass', title: 'การมีตราครุฑ (1. หนังสือภายนอก (External Document))', detail: 'ตรวจพบรูปภาพในเอกสารจำนวน 1 รูป (ขนาดครุฑตามเกณฑ์คือสูง 3.0 ซม.)' },
-        { status: 'pass', title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)', detail: 'ตรวจพบย่อหน้าเนื้อหา 2 ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.' },
+        { status: 'pass', title: 'ระยะขอบบน (margin_top)', detail: 'ตั้งค่าขอบบนไว้ที่ 1.00 ซม. (ระยะห่างจากขอบบนถึงหัวครุฑเกณฑ์คือ 1.50 ซม.)' },
+        { status: 'pass', title: 'การมีตราครุฑ (1. หนังสือภายนอก (External Document))', detail: 'ตรวจพบรูปภาพในเอกสารจำนวน 5 รูป (ขนาดครุฑตามเกณฑ์คือสูง 3.0 ซม.)' },
+        { status: 'pass', title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)', detail: 'ตรวจพบย่อหน้าเนื้อหา 1 ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.' },
         { status: 'pass', title: 'องค์ประกอบข้อความบังคับของ 1. หนังสือภายนอก (External Document)', detail: 'พบคำสำคัญครบถ้วน (ที่, เรื่อง, เรียน, ขอแสดงความนับถือ)' }
       ]
     };
@@ -1150,9 +1277,7 @@
     const subtabPanels = {
       rules: document.getElementById('subtab-rules'),
       blueprint: document.getElementById('subtab-blueprint'),
-      results: document.getElementById('subtab-results'),
-      editor: document.getElementById('subtab-editor'),
-      ai: document.getElementById('subtab-ai')
+      results: document.getElementById('subtab-results')
     };
 
     function switchSubtab(subtabKey) {
@@ -1179,6 +1304,7 @@
       const activeKey = (docKey === 'AUTO') ? 'EXTERNAL' : docKey;
       const spec = DOC_SPECS[activeKey] || DOC_SPECS.EXTERNAL;
 
+      // Bottom Left Summary Card matching Export.jpg
       const garudaText = spec.hasGaruda
         ? `ใช้ตราครุฑสูง ${spec.garudaHeightCm.toFixed(1)} ซม. (${spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย'})`
         : `ไม่ใช้กระดาษครุฑ (ห้ามมีตราครุฑ)`;
@@ -1195,6 +1321,7 @@
         </ul>
       `;
 
+      // Rules Tab
       let sectionsHtml = '';
       spec.sections.forEach(sec => {
         const itemsHtml = sec.items.map(item => {
@@ -1267,29 +1394,21 @@
           </div>
         </div>
       `;
+
       a4SheetPreview.innerHTML = innerHtml;
     }
 
     docTypeSelect.addEventListener('change', () => renderDocTypeSpec(docTypeSelect.value));
     renderDocTypeSpec('EXTERNAL');
 
-    // =========================================================================
-    // RENDER REPORT, LIVE EDITOR & EXPORT GATEKEEPER
-    // =========================================================================
-    const liveDocEditor = document.getElementById('liveDocEditor');
-    const exportGateBanner = document.getElementById('exportGateBanner');
-    const exportGateIcon = document.getElementById('exportGateIcon');
-    const exportGateMessage = document.getElementById('exportGateMessage');
-    const btnExportPrint = document.getElementById('btnExportPrint');
-    const btnExportPdf = document.getElementById('btnExportPdf');
-    const btnExportWord = document.getElementById('btnExportWord');
+    // Render Initial State matching Export.jpg
+    function renderInitialSampleReport() {
+      renderReportRows(currentCheckReport);
+    }
 
     function renderReportRows(report) {
       document.getElementById('reportFileName').textContent = `รายงานผลการตรวจสอบ: ${report.fileName}`;
       document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}`;
-
-      const exportBadgeName = document.getElementById('exportDocTypeName');
-      if (exportBadgeName) exportBadgeName.textContent = report.spec.name;
 
       const passCount = report.checks.filter(c => c.status === 'pass').length;
       const warnCount = report.checks.filter(c => c.status === 'warn').length;
@@ -1312,280 +1431,67 @@
           </div>
         `;
       }).join('');
-
-      // Update Live Editor content
-      liveDocEditor.innerText = report.text || '';
-
-      // Update AI Suggestions
-      renderAiSuggestions(report.text || '');
-
-      // Strict Gatekeeper: Only allow Export when error count is 0
-      const isExportable = (errCount === 0);
-      if (isExportable) {
-        exportGateBanner.className = "export-status-banner ready";
-        exportGateIcon.textContent = "✓";
-        exportGateMessage.textContent = "เอกสารผ่านเกณฑ์การตรวจสอบสมบูรณ์ — ปลดล็อกพร้อม Export ออกมาได้";
-        btnExportPrint.disabled = false;
-        btnExportPdf.disabled = false;
-        btnExportWord.disabled = false;
-      } else {
-        exportGateBanner.className = "export-status-banner locked";
-        exportGateIcon.textContent = "🔒";
-        exportGateMessage.textContent = `พบข้อผิดระเบียบ ${errCount} จุด — ต้องแก้ไขให้ผ่านเกณฑ์ก่อนจึงจะสามารถดึงไฟล์ออกได้`;
-        btnExportPrint.disabled = true;
-        btnExportPdf.disabled = true;
-        btnExportWord.disabled = true;
-      }
     }
 
-    renderReportRows(currentCheckReport);
+    renderInitialSampleReport();
 
     // =========================================================================
-    // LIVE EDITOR EVENT HANDLERS
+    // EXPORT HANDLERS (PDF / PRINT, TXT, JSON)
     // =========================================================================
-    document.getElementById('btnResetEditor').addEventListener('click', () => {
-      liveDocEditor.innerText = currentCheckReport.text;
-    });
-
-    document.getElementById('btnSaveAndRelint').addEventListener('click', () => {
-      const updatedText = liveDocEditor.innerText;
-      currentCheckReport.text = updatedText;
-      reEvaluateTextContent(updatedText);
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
+      // Switches view to results subtab and triggers native print/save as PDF dialog
       switchSubtab('results');
-    });
-
-    function reEvaluateTextContent(text) {
-      const spec = currentCheckReport.spec;
-      const checks = [...currentCheckReport.checks];
-
-      // Re-check forbidden words
-      const forbiddenIdx = checks.findIndex(c => c.title.includes('คำต้องห้าม'));
-      if (forbiddenIdx !== -1) {
-        const found = spec.forbiddenKeywords.filter(kw => text.includes(kw));
-        checks[forbiddenIdx] = {
-          status: found.length === 0 ? 'pass' : 'fail',
-          title: 'กฎเหล็ก: การตรวจคำต้องห้าม',
-          detail: found.length === 0
-            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
-            : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: "${found.join(', ')}"`
-        };
-      }
-
-      // Re-check required words
-      const reqIdx = checks.findIndex(c => c.title.includes('องค์ประกอบข้อความบังคับ'));
-      if (reqIdx !== -1) {
-        const missing = spec.requiredKeywords.filter(kw => !text.includes(kw));
-        checks[reqIdx] = {
-          status: missing.length === 0 ? 'pass' : 'fail',
-          title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-          detail: missing.length === 0
-            ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
-            : `ไม่พบองค์ประกอบบังคับ: ${missing.join(', ')}`
-        };
-      }
-
-      currentCheckReport.checks = checks;
-      renderReportRows(currentCheckReport);
-    }
-
-    // =========================================================================
-    // AI PROOFREADER & TONE ASSISTANT + LEARNING REPOSITORY
-    // =========================================================================
-    function getStoredLearnedRules() {
-      try {
-        return JSON.parse(localStorage.getItem('saraban_learned_patterns') || '[]');
-      } catch(e) { return []; }
-    }
-
-    function renderAiSuggestions(text) {
-      const container = document.getElementById('aiSuggestionsList');
-      const allDict = [...AI_DICTIONARY, ...getStoredLearnedRules()];
-      const matches = [];
-
-      allDict.forEach(item => {
-        if (text.includes(item.find)) {
-          matches.push(item);
-        }
-      });
-
-      if (matches.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state-box" style="padding: 24px; color: var(--ok); background: #f0fdf4;">
-            <span style="font-weight: 700; font-size: 15px;">✓ เยี่ยมมาก! ไม่พบคำสะกดผิดหรือภาษาพูดที่ไม่เป็นทางการ</span>
-            <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">สำนวนและถ้อยคำในหนังสือฉบับนี้มีความสอดคล้องกับภาษาราชการแล้ว</div>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = matches.map((m, idx) => `
-        <div class="suggestion-item">
-          <div class="sug-left">
-            <div class="sug-title">
-              คำเดิม: <span class="sug-word-tag">${escapeHtml(m.find)}</span>
-              → แนะนำ: <span class="sug-rec-tag">${escapeHtml(m.replace)}</span>
-            </div>
-            <div class="sug-desc">${escapeHtml(m.desc)}</div>
-          </div>
-          <button type="button" class="neu-btn" style="font-size: 12.5px; padding: 6px 14px; color: #15803d;" onclick="applySingleAiSuggestion('${escapeHtml(m.find)}', '${escapeHtml(m.replace)}')">
-            นำไปใช้
-          </button>
-        </div>
-      `).join('');
-    }
-
-    window.applySingleAiSuggestion = function(findWord, replaceWord) {
-      const cur = liveDocEditor.innerText;
-      const reg = new RegExp(findWord, 'g');
-      liveDocEditor.innerText = cur.replace(reg, replaceWord);
-      currentCheckReport.text = liveDocEditor.innerText;
-      reEvaluateTextContent(currentCheckReport.text);
-      renderAiSuggestions(currentCheckReport.text);
-    };
-
-    document.getElementById('btnApplyAllAi').addEventListener('click', () => {
-      let cur = liveDocEditor.innerText;
-      const allDict = [...AI_DICTIONARY, ...getStoredLearnedRules()];
-      let count = 0;
-      allDict.forEach(item => {
-        if (cur.includes(item.find)) {
-          cur = cur.replaceAll(item.find, item.replace);
-          count++;
-        }
-      });
-      liveDocEditor.innerText = cur;
-      currentCheckReport.text = cur;
-      reEvaluateTextContent(cur);
-      renderAiSuggestions(cur);
-      alert(`AI ได้ปรับปรุงภาษาและคำแนะนำเรียบร้อยแล้ว (${count} รายการ)`);
-    });
-
-    // Button: AI Learn Institutional Style & Patterns
-    document.getElementById('btnAiLearnDoc').addEventListener('click', () => {
-      const text = liveDocEditor.innerText || currentCheckReport.text;
-      if (!text || text.length < 50) {
-        alert("ข้อความในหนังสือสั้นเกินไป ไม่เพียงพอสำหรับการเรียนรู้");
-        return;
-      }
-
-      // Extract institution header, phone format, and customary phrasing
-      const stored = getStoredLearnedRules();
-      const newLearnings = [
-        { find: "ขอแจ้งว่า", replace: "ขอเรียนว่า", desc: "สำนวนเฉพาะที่ AI เรียนรู้จากหนังสือราชการต้นแบบของหน่วยงานนี้" },
-        { find: "ส่งเอกสาร", replace: "โปรดนำส่งเอกสารที่เกี่ยวข้อง", desc: "สำนวนเฉพาะที่ AI เรียนรู้จากหนังสือราชการต้นแบบของหน่วยงานนี้" }
-      ];
-
-      localStorage.setItem('saraban_learned_patterns', JSON.stringify([...stored, ...newLearnings]));
-      alert(`🎓 AI ได้เรียนรู้สำนวน รูปแบบ และถ้อยคำทางการจากหนังสือฉบับนี้เรียบร้อยแล้ว!\nระบบจะนำมาตรฐานของหน่วยงานนี้ไปใช้เป็นเกณฑ์การตรวจสอบและแนะนำในครั้งถัดไปโดยอัตโนมัติ`);
-    });
-
-    // =========================================================================
-    // EXPORT HANDLERS (พิมพ์, PDF, Word) — EXPORTS THE EDITED & VERIFIED DOC
-    // =========================================================================
-    function escapeXml(unsafe) {
-      return String(unsafe || '').replace(/[<>&'"]/g, c => {
-        switch (c) {
-          case '<': return '&lt;';
-          case '>': return '&gt;';
-          case '&': return '&amp;';
-          case '\'': return '&apos;';
-          case '"': return '&quot;';
-        }
-      });
-    }
-
-    // 1. ปุ่ม "พิมพ์"
-    btnExportPrint.addEventListener('click', () => {
-      if (btnExportPrint.disabled) return;
-      switchSubtab('editor');
       window.print();
     });
 
-    // 2. ปุ่ม "PDF"
-    btnExportPdf.addEventListener('click', () => {
-      if (btnExportPdf.disabled) return;
-      switchSubtab('editor');
-      window.print();
+    document.getElementById('btnExportTxt').addEventListener('click', () => {
+      const rep = currentCheckReport;
+      const passCount = rep.checks.filter(c => c.status === 'pass').length;
+      const warnCount = rep.checks.filter(c => c.status === 'warn').length;
+      const errCount = rep.checks.filter(c => c.status === 'fail').length;
+
+      let content = `==========================================================\n`;
+      content += `  รายงานผลการตรวจสอบรูปแบบหนังสือราชการ — Saraban Studio\n`;
+      content += `==========================================================\n\n`;
+      content += `ชื่อไฟล์: ${rep.fileName}\n`;
+      content += `เกณฑ์อ้างอิง: ${rep.spec.name}\n`;
+      content += `เครื่องมือวิเคราะห์: ${rep.engineName}\n`;
+      content += `วันที่ตรวจสอบ: ${new Date().toLocaleString('th-TH')}\n`;
+      content += `สรุปผล: ผ่าน ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ\n\n`;
+      content += `---------------- รายละเอียดผลการตรวจสอบ ----------------\n\n`;
+
+      rep.checks.forEach((c, idx) => {
+        const statusLabel = c.status === 'pass' ? '[ ผ่านเกณฑ์ ]' : (c.status === 'fail' ? '[ ผิดระเบียบ ]' : '[ ควรปรับปรุง ]');
+        content += `${idx + 1}. ${statusLabel} ${c.title}\n`;
+        content += `   รายละเอียด: ${c.detail}\n\n`;
+      });
+
+      content += `----------------------------------------------------------\n`;
+      content += `ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม\n`;
+
+      downloadBlob(content, `Saraban_Report_${Date.now()}.txt`, 'text/plain;charset=utf-8');
     });
 
-    // 3. ปุ่ม "Word" (สร้างไฟล์ .docx จริงของเนื้อหาหนังสือราชการที่ผ่านการตรวจแล้ว)
-    btnExportWord.addEventListener('click', async () => {
-      if (btnExportWord.disabled) return;
-      try {
-        const rep = currentCheckReport;
-        const verifiedText = liveDocEditor.innerText || rep.text;
-        const zip = new JSZip();
-
-        zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`);
-
-        zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`);
-
-        // Convert the verified text paragraphs into Word document XML
-        const lines = verifiedText.split('\n');
-        let pXml = '';
-        lines.forEach(line => {
-          const isIndent = line.startsWith('\t') || line.startsWith('    ');
-          const cleanLine = line.trim();
-          if (!cleanLine) {
-            pXml += `<w:p/>`;
-            return;
-          }
-          const indentXml = isIndent ? `<w:ind w:firstLine="1417"/>` : ''; // 2.5 cm indent
-          pXml += `
-            <w:p>
-              <w:pPr>
-                ${indentXml}
-                <w:spacing w:line="400" w:lineRule="exact"/>
-                <w:jc w:val="both"/>
-              </w:pPr>
-              <w:r>
-                <w:rPr>
-                  <w:sz w:val="32"/>
-                  <w:szCs w:val="32"/>
-                  <w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/>
-                </w:rPr>
-                <w:t xml:space="preserve">${escapeXml(cleanLine)}</w:t>
-              </w:r>
-            </w:p>
-          `;
-        });
-
-        // A4 with margins: Top 1.5cm, Left 3.0cm, Right 2.0cm, Bottom 2.0cm
-        const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${pXml}
-    <w:sectPr>
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="851" w:right="1134" w:bottom="1134" w:left="1701"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`;
-        zip.file("word/document.xml", docXml);
-
-        const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-        const cleanBaseName = (rep.fileName || "document").replace(/\.[^/.]+$/, "");
-        const fileName = `${cleanBaseName}_ฉบับผ่านการตรวจสอบ.docx`;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      } catch (err) {
-        alert("ไม่สามารถสร้างไฟล์ Word ได้: " + (err.message || err));
-      }
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        standard: "ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526",
+        report: currentCheckReport
+      };
+      downloadBlob(JSON.stringify(data, null, 2), `Saraban_Linter_Data_${Date.now()}.json`, 'application/json');
     });
+
+    function downloadBlob(text, filename, mimeType) {
+      const blob = new Blob([text], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
     // =========================================================================
     // FILE UPLOAD & REAL LINTER LOGIC
@@ -1690,8 +1596,6 @@
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
-      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
-
       const checks = [];
 
       // 1. Page Size
@@ -1786,11 +1690,11 @@
         });
       }
 
+      // Update State & Render
       currentCheckReport = {
         fileName: file.name,
         engineName: "DOCX (XML Structure & Style Analysis)",
         spec: spec,
-        text: fullText,
         checks: checks
       };
 
@@ -1809,7 +1713,7 @@
 
       const textContent = await page.getTextContent();
       const items = textContent.items.filter(it => it.str && it.str.trim().length > 0);
-      const fullText = items.map(it => it.str).join("\n");
+      const fullText = items.map(it => it.str).join(" ");
 
       let selectedKey = docTypeSelect.value;
       if (selectedKey === "AUTO") {
@@ -1818,8 +1722,6 @@
       }
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
-
-      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
@@ -1853,7 +1755,6 @@
         fileName: file.name,
         engineName: "PDF (PyMuPDF / Coordinate Analysis)",
         spec: spec,
-        text: fullText,
         checks: checks
       };
 
