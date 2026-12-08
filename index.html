@@ -479,6 +479,20 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .export-doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #ffffff;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
       margin-bottom: 14px;
     }
 
@@ -649,8 +663,8 @@
     </a>
 
     <nav class="nav-pills">
-      <button type="button" class="neu-btn" data-nav="home">หน้าแรก</button>
-      <button type="button" class="neu-btn active" data-nav="verify">ตรวจสอบหนังสือราชการ</button>
+      <button type="button" class="neu-btn" data-nav="home">หน้าแรก (3 เมนูหลัก)</button>
+      <button type="button" class="neu-btn active" data-nav="verify">ตรวจสอบหนังสือราชการ (11 แบบ)</button>
     </nav>
   </header>
 
@@ -688,7 +702,7 @@
             </div>
             <div class="menu-title-th">ตรวจสอบหนังสือราชการ</div>
             <div class="menu-title-en">Government Document Verification</div>
-            <span class="menu-pill pill-mint">พร้อมใช้งาน •</span>
+            <span class="menu-pill pill-mint">พร้อมใช้งาน • ครบ 11 แบบ</span>
           </button>
 
           <button type="button" class="menu-card-btn" data-nav="schedule">
@@ -709,7 +723,7 @@
 
     <!-- VIEW 2: VERIFICATION & EXPORT TOOL (LAYOUT MATCHING Export.jpg) -->
     <section id="view-verify" class="view active">
-      
+
       <!-- Top Banner / Global Constants Panel -->
       <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
         <div class="section-head">
@@ -748,19 +762,19 @@
       <div class="controls-grid">
         <!-- Left: Step 1 Select Document Type -->
         <div class="control-card">
-          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ</label>
+          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ (แบบที่ 1 – 11)</label>
           <select id="docTypeSelect" class="neu-select">
-            <option value="EXTERNAL" selected>1. หนังสือภายนอก</option>
-            <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ</option>
-            <option value="STAMPED">3. หนังสือประทับตรา</option>
-            <option value="ORDER">4.1 คำสั่ง </option>
-            <option value="REGULATION">4.2 ระเบียบ </option>
-            <option value="BYLAW">4.3 ข้อบังคับ </option>
-            <option value="ANNOUNCEMENT">5.1 ประกาศ</option>
-            <option value="STATEMENT">5.2 แถลงการณ์</option>
-            <option value="NEWS">5.3 ข่าว</option>
-            <option value="CERTIFICATE">6.1 หนังสือรับรอง</option>
-            <option value="MINUTES">6.2 รายงานการประชุม</option>
+            <option value="EXTERNAL" selected>1. หนังสือภายนอก (แบบที่ 1 - ข้อ 11)</option>
+            <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ (แบบที่ 2 - ข้อ 12)</option>
+            <option value="STAMPED">3. หนังสือประทับตรา (แบบที่ 3 - ข้อ 13, 14)</option>
+            <option value="ORDER">4.1 คำสั่ง (แบบที่ 4 - ข้อ 16)</option>
+            <option value="REGULATION">4.2 ระเบียบ (แบบที่ 5 - ข้อ 17)</option>
+            <option value="BYLAW">4.3 ข้อบังคับ (แบบที่ 6 - ข้อ 18)</option>
+            <option value="ANNOUNCEMENT">5.1 ประกาศ (แบบที่ 7 - ข้อ 20)</option>
+            <option value="STATEMENT">5.2 แถลงการณ์ (แบบที่ 8 - ข้อ 21)</option>
+            <option value="NEWS">5.3 ข่าว (แบบที่ 9 - ข้อ 22)</option>
+            <option value="CERTIFICATE">6.1 หนังสือรับรอง (แบบที่ 10 - ข้อ 24)</option>
+            <option value="MINUTES">6.2 รายงานการประชุม (แบบที่ 11 - ข้อ 25)</option>
             <option value="AUTO">🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
           </select>
         </div>
@@ -808,7 +822,7 @@
         <div class="report-card" id="linterResultsCard">
           <div class="report-head">
             <div class="report-filename" id="reportFileName">รายงานผลการตรวจสอบ: 3. หนังสือเชิญภายนอก (สบยส).docx</div>
-            <div class="report-meta" id="reportMetaText">โหมดการตรวจ: DOCX (XML Structure & Style Analysis) · เทียบกับ 1. หนังสือภายนอก (External Document)</div>
+            <div class="report-meta" id="reportMetaText">โหมดการตรวจ: DOCX (XML Structure & Style Analysis) · ประเภทหนังสือ: 1. หนังสือภายนอก (External Document)</div>
             <div class="badge-bar" id="reportBadgeBar">
               <span class="badge-pill pass" id="badgePassCount">ผ่าน 7</span>
               <span class="badge-pill warn" id="badgeWarnCount">ข้อสังเกต 0</span>
@@ -832,6 +846,11 @@
         <!-- Right: Export Section -->
         <div class="export-card" id="exportSection">
           <div class="export-logo-text">Export</div>
+          <!-- Document Type Indicator in Export Card -->
+          <div class="export-doc-badge" id="exportDocTypeNotice">
+            <span style="color: var(--muted); font-size: 12.5px;">ประเภทหนังสือที่ตรวจพบ:</span>
+            <strong id="exportDocTypeName" style="color: var(--pastel-mint-ink); font-weight: 700;">1. หนังสือภายนอก (External Document)</strong>
+          </div>
           <p style="font-size: 13px; color: var(--muted); max-width: 480px; margin-bottom: 20px;">
             ส่งออกผลการตรวจสอบรูปแบบหนังสือราชการเป็นรายงานทางการเพื่อใช้แนบประกอบการพิจารณาหรืออ้างอิง
           </p>
@@ -1408,7 +1427,13 @@
 
     function renderReportRows(report) {
       document.getElementById('reportFileName').textContent = `รายงานผลการตรวจสอบ: ${report.fileName}`;
-      document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}`;
+      document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · ประเภทหนังสือ: ${report.spec.name}`;
+
+      // Update Export Document Type Badge
+      const exportBadgeName = document.getElementById('exportDocTypeName');
+      if (exportBadgeName) {
+        exportBadgeName.textContent = report.spec.name;
+      }
 
       const passCount = report.checks.filter(c => c.status === 'pass').length;
       const warnCount = report.checks.filter(c => c.status === 'warn').length;
@@ -1454,7 +1479,8 @@
       content += `  รายงานผลการตรวจสอบรูปแบบหนังสือราชการ — Saraban Studio\n`;
       content += `==========================================================\n\n`;
       content += `ชื่อไฟล์: ${rep.fileName}\n`;
-      content += `เกณฑ์อ้างอิง: ${rep.spec.name}\n`;
+      content += `ประเภทหนังสือราชการ: ${rep.spec.name}\n`;
+      content += `เกณฑ์อ้างอิง: แบบที่ ${rep.spec.formNo} (${rep.spec.regulationClause})\n`;
       content += `เครื่องมือวิเคราะห์: ${rep.engineName}\n`;
       content += `วันที่ตรวจสอบ: ${new Date().toLocaleString('th-TH')}\n`;
       content += `สรุปผล: ผ่าน ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ\n\n`;
@@ -1476,6 +1502,12 @@
       const data = {
         exportedAt: new Date().toISOString(),
         standard: "ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526",
+        documentType: {
+          id: currentCheckReport.spec.id,
+          name: currentCheckReport.spec.name,
+          formNo: currentCheckReport.spec.formNo,
+          regulationClause: currentCheckReport.spec.regulationClause
+        },
         report: currentCheckReport
       };
       downloadBlob(JSON.stringify(data, null, 2), `Saraban_Linter_Data_${Date.now()}.json`, 'application/json');
@@ -1595,6 +1627,9 @@
       }
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
+
+      // Display detected document type directly in dropzone title as well
+      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
@@ -1722,6 +1757,9 @@
       }
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
+
+      // Display detected document type directly in dropzone title as well
+      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
