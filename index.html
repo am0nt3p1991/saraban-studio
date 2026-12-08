@@ -319,6 +319,102 @@
       flex-wrap: wrap;
     }
 
+    /* Rules Tab Styles */
+    .rule-section-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-out-sm);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .rule-section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pastel-mint-ink);
+      margin-bottom: 10px;
+    }
+
+    .rule-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-item {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .rule-strict {
+      display: inline-block;
+      background: var(--err-bg);
+      color: var(--err);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* Visual A4 Blueprint Styles */
+    .a4-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      position: relative;
+      width: 420px;
+      height: 594px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(44, 53, 69, 0.12);
+      border: 1px solid #cbd5e1;
+      font-family: var(--font-doc);
+      color: #1e293b;
+      overflow: hidden;
+    }
+
+    .a4-margin-guide {
+      position: absolute;
+      top: 30px;
+      left: 60px;
+      right: 40px;
+      bottom: 40px;
+      border: 1px dashed #cbd5e1;
+      pointer-events: none;
+    }
+
+    .guide-tag {
+      position: absolute;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     /* Verification Results Card (Report) */
     .report-card {
       background: var(--surface);
@@ -341,7 +437,7 @@
 
     /* Detailed Verification Rows matching Export.jpg */
     .check-list { display: flex; flex-direction: column; gap: 12px; }
-    
+
     .check-item-row {
       background: #ffffff;
       border-radius: 14px;
@@ -480,6 +576,11 @@
       color: var(--ink);
     }
 
+    .export-btn.primary {
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+    }
+
     .export-btn:hover {
       transform: translateY(-2px);
       box-shadow: 8px 8px 16px #c4cddb, -8px -8px 16px #ffffff;
@@ -513,7 +614,7 @@
 
   <!-- Top Navigation Bar -->
   <header class="topbar">
-    <a href="#home" class="brand" id="brandHomeLink">
+    <a href="#home" class="brand" id="brandHomeLink" data-nav="home">
       <div class="brand-logo" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -795,6 +896,8 @@
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
+    let currentCheckReport = null;
+
     const GLOBAL_CONFIG = {
       PAGE_WIDTH_CM: 21.0,
       PAGE_HEIGHT_CM: 29.7,
@@ -949,7 +1052,7 @@
             items: [
               "หัวเรื่อง (จัดกึ่งกลาง): 'ระเบียบ...' -> 'ว่าด้วย...' -> 'พ.ศ. ....'",
               "คำปรารภ: ย่อหน้า 2.5 ซม. ห่างจาก พ.ศ. 1 Enter + Before 12 pt",
-              "ข้อ ๑: 'ข้อ ๑ ระเบียบนี้เรียกว่า \\"ระเบียบ...\\"' | ข้อ ๒: 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่...'",
+              "ข้อ ๑: 'ข้อ ๑ ระเบียบนี้เรียกว่า \"ระเบียบ...\"' | ข้อ ๒: 'ข้อ ๒ ระเบียบนี้ให้ใช้บังคับตั้งแต่...'",
               "ข้อสุดท้ายก่อนขึ้นหมวด: ต้องระบุผู้รักษาการตามระเบียบ",
               "ส่วนท้าย: ย่อหน้า 5.0 ซม. 'ประกาศ ณ วันที่ .... พ.ศ. ....' เว้น 4 Enter ลงชื่อ"
             ]
@@ -1116,7 +1219,9 @@
         if (views[k]) views[k].classList.toggle('active', k === target);
       });
       document.querySelectorAll('.topbar [data-nav]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-nav') === target);
+        if (btn.tagName === 'BUTTON') {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === target);
+        }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1164,7 +1269,7 @@
         ? "ใช้ตราครุฑสูง " + spec.garudaHeightCm.toFixed(1) + " ซม. (" + (spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย') + ")"
         : "ไม่ใช้กระดาษครุฑ (ห้ามมีตราครุฑ)";
 
-      quickSpecSummary.innerHTML = 
+      quickSpecSummary.innerHTML =
         "<div class=\"summary-title\">สรุปพารามิเตอร์: แบบที่ " + spec.formNo + " (" + spec.regulationClause + ")</div>" +
         "<div class=\"summary-desc\">" + spec.definition + "</div>" +
         "<ul class=\"summary-bullets\">" +
@@ -1175,6 +1280,14 @@
           (spec.forbiddenKeywords.length > 0 ? "<li class=\"summary-bullet-item\"><strong>คำต้องห้าม:</strong> " + spec.forbiddenKeywords.join(', ') + "</li>" : "") +
         "</ul>";
 
+      // Update Export Badge Name
+      const exportBadgeName = document.getElementById('exportDocTypeName');
+      if (exportBadgeName) {
+        exportBadgeName.textContent = (docKey === 'AUTO')
+          ? "ตรวจจับอัตโนมัติ (รอการอัปโหลดไฟล์)"
+          : spec.name;
+      }
+
       // Rules Tab
       let sectionsHtml = '';
       spec.sections.forEach(sec => {
@@ -1183,7 +1296,7 @@
           return "<li class=\"rule-item\">" + formatted + "</li>";
         }).join('');
 
-        sectionsHtml += 
+        sectionsHtml +=
           "<div class=\"rule-section-block\">" +
             "<div class=\"rule-section-title\">" + sec.title + "</div>" +
             "<ul class=\"rule-list\">" + itemsHtml + "</ul>" +
@@ -1201,7 +1314,7 @@
     function renderA4Blueprint(spec) {
       // Scale: 21cm = 420px (20px per cm)
       // Left margin 3cm = 60px, Right margin 2cm = 40px, Top 1.5cm = 30px
-      let innerHtml = 
+      let innerHtml =
         "<div class=\"a4-margin-guide\"></div>" +
         "<div class=\"guide-tag\" style=\"top: 8px; left: 170px;\">ขอบบน 1.5 ซม. (42.52 pt)</div>" +
         "<div class=\"guide-tag\" style=\"top: 280px; left: 4px;\">กั้นหน้า 3.0 ซม.</div>" +
@@ -1210,19 +1323,19 @@
       // Garuda rendering
       if (spec.hasGaruda) {
         if (spec.garudaAlign === 'center') {
-          innerHtml += 
+          innerHtml +=
             "<div style=\"position:absolute; top:30px; left:50%; transform:translateX(-50%); width:56px; height:60px; border:1.5px solid #b91c1c; border-radius:8px; background:#fff5f5; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#b91c1c;\">" +
               "<span>ตราครุฑ</span>" +
               "<span style=\"font-size:9px;\">สูง 3.0 ซม.</span>" +
             "</div>";
         } else {
-          innerHtml += 
+          innerHtml +=
             "<div style=\"position:absolute; top:30px; left:60px; width:34px; height:30px; border:1.5px solid #b91c1c; border-radius:6px; background:#fff5f5; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#b91c1c;\">" +
               "ครุฑ 1.5ซม." +
             "</div>";
         }
       } else {
-        innerHtml += 
+        innerHtml +=
           "<div style=\"position:absolute; top:32px; left:60px; right:40px; text-align:center; font-size:10px; color:#b91c1c; background:#fee2e2; padding:3px; border-radius:4px;\">" +
             "ไม่มีตราครุฑ (" + spec.name + ")" +
           "</div>";
@@ -1230,7 +1343,7 @@
 
       // Specific layout blocks inside printable area (left:60px, right:40px -> width 320px)
       if (spec.id === 'EXTERNAL') {
-        innerHtml += 
+        innerHtml +=
           "<div style=\"position:absolute; top:76px; left:60px; font-size:11px; font-weight:600;\">ที่ ศธ ๐๐๐๐/๑๒๓๔</div>" +
           "<div style=\"position:absolute; top:76px; left:230px; font-size:11px; text-align:left;\">ส่วนราชการเจ้าของหนังสือ<br>ถนน... เขต... กทม.</div>" +
           "<div style=\"position:absolute; top:118px; left:210px; font-size:11px; font-weight:600; color:#1d7c70;\">๑๕ พฤษภาคม ๒๕๖๙</div>" +
@@ -1257,7 +1370,7 @@
             "ส่วนราชการเจ้าของเรื่อง<br>โทร. 0 2222 3456<br>โทรสาร 0 2222 3457" +
           "</div>";
       } else if (spec.id === 'INTERNAL_MEMO') {
-        innerHtml += 
+        innerHtml +=
           "<div style=\"position:absolute; top:36px; left:60px; right:40px; text-align:center; font-size:18px; font-weight:700;\">บันทึกข้อความ <span style=\"font-size:9px; color:#1d7c70;\">(29 pt หนา)</span></div>" +
           "<div style=\"position:absolute; top:76px; left:60px; font-size:12px;\"><strong>ส่วนราชการ</strong> <span style=\"font-size:10px;\">กอง/สำนัก... โทร. 0 2222 3456 (หัวข้อ 20 pt หนา)</span></div>" +
           "<div style=\"position:absolute; top:100px; left:60px; font-size:12px;\"><strong>ที่</strong> &nbsp;ศธ ๐๐๐๐/๑๒๓</div>" +
@@ -1273,11 +1386,11 @@
             "(พิมพ์ชื่อเต็ม)<br>ตำแหน่ง..." +
           "</div>";
       } else if (spec.id === 'STAMPED') {
-        innerHtml += 
+        innerHtml +=
           "<div style=\"position:absolute; top:76px; left:60px; font-size:11px; font-weight:600;\">ที่ ศธ ๐๐๐๐/๑๒๓๔</div>" +
           "<div style=\"position:absolute; top:102px; left:60px; font-size:11px; font-weight:600;\">ถึง &nbsp;ส่วนราชการ/หน่วยงานผู้รับ <span style=\"font-size:9px; color:#b91c1c;\">(ไม่มีบรรทัดเรื่อง/เรียน)</span></div>" +
           "<div style=\"position:absolute; top:142px; left:60px; right:40px; font-size:11px; text-align:justify;\">" +
-            "<span style=" + "\"display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;\"" + ">ย่อ 2.5ซม.</span>" +
+            "<span style=\"display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;\">ย่อ 2.5ซม.</span>" +
             "ภาคเหตุ / ภาคความประสงค์ / ภาคสรุป (เฉพาะเรื่องไม่สำคัญ 6 กรณี)" +
           "</div>" +
           "<div style=\"position:absolute; top:260px; left:210px; width:90px; height:90px; border:2px solid #dc2626; border-radius:50%; background:rgba(254,226,226,0.45); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:9px; color:#b91c1c; text-align:center;\">" +
@@ -1291,16 +1404,16 @@
       } else {
         // Order, Regulation, Bylaw, Announcement, Statement, News, Certificate, Minutes
         const topStart = spec.hasGaruda ? 102 : 64;
-        innerHtml += 
+        innerHtml +=
           "<div style=\"position:absolute; top:" + topStart + "px; left:60px; right:40px; text-align:center; font-size:12px; font-weight:700;\">" +
-            spec.name.replace(/^[0-9.]+\s\*/, '') + "<br>" +
+            spec.name.replace(/^[0-9.]+\s*/, '') + "<br>" +
             "<span style=\"font-size:10px; font-weight:400; color:#475569;\">(จัดกึ่งกลางหน้ากระดาษ ตามแบบที่ " + spec.formNo + ")</span>" +
           "</div>" +
           "<div style=\"position:absolute; top:" + (topStart + 56) + "px; left:60px; right:40px; font-size:11px; text-align:justify;\">" +
             "<span style=\"display:inline-block; width:50px; border-bottom:1px dotted #1d7c70; font-size:9px; color:#1d7c70; text-align:center;\">ย่อ 2.5ซม.</span>" +
             "เนื้อหา / คำปรารภ / ข้อกำหนด ย่อหน้า 2 Tab (2.5 ซม. จากกั้นหน้าซ้าย เริ่มที่พิกัด X = 5.5 ซม.)" +
           "</div>" +
-          (spec.dateIndentCm ? 
+          (spec.dateIndentCm ?
             "<div style=\"position:absolute; top:" + (topStart + 145) + "px; left:60px; right:40px; font-size:11px;\">" +
               "<span style=\"display:inline-block; width:100px; border-bottom:1px dotted #b45309; font-size:9px; color:#b45309; text-align:center;\">ย่อหน้า 5.0 ซม.</span>" +
               "ประกาศ/สั่ง/ให้ไว้ ณ วันที่ .... พ.ศ. ...." +
@@ -1354,35 +1467,77 @@
     fileInput.addEventListener('change', () => {
       if (fileInput.files && fileInput.files[0]) {
         handleFileCheck(fileInput.files[0]);
+        fileInput.value = '';
       }
     });
 
+    // Auto-detect helper using existing DOC_SPECS keywords
+    async function autoDetectDocSpec(file, ext) {
+      let sampleText = "";
+      if (ext === 'docx') {
+        const arrayBuffer = await file.arrayBuffer();
+        const zip = await JSZip.loadAsync(arrayBuffer);
+        const docXmlFile = zip.file("word/document.xml");
+        if (docXmlFile) {
+          const xmlText = await docXmlFile.async("text");
+          const xmlDoc = new DOMParser().parseFromString(xmlText, "application/xml");
+          sampleText = Array.from(xmlDoc.getElementsByTagName("w:t")).map(t => t.textContent).join(" ");
+        }
+      } else if (ext === 'pdf' && window.pdfjsLib) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const page = await pdf.getPage(1);
+        const textContent = await page.getTextContent();
+        sampleText = textContent.items.map(it => it.str).join(" ");
+      }
+
+      if (sampleText.includes("บันทึกข้อความ")) return DOC_SPECS.INTERNAL_MEMO;
+      if (sampleText.includes("รายงานการประชุม")) return DOC_SPECS.MINUTES;
+      if (sampleText.includes("หนังสือฉบับนี้ให้ไว้เพื่อรับรอง") || sampleText.includes("ให้ไว้ ณ วันที่")) return DOC_SPECS.CERTIFICATE;
+      if (sampleText.includes("ข้อบังคับ") && sampleText.includes("ว่าด้วย")) return DOC_SPECS.BYLAW;
+      if (sampleText.includes("ระเบียบ") && sampleText.includes("ว่าด้วย")) return DOC_SPECS.REGULATION;
+      if (sampleText.includes("คำสั่ง") && sampleText.includes("สั่ง ณ วันที่")) return DOC_SPECS.ORDER;
+      if (sampleText.includes("แถลงการณ์")) return DOC_SPECS.STATEMENT;
+      if (sampleText.includes("ประกาศ ณ วันที่") || sampleText.includes("ประกาศ")) return DOC_SPECS.ANNOUNCEMENT;
+      if (sampleText.includes("ข่าว") && sampleText.includes("เรื่อง")) return DOC_SPECS.NEWS;
+      if (sampleText.includes("ถึง") && !sampleText.includes("เรียน") && !sampleText.includes("เรื่อง")) return DOC_SPECS.STAMPED;
+      return DOC_SPECS.EXTERNAL;
+    }
+
     async function handleFileCheck(file) {
       const docKey = docTypeSelect.value;
-      const spec = DOC_SPECS[docKey];
       dropzoneTitle.textContent = "ไฟล์ที่เลือก: " + file.name;
       switchSubtab('results');
-      linterResultsContainer.innerHTML = 
+      linterResultsContainer.innerHTML =
         "<div class=\"empty-state-box\">" +
           "<div style=\"font-size: 15px; font-weight: 600; color: var(--ink);\">กำลังสแกนและตรวจสอบไฟล์ " + escapeHtml(file.name) + "...</div>" +
         "</div>";
 
       const ext = file.name.split('.').pop().toLowerCase();
       try {
+        if (ext !== 'docx' && ext !== 'pdf') {
+          linterResultsContainer.innerHTML =
+            "<div class=\"empty-state-box\" style=\"color: var(--err);\">" +
+              "รองรับเฉพาะไฟล์นามสกุล <strong>.docx</strong> และ <strong>.pdf</strong> เท่านั้น" +
+            "</div>";
+          return;
+        }
+
+        let spec = DOC_SPECS[docKey];
+        if (!spec) {
+          spec = await autoDetectDocSpec(file, ext);
+          renderDocTypeSpec(spec.id);
+        }
+
         if (ext === 'docx') {
           const checks = await lintDocxFile(file, spec);
           renderLinterReport(file.name, 'DOCX (XML Structure & Style Analysis)', spec, checks);
         } else if (ext === 'pdf') {
           const checks = await lintPdfFile(file, spec);
           renderLinterReport(file.name, 'PDF (Coordinate & BBox Analysis)', spec, checks);
-        } else {
-          linterResultsContainer.innerHTML = 
-            "<div class=\"empty-state-box\" style=\"color: var(--err);\">" +
-              "รองรับเฉพาะไฟล์นามสกุล <strong>.docx</strong> และ <strong>.pdf</strong> เท่านั้น" +
-            "</div>";
         }
       } catch (err) {
-        linterResultsContainer.innerHTML = 
+        linterResultsContainer.innerHTML =
           "<div class=\"empty-state-box\" style=\"color: var(--err);\">" +
             "ไม่สามารถอ่านโครงสร้างไฟล์ได้: " + escapeHtml(err.message || String(err)) +
           "</div>";
@@ -1509,7 +1664,7 @@
           results.push({
             status: alignmentIsCorrect ? 'pass' : 'fail',
             title: "ตำแหน่งการจัดวางของตราครุฑ (" + (spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย') + ")",
-            detail: alignmentIsCorrect 
+            detail: alignmentIsCorrect
               ? "ถูกต้อง ตราครุฑถูกจัดวางแนว " + (spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย') + " ตามระเบียบ"
               : "ผิดระเบียบ: ตราครุฑถูกจัดแนว '" + foundAlignment + "' (สำหรับ " + spec.name + " ตราครุฑต้องจัดแนว '" + spec.garudaAlign + "')"
           });
@@ -1743,6 +1898,75 @@
           "</div>";
       }).join('');
     }
+
+    // Export Buttons Handlers
+    document.getElementById('btnExportPrint').addEventListener('click', () => {
+      if (!currentCheckReport) {
+        alert('กรุณาอัปโหลดและตรวจสอบไฟล์ก่อนสั่งพิมพ์รายงาน');
+        return;
+      }
+      switchSubtab('results');
+      window.print();
+    });
+
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
+      if (!currentCheckReport) {
+        alert('กรุณาอัปโหลดและตรวจสอบไฟล์ก่อนส่งออกเป็น PDF');
+        return;
+      }
+      switchSubtab('results');
+      window.print();
+    });
+
+    document.getElementById('btnExportWord').addEventListener('click', () => {
+      if (!currentCheckReport) {
+        alert('กรุณาอัปโหลดและตรวจสอบไฟล์ก่อนส่งออกเป็น Word');
+        return;
+      }
+
+      const passCount = currentCheckReport.checks.filter(c => c.status === 'pass').length;
+      const warnCount = currentCheckReport.checks.filter(c => c.status === 'warn').length;
+      const failCount = currentCheckReport.checks.filter(c => c.status === 'fail').length;
+
+      const rowsHtml = currentCheckReport.checks.map(c => {
+        const statusLabel = c.status === 'pass' ? 'ผ่านเกณฑ์' : (c.status === 'fail' ? 'ผิดระเบียบ' : 'ควรปรับปรุง');
+        return "<tr>" +
+          "<td style=\"border:1px solid #94a3b8; padding:6px 10px; font-weight:bold;\">" + statusLabel + "</td>" +
+          "<td style=\"border:1px solid #94a3b8; padding:6px 10px;\">" + escapeHtml(c.title) + "</td>" +
+          "<td style=\"border:1px solid #94a3b8; padding:6px 10px;\">" + escapeHtml(c.detail) + "</td>" +
+        "</tr>";
+      }).join('');
+
+      const wordHtml =
+        "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+        "<head><meta charset='utf-8'><title>Saraban Studio Report</title></head>" +
+        "<body style=\"font-family:'TH Sarabun New', 'Sarabun', sans-serif; font-size:16pt;\">" +
+          "<h2 style=\"margin-bottom:4px;\">รายงานผลการตรวจสอบรูปแบบหนังสือราชการ</h2>" +
+          "<p style=\"margin:2px 0;\"><strong>ชื่อไฟล์:</strong> " + escapeHtml(currentCheckReport.fileName) + "</p>" +
+          "<p style=\"margin:2px 0;\"><strong>ประเภทหนังสือ:</strong> " + escapeHtml(currentCheckReport.spec.name) + "</p>" +
+          "<p style=\"margin:2px 0;\"><strong>โหมดการตรวจ:</strong> " + escapeHtml(currentCheckReport.engineName) + "</p>" +
+          "<p style=\"margin:6px 0 14px;\"><strong>สรุปผล:</strong> ผ่าน " + passCount + " รายการ | ข้อสังเกต " + warnCount + " รายการ | ผิดระเบียบ " + failCount + " รายการ</p>" +
+          "<table style=\"border-collapse:collapse; width:100%; font-size:15pt;\">" +
+            "<thead><tr style=\"background:#eef2f7;\">" +
+              "<th style=\"border:1px solid #94a3b8; padding:6px 10px; width:18%;\">สถานะ</th>" +
+              "<th style=\"border:1px solid #94a3b8; padding:6px 10px; width:34%;\">รายการตรวจสอบ</th>" +
+              "<th style=\"border:1px solid #94a3b8; padding:6px 10px; width:48%;\">รายละเอียด</th>" +
+            "</tr></thead>" +
+            "<tbody>" + rowsHtml + "</tbody>" +
+          "</table>" +
+        "</body></html>";
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const baseName = currentCheckReport.fileName.replace(/\.[^/.]+$/, '');
+      link.href = url;
+      link.download = "Saraban_Report_" + baseName + ".doc";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
 
     function escapeHtml(str) {
       return String(str)
