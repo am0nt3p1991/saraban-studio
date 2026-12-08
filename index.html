@@ -407,10 +407,10 @@
     .check-title { font-size: 14px; font-weight: 600; color: var(--ink); }
     .check-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Bottom 2-Column Section (Summary & Export) — Equal 50:50 Columns */
+    /* Bottom 2-Column Section (Summary & Export) matching Export.jpg */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 24px;
       align-items: stretch;
     }
@@ -479,20 +479,6 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       color: #111827;
-      margin-bottom: 10px;
-    }
-
-    .export-doc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      background: #ffffff;
-      padding: 7px 18px;
-      border-radius: 999px;
-      box-shadow: 2px 2px 8px rgba(180, 195, 215, 0.3);
       margin-bottom: 14px;
     }
 
@@ -505,9 +491,9 @@
 
     .export-btn {
       font-family: var(--font-ui);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -677,7 +663,7 @@
           <span>ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม</span>
         </div>
         <h1 class="landing-heading">ระบบบริหารจัดการงานเอกสารและตรวจรูปแบบหนังสือราชการ</h1>
-        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า และองค์ประกอบทางกฎหมายของหนังสือราชการ แบบอัตโนมัติ</p>
+        <p class="landing-desc">ตรวจสอบโครงสร้าง ระยะขอบ ฟอนต์ ย่อหน้า และองค์ประกอบทางกฎหมายของหนังสือราชการทั้ง 11 ชนิดแบบอัตโนมัติ</p>
 
         <div class="menu-grid">
           <button type="button" class="menu-card-btn" data-nav="proposal">
@@ -723,7 +709,7 @@
 
     <!-- VIEW 2: VERIFICATION & EXPORT TOOL (LAYOUT MATCHING Export.jpg) -->
     <section id="view-verify" class="view active">
-
+      
       <!-- Top Banner / Global Constants Panel -->
       <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
         <div class="section-head">
@@ -762,19 +748,19 @@
       <div class="controls-grid">
         <!-- Left: Step 1 Select Document Type -->
         <div class="control-card">
-          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ (แบบที่ 1 – 11)</label>
+          <label class="form-label" for="docTypeSelect">1. เลือกประเภทหนังสือราชการ</label>
           <select id="docTypeSelect" class="neu-select">
-            <option value="EXTERNAL" selected>1. หนังสือภายนอก </option>
-            <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ </option>
-            <option value="STAMPED">3. หนังสือประทับตรา </option>
+            <option value="EXTERNAL" selected>1. หนังสือภายนอก</option>
+            <option value="INTERNAL_MEMO">2. หนังสือภายใน / บันทึกข้อความ</option>
+            <option value="STAMPED">3. หนังสือประทับตรา</option>
             <option value="ORDER">4.1 คำสั่ง </option>
             <option value="REGULATION">4.2 ระเบียบ </option>
             <option value="BYLAW">4.3 ข้อบังคับ </option>
-            <option value="ANNOUNCEMENT">5.1 ประกาศ </option>
-            <option value="STATEMENT">5.2 แถลงการณ์ </option>
-            <option value="NEWS">5.3 ข่าว </option>
-            <option value="CERTIFICATE">6.1 หนังสือรับรอง </option>
-            <option value="MINUTES">6.2 รายงานการประชุม </option>
+            <option value="ANNOUNCEMENT">5.1 ประกาศ</option>
+            <option value="STATEMENT">5.2 แถลงการณ์</option>
+            <option value="NEWS">5.3 ข่าว</option>
+            <option value="CERTIFICATE">6.1 หนังสือรับรอง</option>
+            <option value="MINUTES">6.2 รายงานการประชุม</option>
             <option value="AUTO">🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
           </select>
         </div>
@@ -822,7 +808,7 @@
         <div class="report-card" id="linterResultsCard">
           <div class="report-head">
             <div class="report-filename" id="reportFileName">รายงานผลการตรวจสอบ: 3. หนังสือเชิญภายนอก (สบยส).docx</div>
-            <div class="report-meta" id="reportMetaText">โหมดการตรวจ: DOCX (XML Structure & Style Analysis) · ประเภทหนังสือ: 1. หนังสือภายนอก (External Document)</div>
+            <div class="report-meta" id="reportMetaText">โหมดการตรวจ: DOCX (XML Structure & Style Analysis) · เทียบกับ 1. หนังสือภายนอก (External Document)</div>
             <div class="badge-bar" id="reportBadgeBar">
               <span class="badge-pill pass" id="badgePassCount">ผ่าน 7</span>
               <span class="badge-pill warn" id="badgeWarnCount">ข้อสังเกต 0</span>
@@ -836,55 +822,41 @@
         </div>
       </div>
 
-      <!-- Bottom Grid: Left Summary Card + Right Export Card (Equal 50:50 Width) -->
+      <!-- Bottom Grid: Left Summary Card + Right Export Card -->
       <div class="bottom-grid">
         <!-- Left: Summary Parameters Card -->
         <div class="summary-card" id="quickSpecSummary">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Right: Export Section (Equal 50:50 Width with Only Print, PDF, and Word) -->
+        <!-- Right: Export Section -->
         <div class="export-card" id="exportSection">
           <div class="export-logo-text">Export</div>
-          <!-- Document Type Indicator in Export Card -->
-          <div class="export-doc-badge" id="exportDocTypeNotice">
-            <span style="color: var(--muted); font-size: 12.5px;">ประเภทหนังสือที่ตรวจพบ:</span>
-            <strong id="exportDocTypeName" style="color: var(--pastel-mint-ink); font-weight: 700;">1. หนังสือภายนอก (External Document)</strong>
-          </div>
           <p style="font-size: 13px; color: var(--muted); max-width: 480px; margin-bottom: 20px;">
             ส่งออกผลการตรวจสอบรูปแบบหนังสือราชการเป็นรายงานทางการเพื่อใช้แนบประกอบการพิจารณาหรืออ้างอิง
           </p>
           <div class="export-buttons-row">
-            <!-- 1. Print Button -->
-            <button type="button" class="export-btn" id="btnExportPrint">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              พิมพ์
-            </button>
-
-            <!-- 2. PDF Button -->
             <button type="button" class="export-btn primary" id="btnExportPdf">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
+                <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <path d="M6 14h12v8H6z"/>
               </svg>
-              PDF
+              พิมพ์ / บันทึกรายงาน PDF
             </button>
-
-            <!-- 3. Word Button -->
-            <button type="button" class="export-btn" id="btnExportWord">
+            <button type="button" class="export-btn" id="btnExportTxt">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <path d="M8 13l2 5 2-5 2 5 2-5"></path>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
               </svg>
-              Word
+              ดาวน์โหลด Text (.txt)
+            </button>
+            <button type="button" class="export-btn" id="btnExportJson">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="m10 12-2 2 2 2m4-4 2 2-2 2"/>
+              </svg>
+              ดาวน์โหลดข้อมูล JSON
             </button>
           </div>
         </div>
@@ -1436,13 +1408,7 @@
 
     function renderReportRows(report) {
       document.getElementById('reportFileName').textContent = `รายงานผลการตรวจสอบ: ${report.fileName}`;
-      document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · ประเภทหนังสือ: ${report.spec.name}`;
-
-      // Update Export Document Type Badge
-      const exportBadgeName = document.getElementById('exportDocTypeName');
-      if (exportBadgeName) {
-        exportBadgeName.textContent = report.spec.name;
-      }
+      document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}`;
 
       const passCount = report.checks.filter(c => c.status === 'pass').length;
       const warnCount = report.checks.filter(c => c.status === 'warn').length;
@@ -1470,110 +1436,61 @@
     renderInitialSampleReport();
 
     // =========================================================================
-    // EXPORT HANDLERS (พิมพ์, PDF, Word)
+    // EXPORT HANDLERS (PDF / PRINT, TXT, JSON)
     // =========================================================================
-    function escapeXml(unsafe) {
-      return String(unsafe || '').replace(/[<>&'"]/g, c => {
-        switch (c) {
-          case '<': return '&lt;';
-          case '>': return '&gt;';
-          case '&': return '&amp;';
-          case '\'': return '&apos;';
-          case '"': return '&quot;';
-        }
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
+      // Switches view to results subtab and triggers native print/save as PDF dialog
+      switchSubtab('results');
+      window.print();
+    });
+
+    document.getElementById('btnExportTxt').addEventListener('click', () => {
+      const rep = currentCheckReport;
+      const passCount = rep.checks.filter(c => c.status === 'pass').length;
+      const warnCount = rep.checks.filter(c => c.status === 'warn').length;
+      const errCount = rep.checks.filter(c => c.status === 'fail').length;
+
+      let content = `==========================================================\n`;
+      content += `  รายงานผลการตรวจสอบรูปแบบหนังสือราชการ — Saraban Studio\n`;
+      content += `==========================================================\n\n`;
+      content += `ชื่อไฟล์: ${rep.fileName}\n`;
+      content += `เกณฑ์อ้างอิง: ${rep.spec.name}\n`;
+      content += `เครื่องมือวิเคราะห์: ${rep.engineName}\n`;
+      content += `วันที่ตรวจสอบ: ${new Date().toLocaleString('th-TH')}\n`;
+      content += `สรุปผล: ผ่าน ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ\n\n`;
+      content += `---------------- รายละเอียดผลการตรวจสอบ ----------------\n\n`;
+
+      rep.checks.forEach((c, idx) => {
+        const statusLabel = c.status === 'pass' ? '[ ผ่านเกณฑ์ ]' : (c.status === 'fail' ? '[ ผิดระเบียบ ]' : '[ ควรปรับปรุง ]');
+        content += `${idx + 1}. ${statusLabel} ${c.title}\n`;
+        content += `   รายละเอียด: ${c.detail}\n\n`;
       });
-    }
 
-    // 1. ปุ่ม "พิมพ์"
-    const btnExportPrint = document.getElementById('btnExportPrint');
-    if (btnExportPrint) {
-      btnExportPrint.addEventListener('click', () => {
-        switchSubtab('results');
-        window.print();
-      });
-    }
+      content += `----------------------------------------------------------\n`;
+      content += `ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และที่แก้ไขเพิ่มเติม\n`;
 
-    // 2. ปุ่ม "PDF"
-    const btnExportPdf = document.getElementById('btnExportPdf');
-    if (btnExportPdf) {
-      btnExportPdf.addEventListener('click', () => {
-        switchSubtab('results');
-        window.print();
-      });
-    }
+      downloadBlob(content, `Saraban_Report_${Date.now()}.txt`, 'text/plain;charset=utf-8');
+    });
 
-    // 3. ปุ่ม "Word" (สร้างไฟล์ .docx จริงผ่าน JSZip)
-    const btnExportWord = document.getElementById('btnExportWord');
-    if (btnExportWord) {
-      btnExportWord.addEventListener('click', async () => {
-        try {
-          const rep = currentCheckReport;
-          const zip = new JSZip();
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        standard: "ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526",
+        report: currentCheckReport
+      };
+      downloadBlob(JSON.stringify(data, null, 2), `Saraban_Linter_Data_${Date.now()}.json`, 'application/json');
+    });
 
-          // [Content_Types].xml
-          zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`);
-
-          // _rels/.rels
-          zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`);
-
-          const passCount = rep.checks.filter(c => c.status === 'pass').length;
-          const warnCount = rep.checks.filter(c => c.status === 'warn').length;
-          const errCount = rep.checks.filter(c => c.status === 'fail').length;
-
-          let pXml = '';
-          pXml += `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>รายงานผลการตรวจสอบรูปแบบหนังสือราชการ</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="28"/><w:szCs w:val="28"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. ๒๕๒๖ — Saraban Studio</w:t></w:r></w:p>`;
-          pXml += `<w:p/>`;
-          pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ข้อมูลเอกสาร</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ชื่อไฟล์: ${escapeXml(rep.fileName)}</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ประเภทหนังสือ: ${escapeXml(rep.spec.name)}</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• เครื่องมือวิเคราะห์: ${escapeXml(rep.engineName)}</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• วันที่ตรวจสอบ: ${escapeXml(new Date().toLocaleString('th-TH'))}</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• สรุปผลการประเมิน: ผ่านเกณฑ์ ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ</w:t></w:r></w:p>`;
-          pXml += `<w:p/>`;
-          pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>รายละเอียดการตรวจสอบแต่ละข้อ</w:t></w:r></w:p>`;
-
-          rep.checks.forEach((c, idx) => {
-            const tag = c.status === 'pass' ? '[ผ่านเกณฑ์]' : (c.status === 'fail' ? '[ผิดระเบียบ]' : '[ควรปรับปรุง]');
-            pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>${idx + 1}. ${tag} ${escapeXml(c.title)}</w:t></w:r></w:p>`;
-            pXml += `<w:p><w:r><w:rPr><w:sz w:val="28"/><w:szCs w:val="28"/><w:color w:val="475569"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>    รายละเอียด: ${escapeXml(c.detail)}</w:t></w:r></w:p>`;
-          });
-
-          const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${pXml}
-    <w:sectPr>
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="851" w:right="1134" w:bottom="1134" w:left="1701"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`;
-          zip.file("word/document.xml", docXml);
-
-          const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-          const cleanBaseName = (rep.fileName || "document").replace(/\.[^/.]+$/, "");
-          const fileName = `รายงานการตรวจสอบ_${cleanBaseName}.docx`;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        } catch (err) {
-          alert("ไม่สามารถสร้างไฟล์ Word ได้: " + (err.message || err));
-        }
-      });
+    function downloadBlob(text, filename, mimeType) {
+      const blob = new Blob([text], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     // =========================================================================
@@ -1679,9 +1596,6 @@
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
-      // Display detected document type directly in dropzone title as well
-      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
-
       const checks = [];
 
       // 1. Page Size
@@ -1771,7 +1685,7 @@
           status: foundForbidden.length === 0 ? 'pass' : 'fail',
           title: 'กฎเหล็ก: การตรวจคำต้องห้าม',
           detail: foundForbidden.length === 0
-            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})\`
+            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
             : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: "${foundForbidden.join(', ')}"`
         });
       }
@@ -1808,9 +1722,6 @@
       }
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
-
-      // Display detected document type directly in dropzone title as well
-      dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
