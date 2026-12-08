@@ -733,7 +733,7 @@
             <option value="NEWS">5.3 ข่าว</option>
             <option value="CERTIFICATE">6.1 หนังสือรับรอง</option>
             <option value="MINUTES">6.2 รายงานการประชุม</option>
-            <option value="AUTO"selected>🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
+            <option value="AUTO" selected>🔍 ตรวจจับประเภทอัตโนมัติ (Auto-Detect)</option>
           </select>
         </div>
 
@@ -1471,6 +1471,118 @@
       }
     });
 
+    // Helper: รวมข้อความภาษาไทยจาก PDF แบบไม่แทรกช่องว่างกลางคำ + แยกเป็นบรรทัดพร้อมพิกัด
+    function extractPdfLines(items, ptToCm) {
+      const lines = [];
+      const sorted = items
+        .filter(it => it.str && it.str.length > 0)
+        .map(it => {
+          const x = it.transform[4];
+          const y = it.transform[5];
+          const fontSize = Math.hypot(it.transform[0], it.transform[1]) || Math.abs(it.transform[3]) || 0;
+          return {
+            str: it.str,
+            x,
+            y,
+            width: it.width || 0,
+            fontName: it.fontName || '',
+            fontSize
+          };
+        });
+
+      sorted.forEach(item => {
+        if (!item.str.trim()) return;
+        let line = lines.find(l => Math.abs(l.y - item.y) <= 3.5);
+        if (!line) {
+          line = { y: item.y, items: [] };
+          lines.push(line);
+        }
+        line.items.push(item);
+      });
+
+      // เรียงจากบนลงล่าง และซ้ายไปขวาในแต่ละบรรทัด
+      lines.sort((a, b) => b.y - a.y);
+      lines.forEach(line => {
+        line.items.sort((a, b) => a.x - b.x);
+        let text = "";
+        line.items.forEach((it, idx) => {
+          if (idx > 0) {
+            const prev = line.items[idx - 1];
+            const gap = it.x - (prev.x + prev.width);
+            if (gap > 1.8) text += " ";
+          }
+          text += it.str;
+        });
+        line.text = text.replace(/\s+/g, ' ').trim();
+        line.minXCm = ptToCm(line.items[0].x);
+        const last = line.items[line.items.length - 1];
+        line.maxXCm = ptToCm(last.x + last.width);
+        line.maxFontSize = Math.max(...line.items.map(it => it.fontSize));
+      });
+
+      return lines.filter(l => l.text.length > 0);
+    }
+
+    // Helper: ดึงพิกัดและขนาดรูปภาพ (ตราครุฑ) จาก PDF Operator List
+    async function extractPdfImages(page, viewport, ptToCm) {
+      const opList = await page.getOperatorList();
+      const OPS = window.pdfjsLib.OPS;
+      const heightCm = ptToCm(viewport.height);
+      const images = [];
+
+      const multiplyMatrix = (m1, m2) => [
+        m1[0] * m2[0] + m1[2] * m2[1],
+        m1[1] * m2[0] + m1[3] * m2[1],
+        m1[0] * m2[2] + m1[2] * m2[3],
+        m1[1] * m2[2] + m1[3] * m2[3],
+        m1[0] * m2[4] + m1[2] * m2[5] + m1[4],
+        m1[1] * m2[4] + m1[3] * m2[5] + m1[5]
+      ];
+
+      let ctm = [1, 0, 0, 1, 0, 0];
+      const stack = [];
+
+      for (let i = 0; i < opList.fnArray.length; i++) {
+        const fn = opList.fnArray[i];
+        const args = opList.argsArray[i];
+
+        if (fn === OPS.save) {
+          stack.push(ctm.slice());
+        } else if (fn === OPS.restore) {
+          if (stack.length > 0) ctm = stack.pop();
+        } else if (fn === OPS.transform) {
+          ctm = multiplyMatrix(ctm, args);
+        } else if (
+          fn === OPS.paintImageXObject ||
+          fn === OPS.paintInlineImageXObject ||
+          fn === OPS.paintImageXObjectRepeat ||
+          fn === OPS.paintJpegXObject
+        ) {
+          const [a, b, c, d, e, f] = ctm;
+          const xs = [e, a + e, c + e, a + c + e];
+          const ys = [f, b + f, d + f, b + d + f];
+          const minX = Math.min(...xs);
+          const maxX = Math.max(...xs);
+          const minY = Math.min(...ys);
+          const maxY = Math.max(...ys);
+
+          const wCm = ptToCm(maxX - minX);
+          const hCm = ptToCm(maxY - minY);
+          const topCm = heightCm - ptToCm(maxY);
+          const leftCm = ptToCm(minX);
+          const centerXCm = ptToCm((minX + maxX) / 2);
+
+          // กรองเศษเส้นหรือพื้นหลังเต็มหน้าออก
+          if (wCm >= 0.4 && hCm >= 0.4 && wCm < 19.0 && hCm < 25.0) {
+            images.push({ widthCm: wCm, heightCm: hCm, topCm, leftCm, centerXCm });
+          }
+        }
+      }
+
+      images.sort((a, b) => a.topCm - b.topCm);
+      return images;
+    }
+
     // Auto-detect helper using existing DOC_SPECS keywords
     async function autoDetectDocSpec(file, ext) {
       let sampleText = "";
@@ -1488,7 +1600,9 @@
         const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
         const page = await pdf.getPage(1);
         const textContent = await page.getTextContent();
-        sampleText = textContent.items.map(it => it.str).join(" ");
+        const ptToCm = (pt) => (pt * 2.54) / 72.0;
+        const lines = extractPdfLines(textContent.items, ptToCm);
+        sampleText = lines.map(l => l.text).join("\n");
       }
 
       if (sampleText.includes("บันทึกข้อความ")) return DOC_SPECS.INTERNAL_MEMO;
@@ -1803,56 +1917,228 @@
 
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      const page = await pdf.getPage(1);
-      const viewport = page.getViewport({ scale: 1.0 });
+      const page1 = await pdf.getPage(1);
+      const viewport = page1.getViewport({ scale: 1.0 });
 
       const ptToCm = (pt) => (pt * 2.54) / 72.0;
       const widthCm = ptToCm(viewport.width);
       const heightCm = ptToCm(viewport.height);
 
-      // 1. Page Size Check
+      // 1. ตรวจสอบขนาดหน้ากระดาษ A4
       const isA4 = Math.abs(widthCm - 21.0) <= 0.3 && Math.abs(heightCm - 29.7) <= 0.3;
       results.push({
         status: isA4 ? 'pass' : 'warn',
         title: 'ขนาดหน้ากระดาษ PDF (Page Size A4)',
-        detail: "วัดได้ " + widthCm.toFixed(2) + " × " + heightCm.toFixed(2) + " ซม. (" + viewport.width.toFixed(1) + " × " + viewport.height.toFixed(1) + " pt)"
+        detail: "วัดได้ " + widthCm.toFixed(2) + " × " + heightCm.toFixed(2) + " ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)"
       });
 
-      // 2. Extract Text Coordinates
-      const textContent = await page.getTextContent();
-      const items = textContent.items.filter(it => it.str && it.str.trim().length > 0);
-      const fullText = items.map(it => it.str).join(" ");
+      // ดึงข้อมูลรูปภาพ (ตราครุฑ) และข้อความทุกหน้า
+      const page1Images = await extractPdfImages(page1, viewport, ptToCm);
 
-      if (items.length > 0) {
-        const xCoordsCm = items.map(it => ptToCm(it.transform[4]));
-        const minXCm = Math.min(...xCoordsCm);
-        const leftOk = Math.abs(minXCm - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= 0.35;
+      let allLines = [];
+      let allPage1Lines = [];
+      let detectedFonts = new Set();
+      let badFontCount = 0;
+      let hasIncorrectSize = false;
+      let badSizeExamples = [];
 
-        results.push({
-          status: leftOk ? 'pass' : 'fail',
-          title: 'พิกัดเริ่มต้นแกน X ชิดซ้าย (margin_left = 3.0 ซม.)',
-          detail: "จุดเริ่มต้นข้อความชิดซ้ายสุดอยู่ที่ X = " + minXCm.toFixed(2) + " ซม. (เกณฑ์มาตรฐาน X = 3.00 ± " + GLOBAL_CONFIG.TOLERANCE_CM + " ซม.)"
+      const normalizedAllowedFonts = GLOBAL_CONFIG.ALLOWED_FONTS.map(f =>
+        f.replace(/\s+/g, '').toLowerCase()
+      );
+
+      for (let pNum = 1; pNum <= pdf.numPages; pNum++) {
+        const page = (pNum === 1) ? page1 : await pdf.getPage(pNum);
+        if (pNum > 1) {
+          await page.getOperatorList();
+        }
+        const textContent = await page.getTextContent();
+        const pageLines = extractPdfLines(textContent.items, ptToCm);
+        if (pNum === 1) allPage1Lines = pageLines;
+        allLines = allLines.concat(pageLines);
+
+        // ตรวจฟอนต์และขนาดตัวอักษรจากทุก item
+        pageLines.forEach((line, lineIdx) => {
+          line.items.forEach(item => {
+            let realFontName = "";
+            try {
+              if (item.fontName && page.commonObjs.has(item.fontName)) {
+                const fontObj = page.commonObjs.get(item.fontName);
+                if (fontObj && fontObj.name) {
+                  realFontName = fontObj.name.replace(/^[A-Z]{6}\+/, '');
+                }
+              }
+            } catch (e) {}
+
+            if (realFontName) {
+              detectedFonts.add(realFontName);
+              const cleanFont = realFontName.replace(/[\s_-]+/g, '').toLowerCase();
+              const isAllowed = normalizedAllowedFonts.some(af => cleanFont.includes(af));
+              if (!isAllowed) badFontCount++;
+            }
+
+            const roundedPt = Math.round(item.fontSize * 2) / 2;
+            const isValidSize =
+              Math.abs(roundedPt - 16) <= 0.5 ||
+              Math.abs(roundedPt - 20) <= 0.5 ||
+              Math.abs(roundedPt - 29) <= 0.5;
+            if (roundedPt > 0 && !isValidSize) {
+              hasIncorrectSize = true;
+              const label = "หน้า " + pNum + " บรรทัด " + (lineIdx + 1) + " ขนาด " + roundedPt + " pt";
+              if (!badSizeExamples.includes(label)) badSizeExamples.push(label);
+            }
+          });
         });
       }
 
-      // 3. Check Required & Forbidden Keywords in PDF
+      // กรณีเป็น PDF ภาพสแกน (ไม่มีข้อความเลย)
+      if (allLines.length === 0) {
+        results.push({
+          status: 'fail',
+          title: 'ไม่พบชั้นข้อมูลข้อความในไฟล์ PDF (Scanned / Image PDF)',
+          detail: 'ไฟล์ PDF นี้ถูกบันทึกเป็นรูปภาพ (สแกน) ไม่มีข้อมูลตัวอักษร จึงไม่สามารถตรวจระยะขอบ ฟอนต์ ย่อหน้า และคำสำคัญได้ กรุณาบันทึกเป็น PDF จาก Microsoft Word โดยตรง หรืออัปโหลดไฟล์ .docx'
+        });
+        return results;
+      }
+
+      // 2. ตรวจระยะกั้นหน้าซ้าย, กั้นหลังขวา และขอบบนถึงตราครุฑ
+      const minXCm = Math.min(...allLines.map(l => l.minXCm));
+      const leftOk = Math.abs(minXCm - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
+      results.push({
+        status: leftOk ? 'pass' : 'fail',
+        title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)',
+        detail: "วัดได้ " + minXCm.toFixed(2) + " ซม. (เกณฑ์มาตรฐาน 3.00 ± " + GLOBAL_CONFIG.TOLERANCE_CM + " ซม.)"
+      });
+
+      const maxRightXCm = Math.max(...allLines.map(l => l.maxXCm));
+      const rightMarginCm = widthCm - maxRightXCm;
+      const rightOk = Math.abs(rightMarginCm - GLOBAL_CONFIG.MARGIN_RIGHT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
+      results.push({
+        status: rightOk ? 'pass' : 'fail',
+        title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)',
+        detail: "วัดได้ " + rightMarginCm.toFixed(2) + " ซม. (เกณฑ์มาตรฐาน 2.00 ± " + GLOBAL_CONFIG.TOLERANCE_CM + " ซม.)"
+      });
+
+      const garudaCandidate = page1Images.find(img => img.topCm <= 6.0 && img.heightCm >= 0.8 && img.heightCm <= 6.0);
+      const topCm = garudaCandidate
+        ? garudaCandidate.topCm
+        : (heightCm - ptToCm(allPage1Lines[0].y + allPage1Lines[0].maxFontSize));
+      const topOk = Math.abs(topCm - GLOBAL_CONFIG.MARGIN_TOP_GARUDA_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
+      results.push({
+        status: topOk ? 'pass' : 'fail',
+        title: 'ระยะขอบบนถึงตราครุฑ (margin_top = 1.5 ซม.)',
+        detail: "วัดได้ " + topCm.toFixed(2) + " ซม. (เกณฑ์มาตรฐานคือ 1.50 ± " + GLOBAL_CONFIG.TOLERANCE_CM + " ซม.)"
+      });
+
+      // 3. ตรวจตราครุฑ (มี/ไม่มี, ความสูง, ตำแหน่งการจัดวาง)
+      const drawingsCount = page1Images.length;
+      if (spec.hasGaruda) {
+        if (!garudaCandidate) {
+          results.push({
+            status: 'fail',
+            title: "ตรวจสอบตราครุฑ (" + spec.name + ")",
+            detail: "ไม่พบตราครุฑในหัวกระดาษ (ระเบียบกำหนดให้ใช้กระดาษตราครุฑ)"
+          });
+        } else {
+          const wantHeight = spec.garudaHeightCm;
+          const isSizeOk = Math.abs(garudaCandidate.heightCm - wantHeight) <= 0.25;
+          results.push({
+            status: isSizeOk ? 'pass' : 'fail',
+            title: "ขนาดความสูงของตราครุฑ (มาตรฐานคือ " + wantHeight.toFixed(1) + " ซม.)",
+            detail: "วัดได้ความสูงจริง " + garudaCandidate.heightCm.toFixed(2) + " ซม. " + (isSizeOk ? "(ผ่านตามมาตรฐาน)" : "(ผิดระเบียบ: ขนาดความสูงผิดเพี้ยน)")
+          });
+
+          let foundAlignment = "left";
+          if (Math.abs(garudaCandidate.centerXCm - 10.75) <= 1.2) {
+            foundAlignment = "center";
+          } else if (garudaCandidate.leftCm > 10.0) {
+            foundAlignment = "right";
+          }
+
+          let alignmentIsCorrect = true;
+          if (spec.garudaAlign === "center" && foundAlignment !== "center") {
+            alignmentIsCorrect = false;
+          } else if (spec.garudaAlign === "left" && foundAlignment !== "left") {
+            alignmentIsCorrect = false;
+          }
+
+          results.push({
+            status: alignmentIsCorrect ? 'pass' : 'fail',
+            title: "ตำแหน่งการจัดวางของตราครุฑ (" + (spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย') + ")",
+            detail: alignmentIsCorrect
+              ? "ถูกต้อง ตราครุฑถูกจัดวางแนว " + (spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย') + " ตามระเบียบ"
+              : "ผิดระเบียบ: ตราครุฑถูกจัดแนว '" + foundAlignment + "' (สำหรับ " + spec.name + " ตราครุฑต้องจัดแนว '" + spec.garudaAlign + "')"
+          });
+        }
+      } else {
+        results.push({
+          status: drawingsCount === 0 ? 'pass' : 'fail',
+          title: "กฎเหล็กส่วนหัว: ห้ามมีตราครุฑ (" + spec.name + ")",
+          detail: drawingsCount === 0
+            ? "ถูกต้อง ไม่พบรูปภาพตราครุฑในเอกสาร"
+            : "ผิดระเบียบ: ตรวจพบรูปภาพตราครุฑหรือโลโก้แฝงอยู่ในเอกสาร (" + drawingsCount + " รูป)"
+        });
+      }
+
+      // 4. ตรวจฟอนต์และขนาดตัวอักษร
+      results.push({
+        status: badFontCount === 0 ? 'pass' : 'fail',
+        title: 'แบบตัวอักษรราชการ (Font Family TH Sarabun)',
+        detail: badFontCount === 0
+          ? "ถูกต้อง ใช้ฟอนต์ตระกูลสารบรรณที่ได้รับอนุญาต (" + (Array.from(detectedFonts).join(', ') || 'TH Sarabun') + ")"
+          : "ผิดระเบียบ: ตรวจพบฟอนต์ที่ไม่ใช่ TH Sarabun แฝงอยู่ " + badFontCount + " จุด (" + Array.from(detectedFonts).join(', ') + ")"
+      });
+
+      results.push({
+        status: !hasIncorrectSize ? 'pass' : 'warn',
+        title: 'ขนาดตัวอักษรมาตรฐาน (Typography Size 16 pt)',
+        detail: !hasIncorrectSize
+          ? 'ถูกต้อง ตัวอักษรเนื้อหามีขนาด 16 pt ตามมาตรฐาน'
+          : "มีบางจุดคลาดเคลื่อนจากขนาด 16 pt: " + badSizeExamples.slice(0, 2).join(', ') + " (ควรใช้ขนาด 16 pt)"
+      });
+
+      // 5. ตรวจระยะย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม. จากกั้นหน้าซ้าย 3.00 ซม.)
+      let checkedIndentCount = 0;
+      let badIndentExamples = [];
+
+      allLines.forEach((line, idx) => {
+        const indentCm = line.minXCm - GLOBAL_CONFIG.MARGIN_LEFT_CM;
+        if (indentCm >= 1.8 && indentCm <= 3.2) {
+          checkedIndentCount++;
+          if (Math.abs(indentCm - spec.firstLineIndentCm) > GLOBAL_CONFIG.TOLERANCE_CM) {
+            badIndentExamples.push("บรรทัดที่ " + (idx + 1) + " (\"" + line.text.slice(0, 15) + "...\") วัดได้ " + indentCm.toFixed(2) + " ซม.");
+          }
+        }
+      });
+
+      results.push({
+        status: (badIndentExamples.length === 0 && checkedIndentCount > 0) ? 'pass' : 'fail',
+        title: "การย่อหน้าเนื้อหา (First Line Indent = " + spec.firstLineIndentCm.toFixed(2) + " ซม.)",
+        detail: (badIndentExamples.length === 0 && checkedIndentCount > 0)
+          ? "ถูกต้อง ตรวจพบย่อหน้าเนื้อหา " + checkedIndentCount + " ย่อหน้า ตรงตามเกณฑ์ 2.50 ซม."
+          : (badIndentExamples.length > 0
+              ? "ผิดระเบียบ: ระยะย่อหน้าคลาดเคลื่อน " + badIndentExamples.slice(0, 2).join(', ')
+              : "ผิดระเบียบ: ไม่พบการย่อหน้าเนื้อหาที่ระยะ 2.50 ซม. จากกั้นหน้าซ้าย")
+      });
+
+      // 6. ตรวจคำสำคัญบังคับ และคำต้องห้าม (จากทุกหน้า)
+      const fullText = allLines.map(l => l.text).join("\n");
       const missingKw = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
       results.push({
         status: missingKw.length === 0 ? 'pass' : 'fail',
         title: "องค์ประกอบข้อความบังคับของ " + spec.name,
         detail: missingKw.length === 0
-          ? "พบคำสำคัญครบถ้วนในหน้าแรก (" + spec.requiredKeywords.join(', ') + ")"
-          : "ไม่ผ่านเกณฑ์: ขาดองค์ประกอบบังคับ: " + missingKw.join(', ')
+          ? "พบคำสำคัญครบถ้วน (" + spec.requiredKeywords.join(', ') + ")"
+          : "ไม่ผ่านเกณฑ์: ขาดองค์ประกอบบังคับทางกฎหมายสารบรรณ: " + missingKw.join(', ')
       });
 
       if (spec.forbiddenKeywords.length > 0) {
         const foundForbidden = spec.forbiddenKeywords.filter(kw => fullText.includes(kw));
         results.push({
           status: foundForbidden.length === 0 ? 'pass' : 'fail',
-          title: 'การตรวจคำต้องห้าม (Strict Rule)',
+          title: "การตรวจคำต้องห้ามในหนังสือประเภท " + spec.name,
           detail: foundForbidden.length === 0
-            ? "ไม่พบคำต้องห้ามในเอกสาร"
-            : "ผิดระเบียบ: ตรวจพบคำต้องห้ามที่ไม่ให้ใช้: " + foundForbidden.join(', ')
+            ? "ถูกต้อง ไม่พบคำหรือภาษานอกระเบียบในเอกสาร"
+            : "ผิดระเบียบ: ตรวจพบคำต้องห้ามที่ไม่ให้ใช้สำหรับหนังสือประเภทนี้: " + foundForbidden.join(', ')
         });
       }
 
