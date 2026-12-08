@@ -1002,8 +1002,8 @@
       <!-- Navigation Tabs (Center) -->
       <div class="subtabs-wrap" role="tablist">
         <button type="button" class="neu-btn" data-subtab="rules">กฎการจัดวางเชิงลึก (Component & Spacing Rules)</button>
-        <button type="button" class="neu-btn active" data-subtab="blueprint">ผังจำลองพิกัด A4 (Visual Blueprint)</button>
-        <button type="button" class="neu-btn" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
+        <button type="button" class="neu-btn" data-subtab="blueprint">ผังจำลองพิกัด A4 (Visual Blueprint)</button>
+        <button type="button" class="neu-btn active" data-subtab="results" id="tabBtnResults">ผลการตรวจไฟล์ (Linter Report)</button>
       </div>
 
       <!-- Tab Panel 1: Component & Spacing Rules -->
@@ -1012,7 +1012,7 @@
       </div>
 
       <!-- Tab Panel 2: Visual A4 Blueprint (Detailed True-To-Life Layout) -->
-      <div id="subtab-blueprint" class="subtab-panel" style="margin-bottom: 24px;">
+      <div id="subtab-blueprint" class="subtab-panel" style="display: none; margin-bottom: 24px;">
         <div class="a4-container">
           <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px; text-align: center;">
             ผังจำลองสัดส่วนกระดาษ A4 (21.0 × 29.7 ซม.) แสดงจุดอ้างอิงแกน X, Y และระยะย่อหน้าของ <strong id="blueprintTypeName" style="color: var(--ink);"></strong>
@@ -1022,13 +1022,13 @@
       </div>
 
       <!-- Tab Panel 3: Linter Report -->
-      <div id="subtab-results" class="subtab-panel" style="display: none; margin-bottom: 24px;">
+      <div id="subtab-results" class="subtab-panel" style="margin-bottom: 24px;">
         <div class="report-card" id="linterResultsCard">
           <div class="report-head">
-            <div class="report-filename" id="reportFileName">รายงานผลการตรวจสอบ: 3. หนังสือเชิญภายนอก (สบยส).docx</div>
-            <div class="report-meta" id="reportMetaText">โหมดการตรวจ: DOCX (XML Structure & Style Analysis) · เทียบกับ 1. หนังสือภายนอก (External Document)</div>
+            <div class="report-filename" id="reportFileName">รายงานผลการตรวจสอบ: ยังไม่ได้อัปโหลดไฟล์</div>
+            <div class="report-meta" id="reportMetaText">กรุณาเลือกประเภทหนังสือราชการ และอัปโหลดไฟล์ .docx หรือ .pdf เพื่อเริ่มการตรวจจับ</div>
             <div class="badge-bar" id="reportBadgeBar">
-              <span class="badge-pill pass" id="badgePassCount">ผ่าน 7</span>
+              <span class="badge-pill pass" id="badgePassCount">ผ่าน 0</span>
               <span class="badge-pill warn" id="badgeWarnCount">ข้อสังเกต 0</span>
               <span class="badge-pill err" id="badgeErrCount">ผิดระเบียบ 0</span>
             </div>
@@ -1456,18 +1456,10 @@
 
     // State for latest check results (used for Export)
     let currentCheckReport = {
-      fileName: "3. หนังสือเชิญภายนอก (สบยส).docx",
-      engineName: "DOCX (XML Structure & Style Analysis)",
+      fileName: "",
+      engineName: "",
       spec: DOC_SPECS.EXTERNAL,
-      checks: [
-        { status: 'pass', title: 'ขนาดหน้ากระดาษ (Page Size A4)', detail: 'วัดได้ 21.00 × 29.70 ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)' },
-        { status: 'pass', title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)', detail: 'วัดได้ 3.00 ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)' },
-        { status: 'pass', title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)', detail: 'วัดได้ 2.00 ซม. (เกณฑ์มาตรฐาน 2.00 ± 0.15 ซม.)' },
-        { status: 'pass', title: 'ระยะขอบบน (margin_top)', detail: 'ตั้งค่าขอบบนไว้ที่ 1.00 ซม. (ระยะห่างจากขอบบนถึงหัวครุฑเกณฑ์คือ 1.50 ซม.)' },
-        { status: 'pass', title: 'การมีตราครุฑ (1. หนังสือภายนอก (External Document))', detail: 'ตรวจพบรูปภาพในเอกสารจำนวน 5 รูป (ขนาดครุฑตามเกณฑ์คือสูง 3.0 ซม.)' },
-        { status: 'pass', title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)', detail: 'ตรวจพบย่อหน้าเนื้อหา 1 ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.' },
-        { status: 'pass', title: 'องค์ประกอบข้อความบังคับของ 1. หนังสือภายนอก (External Document)', detail: 'พบคำสำคัญครบถ้วน (ที่, เรื่อง, เรียน, ขอแสดงความนับถือ)' }
-      ]
+      checks: []
     };
 
     // Navigation & Tabs
@@ -1526,7 +1518,6 @@
       const activeKey = (docKey === 'AUTO') ? 'EXTERNAL' : docKey;
       const spec = DOC_SPECS[activeKey] || DOC_SPECS.EXTERNAL;
 
-      // Bottom Left Summary Card matching Export.jpg
       const garudaText = spec.hasGaruda
         ? `ใช้ตราครุฑสูง ${spec.garudaHeightCm.toFixed(1)} ซม. (${spec.garudaAlign === 'center' ? 'กึ่งกลาง' : 'มุมบนซ้าย'})`
         : `ไม่ใช้กระดาษครุฑ (ห้ามมีตราครุฑ)`;
@@ -1543,7 +1534,6 @@
         </ul>
       `;
 
-      // Rules Tab
       let sectionsHtml = '';
       spec.sections.forEach(sec => {
         const itemsHtml = sec.items.map(item => {
@@ -1563,12 +1553,7 @@
       renderA4Blueprint(spec);
     }
 
-    // =========================================================================
-    // VISUAL A4 BLUEPRINT (ORIGINAL DETAILED TRUE-TO-LIFE LAYOUT RESTORED)
-    // =========================================================================
     function renderA4Blueprint(spec) {
-      // Scale: 21cm = 420px (20px per cm)
-      // Left margin 3cm = 60px, Right margin 2cm = 40px, Top 1.5cm = 30px
       let innerHtml = `
         <div class="a4-margin-guide"></div>
         <div class="guide-tag" style="top: 8px; left: 170px;">ขอบบน 1.5 ซม. (42.52 pt)</div>
@@ -1576,7 +1561,6 @@
         <div class="guide-tag" style="top: 280px; right: 2px;">กั้นหลัง 2.0 ซม.</div>
       `;
 
-      // Garuda rendering
       if (spec.hasGaruda) {
         if (spec.garudaAlign === 'center') {
           innerHtml += `
@@ -1600,7 +1584,6 @@
         `;
       }
 
-      // Specific layout blocks inside printable area (left:60px, right:40px -> width 320px)
       if (spec.id === 'EXTERNAL') {
         innerHtml += `
           <div style="position:absolute; top:76px; left:60px; font-size:11px; font-weight:600;">ที่ ศธ ๐๐๐๐/๑๒๓๔</div>
@@ -1664,7 +1647,6 @@
           </div>
         `;
       } else {
-        // Order, Regulation, Bylaw, Announcement, Statement, News, Certificate, Minutes
         const topStart = spec.hasGaruda ? 102 : 64;
         innerHtml += `
           <div style="position:absolute; top:${topStart}px; left:60px; right:40px; text-align:center; font-size:12px; font-weight:700;">
@@ -1696,16 +1678,10 @@
     docTypeSelect.addEventListener('change', () => renderDocTypeSpec(docTypeSelect.value));
     renderDocTypeSpec('EXTERNAL');
 
-    // Render Initial State matching Export.jpg
-    function renderInitialSampleReport() {
-      renderReportRows(currentCheckReport);
-    }
-
     function renderReportRows(report) {
-      document.getElementById('reportFileName').textContent = `รายงานผลการตรวจสอบ: ${report.fileName}`;
-      document.getElementById('reportMetaText').textContent = `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}`;
+      document.getElementById('reportFileName').textContent = report.fileName ? `รายงานผลการตรวจสอบ: ${report.fileName}` : "รายงานผลการตรวจสอบ: ยังไม่ได้อัปโหลดไฟล์";
+      document.getElementById('reportMetaText').textContent = report.engineName ? `โหมดการตรวจ: ${report.engineName} · เทียบกับ ${report.spec.name}` : "กรุณาอัปโหลดไฟล์ .docx หรือ .pdf เพื่อเริ่มการตรวจ";
 
-      // Update Export Document Type Badge
       const exportBadgeName = document.getElementById('exportDocTypeName');
       if (exportBadgeName) {
         exportBadgeName.textContent = report.spec.name;
@@ -1720,6 +1696,15 @@
       document.getElementById('badgeErrCount').textContent = `ผิดระเบียบ ${errCount}`;
 
       const container = document.getElementById('checkItemsContainer');
+      if (!report.checks || report.checks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <p>ยังไม่มีผลการตรวจสอบ กรุณาอัปโหลดไฟล์เพื่อเริ่มต้น</p>
+          </div>
+        `;
+        return;
+      }
+
       container.innerHTML = report.checks.map(c => {
         const tagText = c.status === 'pass' ? 'ผ่านเกณฑ์' : (c.status === 'fail' ? 'ผิดระเบียบ' : 'ควรปรับปรุง');
         return `
@@ -1734,7 +1719,7 @@
       }).join('');
     }
 
-    renderInitialSampleReport();
+    renderReportRows(currentCheckReport);
 
     // =========================================================================
     // EXPORT HANDLERS (พิมพ์, PDF, Word)
@@ -1751,7 +1736,6 @@
       });
     }
 
-    // 1. ปุ่ม "พิมพ์"
     const btnExportPrint = document.getElementById('btnExportPrint');
     if (btnExportPrint) {
       btnExportPrint.addEventListener('click', () => {
@@ -1760,7 +1744,6 @@
       });
     }
 
-    // 2. ปุ่ม "PDF"
     const btnExportPdf = document.getElementById('btnExportPdf');
     if (btnExportPdf) {
       btnExportPdf.addEventListener('click', () => {
@@ -1769,7 +1752,6 @@
       });
     }
 
-    // 3. ปุ่ม "Word" (สร้างไฟล์ .docx จริงผ่าน JSZip)
     const btnExportWord = document.getElementById('btnExportWord');
     if (btnExportWord) {
       btnExportWord.addEventListener('click', async () => {
@@ -1777,7 +1759,6 @@
           const rep = currentCheckReport;
           const zip = new JSZip();
 
-          // [Content_Types].xml
           zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -1785,7 +1766,6 @@
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>`);
 
-          // _rels/.rels
           zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
@@ -1800,9 +1780,9 @@
           pXml += `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="28"/><w:szCs w:val="28"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. ๒๕๒๖ — Saraban Studio</w:t></w:r></w:p>`;
           pXml += `<w:p/>`;
           pXml += `<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>ข้อมูลเอกสาร</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ชื่อไฟล์: ${escapeXml(rep.fileName)}</w:t></w:r></w:p>`;
+          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ชื่อไฟล์: ${escapeXml(rep.fileName || "เอกสาร")}</w:t></w:r></w:p>`;
           pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• ประเภทหนังสือ: ${escapeXml(rep.spec.name)}</w:t></w:r></w:p>`;
-          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• เครื่องมือวิเคราะห์: ${escapeXml(rep.engineName)}</w:t></w:r></w:p>`;
+          pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• เครื่องมือวิเคราะห์: ${escapeXml(rep.engineName || "Auto Analyzer")}</w:t></w:r></w:p>`;
           pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• วันที่ตรวจสอบ: ${escapeXml(new Date().toLocaleString('th-TH'))}</w:t></w:r></w:p>`;
           pXml += `<w:p><w:r><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/><w:rFonts w:ascii="TH Sarabun PSK" w:hAnsi="TH Sarabun PSK" w:cs="TH Sarabun PSK"/></w:rPr><w:t>• สรุปผลการประเมิน: ผ่านเกณฑ์ ${passCount} รายการ | ข้อสังเกต ${warnCount} รายการ | ผิดระเบียบ ${errCount} รายการ</w:t></w:r></w:p>`;
           pXml += `<w:p/>`;
@@ -1844,7 +1824,7 @@
     }
 
     // =========================================================================
-    // FILE UPLOAD & REAL LINTER LOGIC
+    // FILE UPLOAD & ENHANCED STRICT LINTER LOGIC
     // =========================================================================
     const fileInput = document.getElementById('fileInput');
     const dropzone = document.getElementById('dropzone');
@@ -1897,6 +1877,9 @@
       }
     }
 
+    /* =========================================================================
+       ACCURATE DOCX LINTER (แก้ไขตรรกะการตรวจสอบไม่ให้หลุด)
+       ========================================================================= */
     async function lintDocx(file) {
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
@@ -1909,16 +1892,23 @@
 
       const pNodes = Array.from(xmlDoc.getElementsByTagName("w:p"));
       const paragraphs = [];
-      const fontFamilies = new Set();
+      const detectedFonts = new Set();
+      const detectedSizes = [];
 
       pNodes.forEach((p, idx) => {
         const text = Array.from(p.getElementsByTagName("w:t")).map(t => t.textContent).join("").trim();
         const runs = Array.from(p.getElementsByTagName("w:r"));
+
         runs.forEach(r => {
           const rFonts = r.getElementsByTagName("w:rFonts")[0];
           if (rFonts) {
             const f = rFonts.getAttribute("w:cs") || rFonts.getAttribute("w:ascii") || rFonts.getAttribute("w:hAnsi");
-            if (f) fontFamilies.add(f);
+            if (f) detectedFonts.add(f.trim());
+          }
+          const szEl = r.getElementsByTagName("w:szCs")[0] || r.getElementsByTagName("w:sz")[0];
+          if (szEl) {
+            const pt = parseInt(szEl.getAttribute("w:val"), 10) / 2;
+            if (!isNaN(pt) && text) detectedSizes.push(pt);
           }
         });
 
@@ -1928,8 +1918,14 @@
           const val = ind.getAttribute("w:firstLine") || ind.getAttribute("w:left");
           if (val) indentCm = twipsToCm(val);
         }
+
+        // ตรวจว่ามีย่อหน้าด้วยการเคาะเว้นวรรค Spacebar นำหน้าหรือไม่
+        const rawText = Array.from(p.getElementsByTagName("w:t")).map(t => t.textContent).join("");
+        const spaceMatch = rawText.match(/^[\s\u00A0]+/);
+        const leadingSpaces = spaceMatch ? spaceMatch[0].length : 0;
+
         if (text) {
-          paragraphs.push({ idx: idx + 1, text, indentCm });
+          paragraphs.push({ idx: idx + 1, text, indentCm, leadingSpaces });
         }
       });
 
@@ -1944,104 +1940,173 @@
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
-      // Display detected document type directly in dropzone title as well
       dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
-      // 1. Page Size
+      // 1. ขนาดหน้ากระดาษ A4
       const pgSz = xmlDoc.getElementsByTagName("w:pgSz")[0];
       if (pgSz) {
         const wCm = twipsToCm(pgSz.getAttribute("w:w") || 0);
         const hCm = twipsToCm(pgSz.getAttribute("w:h") || 0);
         const isA4 = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
         checks.push({
-          status: isA4 ? 'pass' : 'warn',
+          status: isA4 ? 'pass' : 'fail',
           title: 'ขนาดหน้ากระดาษ (Page Size A4)',
-          detail: `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน A4 คือ 21.00 × 29.70 ซม.)`
+          detail: isA4
+            ? `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (ตรงตามมาตรฐาน A4 21.00 × 29.70 ซม.)`
+            : `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (ผิดระเบียบ: ต้องตั้งค่าหน้ากระดาษเป็น A4 21.00 × 29.70 ซม.)`
+        });
+      } else {
+        checks.push({
+          status: 'warn',
+          title: 'ขนาดหน้ากระดาษ (Page Size A4)',
+          detail: 'ไม่พบการกำหนดขนาดหน้ากระดาษในเอกสาร (กรุณาตั้งค่าหน้ากระดาษเป็น A4)'
         });
       }
 
-      // 2. Margins
+      // 2. ตรวจระยะขอบหน้ากระดาษ (Margin ซ้าย 3.0 ซม. | ขวา 2.0 ซม. | บน 1.5 ซม.)
       const pgMar = xmlDoc.getElementsByTagName("w:pgMar")[0];
       if (pgMar) {
         const leftCm = twipsToCm(pgMar.getAttribute("w:left") || 0);
         const rightCm = twipsToCm(pgMar.getAttribute("w:right") || 0);
         const topCm = twipsToCm(pgMar.getAttribute("w:top") || 0);
 
+        const isLeftOk = Math.abs(leftCm - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
         checks.push({
-          status: Math.abs(leftCm - 3.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
-          title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)',
-          detail: `วัดได้ ${leftCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)`
+          status: isLeftOk ? 'pass' : 'fail',
+          title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.00 ซม.)',
+          detail: isLeftOk
+            ? `วัดได้ ${leftCm.toFixed(2)} ซม. (ตรงตามเกณฑ์ 3.00 ± 0.15 ซม.)`
+            : `วัดได้ ${leftCm.toFixed(2)} ซม. (ผิดระเบียบ: กั้นหน้าต้องเว้น 3.00 ซม.)`
         });
 
+        const isRightOk = Math.abs(rightCm - GLOBAL_CONFIG.MARGIN_RIGHT_CM) <= GLOBAL_CONFIG.TOLERANCE_CM;
         checks.push({
-          status: Math.abs(rightCm - 2.0) <= GLOBAL_CONFIG.TOLERANCE_CM ? 'pass' : 'fail',
-          title: 'ระยะกั้นหลังขวา (margin_right = 2.0 ซม.)',
-          detail: `วัดได้ ${rightCm.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 2.00 ± 0.15 ซม.)`
+          status: isRightOk ? 'pass' : 'fail',
+          title: 'ระยะกั้นหลังขวา (margin_right = 2.00 ซม.)',
+          detail: isRightOk
+            ? `วัดได้ ${rightCm.toFixed(2)} ซม. (ตรงตามเกณฑ์ 2.00 ± 0.15 ซม.)`
+            : `วัดได้ ${rightCm.toFixed(2)} ซม. (ผิดระเบียบ: กั้นหลังต้องเว้น 2.00 ซม.)`
         });
 
+        // ตรวจระยะขอบบนต้องใกล้เคียง 1.5 ซม. (ยอมรับได้ไม่เกิน ±0.3 ซม.)
+        const isTopOk = Math.abs(topCm - GLOBAL_CONFIG.MARGIN_TOP_GARUDA_CM) <= 0.35;
         checks.push({
-          status: Math.abs(topCm - 1.5) <= 1.2 ? 'pass' : 'warn',
-          title: 'ระยะขอบบน (margin_top)',
-          detail: `ตั้งค่าขอบบนไว้ที่ ${topCm.toFixed(2)} ซม. (ระยะห่างจากขอบบนถึงหัวครุฑเกณฑ์คือ 1.50 ซม.)`
+          status: isTopOk ? 'pass' : 'warn',
+          title: 'ระยะขอบบน (margin_top = 1.50 ซม.)',
+          detail: isTopOk
+            ? `ตั้งค่าขอบบนไว้ที่ ${topCm.toFixed(2)} ซม. (อยู่ในเกณฑ์มาตรฐาน)`
+            : `ตั้งค่าขอบบนไว้ที่ ${topCm.toFixed(2)} ซม. (ระเบียบกำหนดให้ระยะห่างจากขอบบนถึงตราครุฑคือ 1.50 ซม.)`
         });
       }
 
-      // 3. Garuda
-      if (spec.hasGaruda) {
+      // 3. ตรวจสอบฟอนต์มาตรฐาน (Font Check)
+      if (detectedFonts.size > 0) {
+        const nonSarabun = Array.from(detectedFonts).filter(f => !GLOBAL_CONFIG.ALLOWED_FONTS.some(af => f.toLowerCase().includes(af.toLowerCase().replace(/\s+/g, ''))));
+        const isFontPass = nonSarabun.length === 0;
         checks.push({
-          status: numDrawings > 0 ? 'pass' : 'fail',
+          status: isFontPass ? 'pass' : 'fail',
+          title: 'รูปแบบตัวอักษร (TH Sarabun)',
+          detail: isFontPass
+            ? `ใช้ฟอนต์ตระกูลสารบรรณถูกต้อง (${Array.from(detectedFonts).join(', ')})`
+            : `ตรวจพบฟอนต์ที่ไม่ถูกต้องตามระเบียบ: ${nonSarabun.join(', ')} (ระเบียบกำหนดให้ใช้ TH Sarabun PSK หรือ TH Sarabun New)`
+        });
+      }
+
+      // 4. ตรวจสอบตราครุฑ (Garuda Check)
+      if (spec.hasGaruda) {
+        const hasGarudaDrawing = numDrawings > 0;
+        checks.push({
+          status: hasGarudaDrawing ? 'pass' : 'fail',
           title: `การมีตราครุฑ (${spec.name})`,
-          detail: numDrawings > 0
-            ? `ตรวจพบรูปภาพในเอกสารจำนวน ${numDrawings} รูป (ขนาดครุฑตามเกณฑ์คือสูง ${spec.garudaHeightCm.toFixed(1)} ซม.)`
-            : `ไม่พบตราครุฑในเอกสาร (ระเบียบกำหนดให้ใช้กระดาษครุฑ)`
+          detail: hasGarudaDrawing
+            ? `ตรวจพบรูปภาพตราครุฑในเอกสารจำนวน ${numDrawings} รูป (ความสูงตามเกณฑ์คือ ${spec.garudaHeightCm.toFixed(1)} ซม.)`
+            : `ผิดระเบียบ: ไม่พบรูปภาพตราครุฑในเอกสาร (ระเบียบกำหนดให้ใช้กระดาษครุฑ)`
+        });
+      } else {
+        const noGarudaPass = numDrawings === 0;
+        checks.push({
+          status: noGarudaPass ? 'pass' : 'fail',
+          title: `กฎเหล็ก: ห้ามมีตราครุฑ (${spec.name})`,
+          detail: noGarudaPass
+            ? 'ถูกต้อง ไม่พบรูปภาพตราครุฑในเอกสาร'
+            : `ผิดระเบียบ: ตรวจพบรูปภาพ/ตราครุฑในเอกสาร ${numDrawings} รูป (ระเบียบกำหนดให้ไม่ใช้กระดาษครุฑ)`
+        });
+      }
+
+      // 5. ตรวจสอบการย่อหน้า (Indentation Check)
+      let indentIssues = [];
+      let validIndentFound = false;
+
+      paragraphs.forEach(p => {
+        // ถ้าย่อหน้าด้วยการเคาะ Spacebar แทนการตั้งค่า Indent
+        if (p.leadingSpaces >= 4 && p.indentCm === null) {
+          indentIssues.push(`ย่อหน้าที่ ${p.idx} ใช้วิธีเคาะเว้นวรรค (${p.leadingSpaces} เคาะ) แทนการตั้งค่า Indent`);
+        } else if (p.indentCm !== null) {
+          validIndentFound = true;
+          if (Math.abs(p.indentCm - spec.firstLineIndentCm) > GLOBAL_CONFIG.TOLERANCE_CM) {
+            indentIssues.push(`ย่อหน้าที่ ${p.idx} ระยะร่นวัดได้ ${p.indentCm.toFixed(2)} ซม. (ระเบียบกำหนด 2.50 ซม.)`);
+          }
+        }
+      });
+
+      if (!validIndentFound && indentIssues.length === 0) {
+        checks.push({
+          status: 'warn',
+          title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)',
+          detail: 'ไม่พบการตั้งค่าย่อหน้าบรรทัดแรก (First Line Indent) ในย่อหน้าใดๆ (ระเบียบกำหนดให้ย่อหน้า 2.50 ซม. หรือ 2 Tab)'
+        });
+      } else if (indentIssues.length > 0) {
+        checks.push({
+          status: 'fail',
+          title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)',
+          detail: `พบจุดผิดระเบียบในการย่อหน้า: ${indentIssues.slice(0, 3).join(' | ')}`
         });
       } else {
         checks.push({
-          status: numDrawings === 0 ? 'pass' : 'fail',
-          title: `กฎเหล็ก: ห้ามมีตราครุฑ (${spec.name})`,
-          detail: numDrawings === 0
-            ? 'ถูกต้อง ไม่พบรูปภาพตราครุฑในเอกสาร'
-            : `พบรูปภาพในเอกสาร ${numDrawings} รูป (ระเบียบกำหนดให้ไม่ใช้กระดาษครุฑ)`
-        });
-      }
-
-      // 4. Indentation
-      const bodyIndents = paragraphs.filter(p => p.indentCm && p.indentCm >= 1.8 && p.indentCm <= 3.2);
-      if (bodyIndents.length > 0) {
-        const badIndents = bodyIndents.filter(p => Math.abs(p.indentCm - 2.5) > GLOBAL_CONFIG.TOLERANCE_CM);
-        checks.push({
-          status: badIndents.length === 0 ? 'pass' : 'warn',
+          status: 'pass',
           title: 'การย่อหน้าเนื้อหา (First Line Indent = 2.50 ซม.)',
-          detail: badIndents.length === 0
-            ? `ตรวจพบย่อหน้าเนื้อหา ${bodyIndents.length} ย่อหน้า อยู่ในเกณฑ์ 2.50 ± 0.15 ซม.`
-            : `พบย่อหน้าที่คลาดเคลื่อน: ย่อหน้าที่ ${badIndents[0].idx} วัดได้ ${badIndents[0].indentCm.toFixed(2)} ซม.`
+          detail: 'การตั้งค่าย่อหน้าบรรทัดแรกถูกต้องตามเกณฑ์ (2.50 ± 0.15 ซม.)'
         });
       }
 
-      // 5. Required & Forbidden Keywords
-      const missing = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
+      // 6. ตรวจสอบองค์ประกอบข้อความบังคับ (Required Keywords)
+      const missingKeywords = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
       checks.push({
-        status: missing.length === 0 ? 'pass' : 'fail',
+        status: missingKeywords.length === 0 ? 'pass' : 'fail',
         title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-        detail: missing.length === 0
-          ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
-          : `ไม่พบองค์ประกอบบังคับ: ${missing.join(', ')}`
+        detail: missingKeywords.length === 0
+          ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 5).join(', ')})`
+          : `ผิดระเบียบ: ขาดองค์ประกอบบังคับ ได้แก่ "${missingKeywords.join('", "')}"`
       });
 
-      if (spec.forbiddenKeywords.length > 0) {
+      // 7. ตรวจสอบคำต้องห้าม (Forbidden Keywords)
+      if (spec.forbiddenKeywords && spec.forbiddenKeywords.length > 0) {
         const foundForbidden = spec.forbiddenKeywords.filter(kw => fullText.includes(kw));
         checks.push({
           status: foundForbidden.length === 0 ? 'pass' : 'fail',
-          title: 'กฎเหล็ก: การตรวจคำต้องห้าม',
+          title: 'กฎเหล็ก: การตรวจคำต้องห้ามสำหรับเอกสารประเภทนี้',
           detail: foundForbidden.length === 0
-            ? `ถูกต้อง ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
-            : `พบคำต้องห้ามสำหรับหนังสือประเภทนี้: "${foundForbidden.join(', ')}"`
+            ? `ถูกต้อง ไม่พบข้อความต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
+            : `ผิดระเบียบอย่างร้ายแรง: พบข้อความต้องห้าม "${foundForbidden.join('", "')}" ในหนังสือประเภทนี้`
         });
       }
 
-      // Update State & Render
+      // 8. ตรวจสอบรูปแบบเบอร์โทรศัพท์ราชการ
+      if (fullText.includes("โทร.") || fullText.includes("โทร ")) {
+        const phoneRegex = /โทร\.?\s*0\s*\d{3,4}\s*\d{4}/;
+        const isPhoneValid = phoneRegex.test(fullText);
+        checks.push({
+          status: isPhoneValid ? 'pass' : 'warn',
+          title: 'รูปแบบการพิมพ์เบอร์โทรศัพท์ส่วนราชการ',
+          detail: isPhoneValid
+            ? 'เว้นวรรคหมายเลขโทรศัพท์ถูกต้องตามระเบียบงานสารบรรณ (เช่น โทร. 0 2222 3456 หรือ โทร. 0 5524 3931)'
+            : 'พบเบอร์โทรศัพท์ที่เว้นวรรคไม่ตรงตามมาตรฐานงานสารบรรณ (ควรเว้นวรรคหลังเลข 0 เช่น "โทร. 0 2222 3456")'
+        });
+      }
+
+      // บันทึกและแสดงผล
       currentCheckReport = {
         fileName: file.name,
         engineName: "DOCX (XML Structure & Style Analysis)",
@@ -2051,6 +2116,9 @@
       renderReportRows(currentCheckReport);
     }
 
+    /* =========================================================================
+       ACCURATE PDF LINTER
+       ========================================================================= */
     async function lintPdf(file) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -2072,40 +2140,59 @@
       const spec = DOC_SPECS[selectedKey] || DOC_SPECS.EXTERNAL;
       renderDocTypeSpec(selectedKey);
 
-      // Display detected document type directly in dropzone title as well
       dropzoneTitle.innerHTML = `ไฟล์ที่เลือก: <strong>${escapeHtml(file.name)}</strong><br><span style="color: var(--pastel-mint-ink); font-size: 12px; font-weight: 600;">[ประเภท: ${escapeHtml(spec.name)}]</span>`;
 
       const checks = [];
 
+      // 1. ขนาดหน้ากระดาษ A4
       const isA4 = Math.abs(wCm - 21.0) <= 0.3 && Math.abs(hCm - 29.7) <= 0.3;
       checks.push({
-        status: isA4 ? 'pass' : 'warn',
+        status: isA4 ? 'pass' : 'fail',
         title: 'ขนาดหน้ากระดาษ (Page Size A4)',
-        detail: `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (${viewport.width.toFixed(1)} × ${viewport.height.toFixed(1)} pt)`
+        detail: isA4
+          ? `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (${viewport.width.toFixed(1)} × ${viewport.height.toFixed(1)} pt)`
+          : `วัดได้ ${wCm.toFixed(2)} × ${hCm.toFixed(2)} ซม. (ผิดระเบียบ: ต้องมีขนาด A4 21.00 × 29.70 ซม.)`
       });
 
+      // 2. พิกัดกั้นหน้าซ้ายแกน X
       if (items.length > 0) {
         const xCoords = items.map(it => ptToCm(it.transform[4]));
         const minX = Math.min(...xCoords);
+        const isLeftOk = Math.abs(minX - GLOBAL_CONFIG.MARGIN_LEFT_CM) <= 0.35;
         checks.push({
-          status: Math.abs(minX - 3.0) <= 0.35 ? 'pass' : 'warn',
-          title: 'ระยะกั้นหน้าซ้าย (margin_left = 3.0 ซม.)',
-          detail: `จุดเริ่มต้นข้อความซ้ายสุดอยู่ที่ X = ${minX.toFixed(2)} ซม. (เกณฑ์มาตรฐาน 3.00 ± 0.15 ซม.)`
+          status: isLeftOk ? 'pass' : 'fail',
+          title: 'ระยะกั้นหน้าซ้ายแกน X (margin_left = 3.00 ซม.)',
+          detail: isLeftOk
+            ? `จุดเริ่มต้นข้อความซ้ายสุดอยู่ที่ X = ${minX.toFixed(2)} ซม. (ตรงตามเกณฑ์ 3.00 ± 0.15 ซม.)`
+            : `จุดเริ่มต้นข้อความซ้ายสุดอยู่ที่ X = ${minX.toFixed(2)} ซม. (ผิดระเบียบ: ระยะกั้นหน้าต้องเว้น 3.00 ซม.)`
         });
       }
 
-      const missing = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
+      // 3. ตรวจสอบองค์ประกอบข้อความบังคับ
+      const missingKeywords = spec.requiredKeywords.filter(kw => !fullText.includes(kw));
       checks.push({
-        status: missing.length === 0 ? 'pass' : 'fail',
+        status: missingKeywords.length === 0 ? 'pass' : 'fail',
         title: `องค์ประกอบข้อความบังคับของ ${spec.name}`,
-        detail: missing.length === 0
-          ? `พบคำสำคัญครบถ้วน (${spec.requiredKeywords.slice(0, 4).join(', ')})`
-          : `ไม่พบองค์ประกอบบังคับ: ${missing.join(', ')}`
+        detail: missingKeywords.length === 0
+          ? `พบคำสำคัญครบถ้วนในหน้าแรก (${spec.requiredKeywords.slice(0, 5).join(', ')})`
+          : `ผิดระเบียบ: ขาดองค์ประกอบสำคัญ ได้แก่ "${missingKeywords.join('", "')}"`
       });
+
+      // 4. ตรวจสอบคำต้องห้าม
+      if (spec.forbiddenKeywords && spec.forbiddenKeywords.length > 0) {
+        const foundForbidden = spec.forbiddenKeywords.filter(kw => fullText.includes(kw));
+        checks.push({
+          status: foundForbidden.length === 0 ? 'pass' : 'fail',
+          title: 'กฎเหล็ก: การตรวจคำต้องห้ามสำหรับเอกสารประเภทนี้',
+          detail: foundForbidden.length === 0
+            ? `ไม่พบคำต้องห้าม (${spec.forbiddenKeywords.join(', ')})`
+            : `ผิดระเบียบ: พบคำต้องห้าม "${foundForbidden.join('", "')}" ในหนังสือประเภทนี้`
+        });
+      }
 
       currentCheckReport = {
         fileName: file.name,
-        engineName: "PDF (PyMuPDF / Coordinate Analysis)",
+        engineName: "PDF (Coordinate & Text Stream Analysis)",
         spec: spec,
         checks: checks
       };
