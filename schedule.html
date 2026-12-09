@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saraban Studio — ตารางงาน (Work Tasks Schedule)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* Page-specific styles for schedule.html (ไม่กระทบ assets/style.css) */
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-out-sm);
+      padding: 16px 20px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-num { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .stat-num.warn { color: var(--warn); }
+    .stat-num.info { color: var(--info); }
+    .stat-num.ok { color: var(--ok); }
+
+    /* Due-Soon Alert Banner */
+    .alert-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--warn);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 4px 4px 12px rgba(180, 195, 215, 0.3);
+    }
+
+    .alert-banner.has-overdue {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left-color: var(--err);
+    }
+
+    .alert-banner.show { display: block; }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--warn);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-banner.has-overdue .alert-title { color: var(--err); }
+
+    .alert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .alert-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .alert-chip.overdue { background: var(--err-bg); color: var(--err); }
+    .alert-chip.today { background: var(--warn-bg); color: var(--warn); }
+    .alert-chip.soon { background: var(--info-bg); color: var(--info); }
+
+    /* Toolbar & Filters */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .neu-input, .neu-textarea {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: var(--neu-in-sm);
+      outline: none;
+    }
+
+    .neu-textarea { min-height: 85px; resize: vertical; }
+
+    /* Calendar Grid (Week-Row Architecture สำหรับแถบโครงการและงานข้ามวัน) */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cal-month-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+
+    .cal-weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+
+    .cal-weeks-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-week-row {
+      position: relative;
+      min-height: 112px;
+    }
+
+    .cal-week-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .cal-cell {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 3px 3px 8px rgba(180, 195, 215, 0.3);
+      border: 1px solid rgba(203, 213, 225, 0.5);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .cal-cell:hover { border-color: var(--pastel-mint); }
+    .cal-cell.other-month { opacity: 0.45; background: #f8fafc; }
+    .cal-cell.is-today { border: 2px solid var(--pastel-mint); background: #f4fdfb; }
+
+    /* แถบสีส้มพาสเทลจางๆ 20% สำหรับวันเสาร์-อาทิตย์ */
+    .cal-cell.is-weekend {
+      background-color: rgba(255, 168, 92, 0.2);
+    }
+    .cal-cell.other-month.is-weekend {
+      background-color: rgba(255, 168, 92, 0.12);
+    }
+
+    .cal-week-content {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      padding-bottom: 8px;
+    }
+
+    .cal-week-dates {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .cal-day-num {
+      padding: 8px 10px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-day-num.other-month { opacity: 0.45; }
+
+    .cal-today-dot {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--pastel-mint-ink);
+      background: var(--pastel-mint-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* แถบโครงการและงานที่ลากยาวตั้งแต่วันที่เริ่มถึงสิ้นสุด */
+    .cal-week-events {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: min-content;
+      align-items: start;
+      gap: 4px 8px;
+      padding: 0 4px;
+    }
+
+    /* ป้ายงานและโครงการ — กระชับพอดีข้อความและตัดบรรทัดอัตโนมัติ */
+    .cal-task-pill {
+      pointer-events: auto;
+      display: block;
+      height: fit-content;
+      align-self: start;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .cal-task-pill.p-high {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+    }
+    .cal-task-pill.p-mid {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+    }
+    .cal-task-pill.p-low {
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+      border: 1px solid rgba(29, 124, 112, 0.25);
+    }
+    .cal-task-pill.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid rgba(100, 116, 139, 0.25);
+    }
+
+    .cal-task-pill.is-project {
+      background: var(--pastel-lavender-bg);
+      color: var(--pastel-lavender-ink);
+      font-weight: 600;
+      border: 1px solid rgba(161, 140, 209, 0.4);
+      box-shadow: 0 2px 6px rgba(93, 72, 156, 0.1);
+    }
+
+    /* List View Cards */
+    .task-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .task-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 4px 4px 12px rgba(180, 195, 215, 0.35);
+      border-left: 5px solid var(--pastel-mint);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .task-card.p-high { border-left-color: var(--err); }
+    .task-card.p-mid { border-left-color: var(--warn); }
+    .task-card.done { opacity: 0.7; border-left-color: #94a3b8; }
+
+    .task-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 240px; }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--pastel-mint-ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .task-card.done .task-title { text-decoration: line-through; color: var(--muted); }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .task-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .mini-btn {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .mini-btn.edit { background: var(--pastel-mint-bg); color: var(--pastel-mint-ink); }
+    .mini-btn.del { background: var(--err-bg); color: var(--err); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 26px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-group { margin-bottom: 14px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+
+    /* Print */
+    #printSheet { display: none; }
+
+    @media print {
+      body { background: #ffffff; color: #000000; font-family: var(--font-doc); font-size: 14pt; }
+      .topbar, .main-wrap, .modal-backdrop { display: none !important; }
+      #printSheet { display: block !important; }
+    }
+
+    @media (max-width: 960px) {
+      .stats-grid-4 { grid-template-columns: 1fr 1fr; }
+      .filter-row { grid-template-columns: 1fr 1fr; }
+      .cal-week-row { min-height: 90px; }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid-4, .filter-row, .form-grid-2 { grid-template-columns: 1fr; }
+      .cal-weekdays-row, .cal-week-bg, .cal-week-dates { gap: 4px; }
+      .cal-week-events { gap: 3px 4px; }
+      .cal-week-row { min-height: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="index.html" class="brand" id="brandHomeLink">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Saraban Studio</div>
+        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</div>
+      </div>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html" class="neu-btn">หน้าแรก</a>
+      <a href="proposal.html" class="neu-btn">เขียนโครงการ</a>
+      <a href="verify.html" class="neu-btn">ตรวจสอบหนังสือราชการ</a>
+      <a href="schedule.html" class="neu-btn active">ตารางงาน</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <section class="view active">
+
+      <!-- Header Panel -->
+      <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 22px;">
+        <div class="section-head" style="margin-bottom: 0;">
+          <div>
+            <h2 class="section-title">ตารางงานและติดตามกำหนดส่ง (Work Tasks Schedule)</h2>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+              จัดการตารางงานรายวัน/รายเดือน แจ้งเตือนงานใกล้ครบกำหนด และแสดงช่วงเวลาโครงการที่บันทึกไว้
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="neu-btn" id="btnOpenAddModal" style="background: var(--pastel-lavender-bg); color: var(--pastel-lavender-ink); font-weight: 600;">+ เพิ่มงานใหม่</button>
+            <button type="button" class="neu-btn" id="btnPrintSchedule">🖨️ พิมพ์ตารางงาน</button>
+            <a href="index.html" class="neu-btn">← กลับหน้าหลัก</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Due-Soon & Overdue Alert Banner -->
+      <div id="dueAlertBanner" class="alert-banner">
+        <div class="alert-title" id="dueAlertTitle">⏰ แจ้งเตือนงานใกล้ครบกำหนด</div>
+        <ul class="alert-list" id="dueAlertList"></ul>
+      </div>
+
+      <!-- Dashboard Stats -->
+      <div class="stats-grid-4">
+        <div class="stat-box">
+          <div class="stat-label">งานทั้งหมด</div>
+          <div class="stat-num" id="statAll">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">รอดำเนินการ</div>
+          <div class="stat-num warn" id="statPending">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">กำลังดำเนินการ</div>
+          <div class="stat-num info" id="statProgress">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">เสร็จสิ้นแล้ว</div>
+          <div class="stat-num ok" id="statDone">0</div>
+        </div>
+      </div>
+
+      <!-- Main Workspace Panel -->
+      <div class="neu-panel">
+        <div class="toolbar-row">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="neu-btn active" id="btnViewCalendar">📅 มุมมองปฏิทิน</button>
+            <button type="button" class="neu-btn" id="btnViewList">📋 มุมมองรายการ</button>
+          </div>
+          <div style="font-size: 12.5px; color: var(--muted);" id="linkedProjectsHint">
+            โครงการที่แสดงในปฏิทิน: 0 โครงการ
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-row">
+          <input type="text" id="filterSearch" class="neu-input" placeholder="ค้นหาชื่องาน, ผู้รับผิดชอบ, สถานที่...">
+          <select id="filterStatus" class="neu-select" style="padding: 11px 14px;">
+            <option value="ALL">ทุกสถานะ</option>
+            <option value="รอดำเนินการ">รอดำเนินการ</option>
+            <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+            <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+          </select>
+          <select id="filterPriority" class="neu-select" style="padding: 11px 14px;">
+            <option value="ALL">ทุกระดับความสำคัญ</option>
+            <option value="ด่วนมาก">ด่วนมาก</option>
+            <option value="ปานกลาง">ปานกลาง</option>
+            <option value="ปกติ">ปกติ</option>
+          </select>
+          <select id="filterProject" class="neu-select" style="padding: 11px 14px;">
+            <option value="ALL">แสดงทุกโครงการบนปฏิทิน</option>
+          </select>
+        </div>
+
+        <!-- VIEW A: Calendar -->
+        <div id="calendarView">
+          <div class="cal-header">
+            <div class="cal-month-title" id="calMonthLabel"></div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="neu-btn" id="btnPrevMonth" style="padding: 8px 14px;">‹ เดือนก่อน</button>
+              <button type="button" class="neu-btn" id="btnTodayMonth" style="padding: 8px 14px;">วันนี้</button>
+              <button type="button" class="neu-btn" id="btnNextMonth" style="padding: 8px 14px;">เดือนถัดไป ›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays-row">
+            <div class="cal-weekday" style="color: var(--err);">อา.</div>
+            <div class="cal-weekday">จ.</div>
+            <div class="cal-weekday">อ.</div>
+            <div class="cal-weekday">พ.</div>
+            <div class="cal-weekday">พฤ.</div>
+            <div class="cal-weekday">ศ.</div>
+            <div class="cal-weekday" style="color: var(--pastel-lavender-ink);">ส.</div>
+          </div>
+          <div class="cal-weeks-wrap" id="calWeeksWrap"></div>
+        </div>
+
+        <!-- VIEW B: List -->
+        <div id="listView" style="display: none;">
+          <div id="taskListContainer" class="task-list"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Add / Edit Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">เพิ่มงานใหม่</div>
+        <button type="button" class="mini-btn" id="btnCloseModal">✕ ปิด</button>
+      </div>
+
+      <form id="taskForm">
+        <input type="hidden" id="t_id">
+
+        <div class="field-group">
+          <label class="field-label" for="t_title">ชื่องาน / กิจกรรม <span style="color: var(--err);">*</span></label>
+          <input type="text" id="t_title" class="neu-input" placeholder="เช่น ประชุมคณะทำงานเตรียมจัดโครงการ" required>
+        </div>
+
+        <!-- วัน/เวลา ที่เริ่มหรือสั่ง -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t_start_date">วันที่เริ่ม / วันที่สั่ง <span style="color: var(--err);">*</span></label>
+            <input type="date" id="t_start_date" class="neu-input" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="t_start_time">เวลาที่เริ่ม / สั่ง</label>
+            <input type="time" id="t_start_time" class="neu-input" value="08:30">
+          </div>
+        </div>
+
+        <!-- วัน/เวลา กำหนดส่ง / สิ้นสุด -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t_date">วันที่กำหนดส่ง / สิ้นสุด <span style="color: var(--err);">*</span></label>
+            <input type="date" id="t_date" class="neu-input" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="t_time">เวลากำหนดส่ง / สิ้นสุด</label>
+            <input type="time" id="t_time" class="neu-input" value="16:30">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t_priority">ระดับความสำคัญ</label>
+            <select id="t_priority" class="neu-select" style="padding: 11px 14px;">
+              <option value="ปกติ">ปกติ</option>
+              <option value="ปานกลาง">ปานกลาง</option>
+              <option value="ด่วนมาก">ด่วนมาก</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="t_status">สถานะงาน</label>
+            <select id="t_status" class="neu-select" style="padding: 11px 14px;">
+              <option value="รอดำเนินการ">รอดำเนินการ</option>
+              <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+              <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t_owner">ผู้รับผิดชอบ</label>
+            <input type="text" id="t_owner" class="neu-input" placeholder="เช่น กลุ่มงานดิจิทัล">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="t_location">สถานที่ / ช่องทาง</label>
+            <input type="text" id="t_location" class="neu-input" placeholder="เช่น ห้องประชุมชั้น 2 / Online">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="t_note">หมายเหตุเพิ่มเติม</label>
+          <textarea id="t_note" class="neu-textarea" placeholder="รายละเอียดเพิ่มเติมหรือสิ่งที่ต้องเตรียม"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+          <button type="button" class="neu-btn" id="btnCancelModal">ยกเลิก</button>
+          <button type="submit" class="neu-btn" style="background: var(--pastel-mint-bg); color: var(--pastel-mint-ink); font-weight: 600;">💾 บันทึกงาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Print Container -->
+  <div id="printSheet"></div>
+
+  <script>
+    const TASKS_STORAGE_KEY = 'saraban_schedule_tasks_v1';
+    const PROPOSALS_STORAGE_KEY = 'saraban_proposals_list_v1';
+
+    let currentViewMode = 'calendar';
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth(); // 0-11
+
+    const THAI_MONTHS = [
+      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+    ];
+
+    // =========================================================================
+    // 1. STORAGE HELPERS
+    // =========================================================================
+    function loadTasks() {
+      try {
+        const list = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTasks(list) {
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function loadSavedProposals() {
+      try {
+        const list = JSON.parse(localStorage.getItem(PROPOSALS_STORAGE_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function populateProjectFilter() {
+      const proposals = loadSavedProposals();
+      document.getElementById('linkedProjectsHint').textContent =
+        'โครงการที่แสดงในปฏิทิน: ' + proposals.length + ' โครงการ';
+
+      const filterSel = document.getElementById('filterProject');
+      const prevFilter = filterSel.value;
+
+      filterSel.innerHTML =
+        '<option value="ALL">แสดงทุกโครงการบนปฏิทิน</option>' +
+        '<option value="NONE">ซ่อนโครงการ (ดูเฉพาะงาน)</option>';
+
+      proposals.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = '📁 ' + (p.p_title || '(โครงการไม่มีชื่อ)');
+        filterSel.appendChild(opt);
+      });
+
+      if (Array.from(filterSel.options).some(o => o.value === prevFilter)) {
+        filterSel.value = prevFilter;
+      }
+    }
+
+    // =========================================================================
+    // 2. DATE & DUE-SOON CALCULATIONS (นับจากวันเริ่ม startDate)
+    // =========================================================================
+    function getTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function getCurrentTimeHm() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function diffDaysFromToday(dateStr) {
+      if (!dateStr) return 999;
+      const todayParts = getTodayIso().split('-').map(Number);
+      const targetParts = dateStr.split('-').map(Number);
+      if (targetParts.length !== 3) return 999;
+      const d1 = new Date(todayParts[0], todayParts[1] - 1, todayParts[2]);
+      const d2 = new Date(targetParts[0], targetParts[1] - 1, targetParts[2]);
+      return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatThaiDateShort(dateStr) {
+      if (!dateStr) return '-';
+      const p = dateStr.split('-');
+      if (p.length !== 3) return dateStr;
+      return parseInt(p[2], 10) + ' ' + THAI_MONTHS[parseInt(p[1], 10) - 1] + ' ' + (parseInt(p[0], 10) + 543);
+    }
+
+    function getDueBadgeHtml(task) {
+      if (task.status === 'เสร็จสิ้น') return '';
+      const startStr = task.startDate || task.date;
+      const endStr = task.date || task.startDate;
+      const diffStart = diffDaysFromToday(startStr);
+      const diffEnd = diffDaysFromToday(endStr);
+
+      if (diffEnd < 0) {
+        return '<span class="alert-chip overdue">เลยกำหนด ' + Math.abs(diffEnd) + ' วัน</span>';
+      }
+      if (diffStart > 0 && diffStart <= 3) {
+        return '<span class="alert-chip soon">อีก ' + diffStart + ' วัน</span>';
+      }
+      if (diffStart === 0) {
+        return '<span class="alert-chip today">เริ่มวันนี้</span>';
+      }
+      if (diffEnd === 0) {
+        return '<span class="alert-chip today">ครบกำหนดวันนี้</span>';
+      }
+      if (diffStart < 0 && diffEnd > 0) {
+        return '<span class="alert-chip today">อยู่ในช่วงดำเนินการ</span>';
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // 3. RENDER ALERTS, STATS, CALENDAR (MULTI-DAY SPANNING FOR BOTH) & LIST
+    // =========================================================================
+    function renderDueAlertBanner(tasks) {
+      const banner = document.getElementById('dueAlertBanner');
+      const titleEl = document.getElementById('dueAlertTitle');
+      const listEl = document.getElementById('dueAlertList');
+
+      const urgent = tasks
+        .filter(t => {
+          if (t.status === 'เสร็จสิ้น') return false;
+          const startStr = t.startDate || t.date;
+          const endStr = t.date || t.startDate;
+          return diffDaysFromToday(startStr) <= 3 || diffDaysFromToday(endStr) <= 3;
+        })
+        .sort((a, b) => ((a.startDate || a.date || '')).localeCompare(b.startDate || b.date || ''));
+
+      if (urgent.length === 0) {
+        banner.classList.remove('show', 'has-overdue');
+        return;
+      }
+
+      const overdueCount = urgent.filter(t => diffDaysFromToday(t.date || t.startDate) < 0).length;
+      banner.classList.add('show');
+      banner.classList.toggle('has-overdue', overdueCount > 0);
+
+      titleEl.textContent = overdueCount > 0
+        ? '🚨 แจ้งเตือน: มีงานเลยกำหนด ' + overdueCount + ' รายการ และใกล้ถึงกำหนดรวม ' + urgent.length + ' รายการ'
+        : '⏰ แจ้งเตือน: มีงานใกล้ถึงวันเริ่ม/กำหนดส่งภายใน 3 วัน จำนวน ' + urgent.length + ' รายการ';
+
+      listEl.innerHTML = urgent.slice(0, 6).map(t => {
+        const refDate = t.startDate || t.date;
+        const refTime = t.startTime || t.time;
+        return (
+          '<li>' +
+            getDueBadgeHtml(t) +
+            '<strong>' + escapeHtml(t.title) + '</strong> ' +
+            '<span style="color: var(--muted);">(' + formatThaiDateShort(refDate) + (refTime ? ' เวลา ' + escapeHtml(refTime) + ' น.' : '') + ')</span>' +
+          '</li>'
+        );
+      }).join('');
+    }
+
+    function getFilteredTasks(allTasks) {
+      const kw = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+      const st = document.getElementById('filterStatus').value;
+      const pr = document.getElementById('filterPriority').value;
+
+      return allTasks.filter(t => {
+        if (st !== 'ALL' && t.status !== st) return false;
+        if (pr !== 'ALL' && t.priority !== pr) return false;
+        if (kw) {
+          const hay = ((t.title || '') + ' ' + (t.owner || '') + ' ' + (t.location || '') + ' ' + (t.note || '')).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      const allTasks = loadTasks();
+      const proposals = loadSavedProposals();
+
+      // Stats
+      document.getElementById('statAll').textContent = allTasks.length;
+      document.getElementById('statPending').textContent = allTasks.filter(t => t.status === 'รอดำเนินการ').length;
+      document.getElementById('statProgress').textContent = allTasks.filter(t => t.status === 'กำลังดำเนินการ').length;
+      document.getElementById('statDone').textContent = allTasks.filter(t => t.status === 'เสร็จสิ้น').length;
+
+      // Due-soon banner
+      renderDueAlertBanner(allTasks);
+
+      const filtered = getFilteredTasks(allTasks);
+
+      // กรองโครงการบนปฏิทิน
+      const pj = document.getElementById('filterProject').value;
+      const visibleProposals = proposals.filter(p => {
+        if (pj === 'NONE') return false;
+        if (pj !== 'ALL' && p.id !== pj) return false;
+        return true;
+      });
+
+      renderCalendar(filtered, visibleProposals);
+      renderListView(filtered);
+    }
+
+    function renderCalendar(tasks, proposals = []) {
+      document.getElementById('calMonthLabel').textContent =
+        THAI_MONTHS[currentMonth] + ' ' + (currentYear + 543);
+
+      const weeksWrap = document.getElementById('calWeeksWrap');
+      weeksWrap.innerHTML = '';
+
+      const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+      const todayIso = getTodayIso();
+
+      const totalCells = Math.ceil((firstDayOfWeek + daysInMonth) / 7) * 7;
+      const allCells = [];
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellYear = currentYear;
+        let cellMonth = currentMonth;
+        let dayNum;
+        let isOther = false;
+
+        if (i < firstDayOfWeek) {
+          dayNum = prevMonthDays - firstDayOfWeek + 1 + i;
+          cellMonth = currentMonth - 1;
+          if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+          isOther = true;
+        } else if (i >= firstDayOfWeek + daysInMonth) {
+          dayNum = i - (firstDayOfWeek + daysInMonth) + 1;
+          cellMonth = currentMonth + 1;
+          if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+          isOther = true;
+        } else {
+          dayNum = i - firstDayOfWeek + 1;
+        }
+
+        const iso = cellYear + '-' + String(cellMonth + 1).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0');
+        allCells.push({
+          iso,
+          dayNum,
+          isOther,
+          isWeekend: (i % 7 === 0 || i % 7 === 6),
+          isToday: (iso === todayIso)
+        });
+      }
+
+      // แบ่งเป็นสัปดาห์ละ 7 วัน เพื่อให้ทั้งแถบโครงการและแถบงานลากยาวตั้งแต่วันที่เริ่มถึงสิ้นสุด
+      for (let w = 0; w < allCells.length; w += 7) {
+        const weekDays = allCells.slice(w, w + 7);
+        const weekStart = weekDays[0].iso;
+        const weekEnd = weekDays[6].iso;
+
+        const weekRow = document.createElement('div');
+        weekRow.className = 'cal-week-row';
+
+        // 1. ชั้นพื้นหลัง 7 ช่อง (สีวันหยุดเสาร์-อาทิตย์ + คลิกเพิ่มงาน)
+        const bgLayer = document.createElement('div');
+        bgLayer.className = 'cal-week-bg';
+        weekDays.forEach(d => {
+          const cell = document.createElement('div');
+          cell.className = 'cal-cell' +
+            (d.isWeekend ? ' is-weekend' : '') +
+            (d.isOther ? ' other-month' : '') +
+            (d.isToday ? ' is-today' : '');
+          cell.addEventListener('click', () => openTaskModal(null, d.iso));
+          bgLayer.appendChild(cell);
+        });
+        weekRow.appendChild(bgLayer);
+
+        // 2. ชั้นเนื้อหา (ตัวเลขวันที่ + แถบโครงการและแถบงานลากยาวข้ามวัน)
+        const contentLayer = document.createElement('div');
+        contentLayer.className = 'cal-week-content';
+
+        // 2.1 ตัวเลขวันที่
+        const datesRow = document.createElement('div');
+        datesRow.className = 'cal-week-dates';
+        weekDays.forEach(d => {
+          const numEl = document.createElement('div');
+          numEl.className = 'cal-day-num' + (d.isOther ? ' other-month' : '');
+          numEl.innerHTML = '<span>' + d.dayNum + '</span>' +
+            (d.isToday ? '<span class="cal-today-dot">วันนี้</span>' : '');
+          datesRow.appendChild(numEl);
+        });
+        contentLayer.appendChild(datesRow);
+
+        // 2.2 รวบรวมแถบโครงการและแถบงานที่ทับซ้อนในสัปดาห์นี้
+        const eventsRow = document.createElement('div');
+        eventsRow.className = 'cal-week-events';
+        let hasEvents = false;
+
+        // โครงการ (สีม่วงพาสเทล)
+        proposals.forEach(p => {
+          if (!p.p_date_start) return;
+          let pStart = p.p_date_start;
+          let pEnd = p.p_date_end || p.p_date_start;
+          if (pEnd < pStart) { const tmp = pStart; pStart = pEnd; pEnd = tmp; }
+          if (pStart > weekEnd || pEnd < weekStart) return;
+
+          const clampedStart = pStart < weekStart ? weekStart : pStart;
+          const clampedEnd = pEnd > weekEnd ? weekEnd : pEnd;
+          const startColIdx = weekDays.findIndex(d => d.iso === clampedStart);
+          const endColIdx = weekDays.findIndex(d => d.iso === clampedEnd);
+          if (startColIdx === -1 || endColIdx === -1) return;
+
+          hasEvents = true;
+          const spanLen = endColIdx - startColIdx + 1;
+          const title = p.p_title || '(โครงการไม่มีชื่อ)';
+          const pill = document.createElement('div');
+          pill.className = 'cal-task-pill is-project';
+          pill.style.gridColumn = (startColIdx + 1) + ' / span ' + spanLen;
+          pill.title = 'โครงการ: ' + title + ' (' + formatThaiDateShort(pStart) + (pEnd !== pStart ? ' – ' + formatThaiDateShort(pEnd) : '') + ')';
+          pill.textContent = '📁 ' + title;
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.location.href = 'proposal-write.html?id=' + encodeURIComponent(p.id);
+          });
+          eventsRow.appendChild(pill);
+        });
+
+        // งานที่เพิ่มใหม่ (แถบสีตามระดับความสำคัญ ลากยาวตั้งแต่วันที่เริ่มถึงวันที่สิ้นสุด)
+        tasks.forEach(t => {
+          let tStart = t.startDate || t.date;
+          let tEnd = t.date || t.startDate;
+          if (!tStart || !tEnd) return;
+          if (tEnd < tStart) { const tmp = tStart; tStart = tEnd; tEnd = tmp; }
+          if (tStart > weekEnd || tEnd < weekStart) return;
+
+          const clampedStart = tStart < weekStart ? weekStart : tStart;
+          const clampedEnd = tEnd > weekEnd ? weekEnd : tEnd;
+          const startColIdx = weekDays.findIndex(d => d.iso === clampedStart);
+          const endColIdx = weekDays.findIndex(d => d.iso === clampedEnd);
+          if (startColIdx === -1 || endColIdx === -1) return;
+
+          hasEvents = true;
+          const spanLen = endColIdx - startColIdx + 1;
+          const pClass = t.priority === 'ด่วนมาก' ? 'p-high' : (t.priority === 'ปานกลาง' ? 'p-mid' : 'p-low');
+          const doneClass = t.status === 'เสร็จสิ้น' ? ' done' : '';
+          const timeLabel = t.startTime ? t.startTime + ' ' : (t.time ? t.time + ' ' : '');
+
+          const pill = document.createElement('div');
+          pill.className = 'cal-task-pill ' + pClass + doneClass;
+          pill.style.gridColumn = (startColIdx + 1) + ' / span ' + spanLen;
+          pill.title = t.title + ' (' + formatThaiDateShort(tStart) + (tEnd !== tStart ? ' – ' + formatThaiDateShort(tEnd) : '') + ')';
+          pill.textContent = timeLabel + t.title;
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTaskModal(t.id);
+          });
+          eventsRow.appendChild(pill);
+        });
+
+        if (hasEvents) {
+          contentLayer.appendChild(eventsRow);
+        }
+
+        weekRow.appendChild(contentLayer);
+        weeksWrap.appendChild(weekRow);
+      }
+    }
+
+    function renderListView(tasks) {
+      const container = document.getElementById('taskListContainer');
+      const sorted = tasks.slice().sort((a, b) => {
+        if (a.status === 'เสร็จสิ้น' && b.status !== 'เสร็จสิ้น') return 1;
+        if (a.status !== 'เสร็จสิ้น' && b.status === 'เสร็จสิ้น') return -1;
+        return (a.startDate || a.date || '9999-99-99').localeCompare(b.startDate || b.date || '9999-99-99');
+      });
+
+      if (sorted.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state-box">' +
+            '<p style="margin-bottom: 12px;">ยังไม่มีรายการงานที่ตรงกับเงื่อนไข</p>' +
+            '<button type="button" class="neu-btn" onclick="openTaskModal()">+ เพิ่มงานใหม่</button>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = sorted.map(t => {
+        const pClass = t.priority === 'ด่วนมาก' ? 'p-high' : (t.priority === 'ปานกลาง' ? 'p-mid' : '');
+        const doneClass = t.status === 'เสร็จสิ้น' ? ' done' : '';
+        const dueBadge = getDueBadgeHtml(t);
+
+        return (
+          '<div class="task-card ' + pClass + doneClass + '">' +
+            '<div class="task-left">' +
+              '<input type="checkbox" class="task-check" ' + (t.status === 'เสร็จสิ้น' ? 'checked' : '') + ' onchange="toggleTaskDone(\'' + escapeHtml(t.id) + '\', this.checked)" title="ติ๊กเสร็จสิ้น">' +
+              '<div style="min-width: 0; flex: 1;">' +
+                '<div class="task-title">' + dueBadge + escapeHtml(t.title) + '</div>' +
+                '<div class="task-meta">' +
+                  (t.startDate ? '<span>🕒 เริ่ม/สั่ง: ' + formatThaiDateShort(t.startDate) + (t.startTime ? ' ' + escapeHtml(t.startTime) + ' น.' : '') + '</span>' : '') +
+                  '<span>📅 กำหนดส่ง: ' + formatThaiDateShort(t.date) + (t.time ? ' เวลา ' + escapeHtml(t.time) + ' น.' : '') + '</span>' +
+                  '<span>🚩 ' + escapeHtml(t.priority) + '</span>' +
+                  '<span>📌 ' + escapeHtml(t.status) + '</span>' +
+                  (t.owner ? '<span>👤 ' + escapeHtml(t.owner) + '</span>' : '') +
+                  (t.location ? '<span>📍 ' + escapeHtml(t.location) + '</span>' : '') +
+                '</div>' +
+                (t.note ? '<div style="font-size:12.5px; color:var(--muted); margin-top:4px; word-break:break-word; overflow-wrap:anywhere;">📝 ' + escapeHtml(t.note) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="task-actions">' +
+              '<button type="button" class="mini-btn edit" onclick="openTaskModal(\'' + escapeHtml(t.id) + '\')">✏️ แก้ไข</button>' +
+              '<button type="button" class="mini-btn del" onclick="deleteTask(\'' + escapeHtml(t.id) + '\')">🗑 ลบ</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. MODAL & CRUD HANDLERS
+    // =========================================================================
+    const taskModal = document.getElementById('taskModal');
+
+    function openTaskModal(taskId = null, prefillDate = null) {
+      document.getElementById('taskForm').reset();
+      document.getElementById('t_id').value = '';
+
+      if (taskId) {
+        const found = loadTasks().find(t => t.id === taskId);
+        if (found) {
+          document.getElementById('modalTitle').textContent = 'แก้ไขรายละเอียดงาน';
+          document.getElementById('t_id').value = found.id;
+          document.getElementById('t_title').value = found.title || '';
+          document.getElementById('t_start_date').value = found.startDate || found.date || getTodayIso();
+          document.getElementById('t_start_time').value = found.startTime || '08:30';
+          document.getElementById('t_date').value = found.date || getTodayIso();
+          document.getElementById('t_time').value = found.time || '16:30';
+          document.getElementById('t_priority').value = found.priority || 'ปกติ';
+          document.getElementById('t_status').value = found.status || 'รอดำเนินการ';
+          document.getElementById('t_owner').value = found.owner || '';
+          document.getElementById('t_location').value = found.location || '';
+          document.getElementById('t_note').value = found.note || '';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'เพิ่มงานใหม่';
+        const baseDate = prefillDate || getTodayIso();
+        document.getElementById('t_start_date').value = baseDate;
+        document.getElementById('t_start_time').value = getCurrentTimeHm();
+        document.getElementById('t_date').value = baseDate;
+        document.getElementById('t_time').value = '16:30';
+      }
+
+      taskModal.classList.add('open');
+    }
+
+    function closeTaskModal() {
+      taskModal.classList.remove('open');
+    }
+
+    document.getElementById('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('t_id').value || ('task_' + Date.now());
+      const taskObj = {
+        id: id,
+        title: document.getElementById('t_title').value.trim(),
+        startDate: document.getElementById('t_start_date').value,
+        startTime: document.getElementById('t_start_time').value,
+        date: document.getElementById('t_date').value,
+        time: document.getElementById('t_time').value,
+        priority: document.getElementById('t_priority').value,
+        status: document.getElementById('t_status').value,
+        owner: document.getElementById('t_owner').value.trim(),
+        location: document.getElementById('t_location').value.trim(),
+        note: document.getElementById('t_note').value.trim()
+      };
+
+      const list = loadTasks();
+      const idx = list.findIndex(t => t.id === id);
+      if (idx >= 0) {
+        list[idx] = taskObj;
+      } else {
+        list.push(taskObj);
+      }
+      saveTasks(list);
+      closeTaskModal();
+      renderAll();
+    });
+
+    function toggleTaskDone(id, isChecked) {
+      const list = loadTasks();
+      const item = list.find(t => t.id === id);
+      if (item) {
+        item.status = isChecked ? 'เสร็จสิ้น' : 'รอดำเนินการ';
+        saveTasks(list);
+        renderAll();
+      }
+    }
+
+    function deleteTask(id) {
+      if (!confirm('ต้องการลบงานนี้ออกจากตารางงานใช่หรือไม่?')) return;
+      const list = loadTasks().filter(t => t.id !== id);
+      saveTasks(list);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. VIEW SWITCHING, NAVIGATION & PRINT
+    // =========================================================================
+    document.getElementById('btnOpenAddModal').addEventListener('click', () => openTaskModal());
+    document.getElementById('btnCloseModal').addEventListener('click', closeTaskModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeTaskModal);
+    taskModal.addEventListener('click', (e) => {
+      if (e.target === taskModal) closeTaskModal();
+    });
+
+    document.getElementById('btnViewCalendar').addEventListener('click', () => {
+      currentViewMode = 'calendar';
+      document.getElementById('btnViewCalendar').classList.add('active');
+      document.getElementById('btnViewList').classList.remove('active');
+      document.getElementById('calendarView').style.display = 'block';
+      document.getElementById('listView').style.display = 'none';
+    });
+
+    document.getElementById('btnViewList').addEventListener('click', () => {
+      currentViewMode = 'list';
+      document.getElementById('btnViewList').classList.add('active');
+      document.getElementById('btnViewCalendar').classList.remove('active');
+      document.getElementById('calendarView').style.display = 'none';
+      document.getElementById('listView').style.display = 'block';
+    });
+
+    document.getElementById('btnPrevMonth').addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderAll();
+    });
+
+    document.getElementById('btnNextMonth').addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderAll();
+    });
+
+    document.getElementById('btnTodayMonth').addEventListener('click', () => {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      renderAll();
+    });
+
+    ['filterSearch', 'filterStatus', 'filterPriority', 'filterProject'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderAll);
+      document.getElementById(id).addEventListener('change', renderAll);
+    });
+
+    document.getElementById('btnPrintSchedule').addEventListener('click', () => {
+      const tasks = getFilteredTasks(loadTasks()).sort((a, b) => (a.startDate || a.date || '').localeCompare(b.startDate || b.date || ''));
+
+      const rows = tasks.length > 0
+        ? tasks.map((t, i) =>
+            '<tr>' +
+              '<td style="border:1px solid #000; padding:4px 8px; text-align:center;">' + (i + 1) + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;">' + (t.startDate ? formatThaiDateShort(t.startDate) + (t.startTime ? '<br>' + escapeHtml(t.startTime) + ' น.' : '') : '-') + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;">' + formatThaiDateShort(t.date) + (t.time ? '<br>' + escapeHtml(t.time) + ' น.' : '') + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;"><strong>' + escapeHtml(t.title) + '</strong></td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;">' + escapeHtml(t.owner || '-') + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px; text-align:center;">' + escapeHtml(t.priority) + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px; text-align:center;">' + escapeHtml(t.status) + '</td>' +
+            '</tr>'
+          ).join('')
+        : '<tr><td colspan="7" style="border:1px solid #000; padding:10px; text-align:center;">ไม่มีรายการงาน</td></tr>';
+
+      document.getElementById('printSheet').innerHTML =
+        '<div style="font-family:\'TH Sarabun New\',\'Sarabun\',sans-serif; font-size:15pt;">' +
+          '<h2 style="text-align:center; margin-bottom:12px;">สรุปตารางงาน (Work Tasks Schedule)</h2>' +
+          '<table style="width:100%; border-collapse:collapse;">' +
+            '<thead><tr style="background:#f1f5f9;">' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:6%;">ที่</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:16%;">วัน/เวลาที่สั่ง</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:16%;">กำหนดส่ง</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:28%;">ชื่องาน / กิจกรรม</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:14%;">ผู้รับผิดชอบ</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:10%;">ความสำคัญ</th>' +
+              '<th style="border:1px solid #000; padding:5px 8px; width:10%;">สถานะ</th>' +
+            '</tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table>' +
+        '</div>';
+      window.print();
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize
+    populateProjectFilter();
+    renderAll();
+  </script>
+</body>
+</html>
