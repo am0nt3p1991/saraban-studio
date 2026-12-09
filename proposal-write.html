@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saraban Studio — เขียนโครงการ (Project Proposal Writing)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* Page-specific styles for proposal-write.html (ไม่กระทบ assets/style.css) */
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pastel-pink-bg);
+      color: var(--pastel-pink-ink);
+      box-shadow: var(--neu-in-sm);
+      margin-bottom: 18px;
+    }
+
+    .part-badge.mint { background: var(--pastel-mint-bg); color: var(--pastel-mint-ink); }
+    .part-badge.lavender { background: var(--pastel-lavender-bg); color: var(--pastel-lavender-ink); }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .unit-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-input-wrap .neu-input {
+      padding-right: 48px;
+    }
+
+    .unit-suffix {
+      position: absolute;
+      right: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req-star {
+      color: var(--err);
+      margin-left: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .field-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      color: var(--ink);
+    }
+
+    .mini-btn:hover { transform: translateY(-1px); }
+    .mini-btn:active { transform: translateY(0); box-shadow: var(--neu-in-sm); }
+
+    .mini-btn.ai {
+      background: var(--pastel-lavender-bg);
+      color: var(--pastel-lavender-ink);
+    }
+
+    .mini-btn.save {
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+    }
+
+    .mini-btn.danger {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .neu-input, .neu-textarea {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--neu-in-sm);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .neu-input:focus, .neu-textarea:focus {
+      border-color: var(--pastel-mint);
+    }
+
+    .neu-textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .sub-card {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .sub-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pastel-mint-ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Budget Table */
+    .budget-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      margin-top: 8px;
+    }
+
+    .budget-table th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: left;
+      padding: 6px 10px;
+    }
+
+    .budget-table td {
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+
+    .budget-custom-cat {
+      margin-top: 6px;
+      display: none;
+    }
+
+    .budget-custom-cat.show {
+      display: block;
+    }
+
+    .budget-total-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Signature Cards */
+    .sign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-out-sm);
+      padding: 18px;
+    }
+
+    .sign-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pastel-lavender-ink);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .export-btn.save-btn {
+      background: var(--pastel-lavender-bg);
+      color: var(--pastel-lavender-ink);
+    }
+
+    .export-btn.reset-btn {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .export-btn.reset-btn:hover {
+      color: var(--err);
+    }
+
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast-notice.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print / PDF Preview Sheet */
+    #printSheet { display: none; }
+
+    @media print {
+      body { background: #ffffff; color: #000000; font-family: var(--font-doc); font-size: 16pt; }
+      .topbar, .main-wrap, .toast-notice { display: none !important; }
+      #printSheet {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .form-grid-2, .form-grid-3, .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="index.html" class="brand" id="brandHomeLink">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Saraban Studio</div>
+        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</div>
+      </div>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html" class="neu-btn">หน้าแรก</a>
+      <a href="verify.html" class="neu-btn">ตรวจสอบหนังสือราชการ</a>
+      <a href="proposal.html" class="neu-btn active">เขียนโครงการ</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <section id="view-proposal" class="view active">
+
+      <!-- Header Panel -->
+      <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
+        <div class="section-head" style="margin-bottom: 0;">
+          <div>
+            <h2 class="section-title">เขียนโครงการตามระเบียบ (Project Proposal Template)</h2>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+              โครงร่างโครงการมาตรฐานครบ 14 หัวข้อ พร้อมปุ่มช่วยร่างเนื้อหา (AI Generate กดปรับได้เรื่อยๆ) บันทึกข้อมูล และส่งออกเป็นเอกสารราชการ
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="proposal-list.html" class="neu-btn">📋 โครงการทั้งหมด</a>
+            <a href="proposal.html" class="neu-btn">← กลับเมนูโครงการ</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="proposalForm" novalidate>
+
+        <!-- ========================================================= -->
+        <!-- ส่วนที่ 1: ส่วนนำ (ข้อมูลเบื้องต้น) ข้อ 1 - 4 -->
+        <!-- ========================================================= -->
+        <div class="neu-panel">
+          <div class="part-badge">ส่วนที่ 1 : ส่วนนำ (ข้อมูลเบื้องต้น)</div>
+
+          <!-- ข้อ 1 -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_title">1) ชื่อโครงการ <span class="req-star">*</span></label>
+            </div>
+            <input type="text" id="p_title" class="neu-input" placeholder="เช่น โครงการพัฒนาศักยภาพบุคลากรด้านเทคโนโลยีสารสนเทศและความมั่นคงปลอดภัยไซเบอร์" required>
+          </div>
+
+          <div class="form-grid-2">
+            <!-- ข้อ 2 -->
+            <div class="field-group">
+              <div class="field-header">
+                <label class="field-label" for="p_type">2) ลักษณะโครงการ <span class="opt-tag">(ระบุถ้ามี)</span></label>
+              </div>
+              <select id="p_type" class="neu-select">
+                <option value="">-- ไม่ระบุ --</option>
+                <option value="โครงการใหม่">โครงการใหม่</option>
+                <option value="โครงการต่อเนื่อง">โครงการต่อเนื่อง</option>
+                <option value="โครงการพิเศษ">โครงการพิเศษ</option>
+                <option value="โครงการประจำปี">โครงการประจำปี</option>
+              </select>
+            </div>
+
+            <!-- ข้อ 3 -->
+            <div class="field-group">
+              <div class="field-header">
+                <label class="field-label" for="p_strategy">3) แผนงาน/ยุทธศาสตร์ที่สอดคล้อง <span class="opt-tag">(ระบุถ้ามี)</span></label>
+              </div>
+              <input type="text" id="p_strategy" class="neu-input" placeholder="เช่น ยุทธศาสตร์ที่ 3 การพัฒนาระบบบริการและองค์กรดิจิทัล">
+            </div>
+          </div>
+
+          <!-- ข้อ 4 -->
+          <div class="field-group" style="margin-bottom: 0;">
+            <div class="field-header">
+              <label class="field-label" for="p_owner">4) ผู้รับผิดชอบโครงการ <span class="req-star">*</span></label>
+            </div>
+            <input type="text" id="p_owner" class="neu-input" placeholder="ระบุชื่อบุคคล กลุ่มงาน คณะทำงาน หรือหน่วยงานที่เป็นเจ้าของโครงการหลัก" required>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- ส่วนที่ 2: ส่วนเนื้อหาและเหตุผล (เนื้อความสำคัญ) ข้อ 5 - 10 -->
+        <!-- ========================================================= -->
+        <div class="neu-panel">
+          <div class="part-badge mint">ส่วนที่ 2 : ส่วนเนื้อหาและเหตุผล (เนื้อความสำคัญ)</div>
+
+          <!-- ข้อ 5: หลักการและเหตุผล -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_rationale">5) หลักการและเหตุผล <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('rationale')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection('p_rationale', 'หลักการและเหตุผล')">💾 บันทึก</button>
+              </div>
+            </div>
+            <textarea id="p_rationale" class="neu-textarea" style="min-height: 140px;" placeholder="อธิบายถึงปัญหา ความจำเป็น หรือที่มาที่ต้องจัดทำโครงการนี้ (ควรมีข้อมูล สถิติ หรือตัวเลขอ้างอิงเพื่อความน่าเชื่อถือ)" required></textarea>
+          </div>
+
+          <!-- ข้อ 6: วัตถุประสงค์ -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_objectives">6) วัตถุประสงค์ <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('objectives')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection('p_objectives', 'วัตถุประสงค์')">💾 บันทึก</button>
+              </div>
+            </div>
+            <textarea id="p_objectives" class="neu-textarea" placeholder="สิ่งที่ต้องการให้เกิดขึ้นจากการทำโครงการนี้ (วัดผลได้ เป็นไปได้จริง และเขียนเป็นข้อ ๆ ชัดเจน)" required></textarea>
+          </div>
+
+          <!-- ข้อ 7: เป้าหมาย (ตัวชี้วัด) -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label">7) เป้าหมาย (ตัวชี้วัด) <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('targets')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection(['p_target_quant', 'p_target_qual'], 'เป้าหมาย (ตัวชี้วัด)')">💾 บันทึก</button>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="sub-card" style="margin-bottom: 0;">
+                <label class="sub-label" for="p_target_quant">7.1 เชิงปริมาณ <span class="req-star">*</span></label>
+                <textarea id="p_target_quant" class="neu-textarea" placeholder="เช่น ผู้เข้าร่วมอบรมไม่น้อยกว่า 50 คน, จัดกิจกรรมจำนวน 1 ครั้ง" required></textarea>
+              </div>
+              <div class="sub-card" style="margin-bottom: 0;">
+                <label class="sub-label" for="p_target_qual">7.2 เชิงคุณภาพ <span class="req-star">*</span></label>
+                <textarea id="p_target_qual" class="neu-textarea" placeholder="เช่น ผู้เข้าร่วมมีความรู้ความเข้าใจเพิ่มขึ้นร้อยละ 80, ความพึงพอใจระดับดีขึ้นไป" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 8: วิธีดำเนินงาน (PDCA) -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label">8) วิธีดำเนินงาน (ขั้นตอนการทำงานตามหลัก PDCA) <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('pdca')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection(['p_pdca_plan', 'p_pdca_do', 'p_pdca_check'], 'วิธีดำเนินงาน (PDCA)')">💾 บันทึก</button>
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="sub-card" style="margin-bottom: 0;">
+                <label class="sub-label" for="p_pdca_plan">8.1 ขั้นเตรียมการ (Plan) <span class="req-star">*</span></label>
+                <textarea id="p_pdca_plan" class="neu-textarea" placeholder="ประชุม วางแผน ขออนุมัติ ประสานงาน" required></textarea>
+              </div>
+              <div class="sub-card" style="margin-bottom: 0;">
+                <label class="sub-label" for="p_pdca_do">8.2 ขั้นดำเนินการ (Do) <span class="req-star">*</span></label>
+                <textarea id="p_pdca_do" class="neu-textarea" placeholder="วันจัดกิจกรรมจริง ลงพื้นที่ หรือจัดอบรม" required></textarea>
+              </div>
+              <div class="sub-card" style="margin-bottom: 0;">
+                <label class="sub-label" for="p_pdca_check">8.3 ขั้นประเมินและสรุปผล (Check &amp; Act) <span class="req-star">*</span></label>
+                <textarea id="p_pdca_check" class="neu-textarea" placeholder="สรุปเล่มประเมินผลโครงการ และนำข้อเสนอแนะไปปรับปรุง" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 9: ระยะเวลาและสถานที่ดำเนินการ -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label">9) ระยะเวลาและสถานที่ดำเนินการ <span class="req-star">*</span></label>
+            </div>
+            <div class="sub-card" style="margin-bottom: 0;">
+              <div class="form-grid-2" style="margin-bottom: 14px;">
+                <div>
+                  <label class="sub-label" for="p_date_start">วันที่เริ่มต้น <span class="req-star">*</span></label>
+                  <input type="date" id="p_date_start" class="neu-input" required>
+                </div>
+                <div>
+                  <label class="sub-label" for="p_date_end">วันที่สิ้นสุด <span class="req-star">*</span></label>
+                  <input type="date" id="p_date_end" class="neu-input" required>
+                </div>
+              </div>
+              <div class="form-grid-2" style="margin-bottom: 14px;">
+                <div>
+                  <label class="sub-label" for="p_time_start">เวลาเริ่มต้น <span class="req-star">*</span></label>
+                  <input type="time" id="p_time_start" class="neu-input" value="08:30" required>
+                </div>
+                <div>
+                  <label class="sub-label" for="p_time_end">เวลาสิ้นสุด <span class="req-star">*</span></label>
+                  <input type="time" id="p_time_end" class="neu-input" value="16:30" required>
+                </div>
+              </div>
+              <div>
+                <label class="sub-label" for="p_location">สถานที่ดำเนินการ <span class="req-star">*</span></label>
+                <input type="text" id="p_location" class="neu-input" placeholder="ระบุห้องประชุม อาคาร หรือสถานที่จัดงานให้ชัดเจน" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 10: งบประมาณและแหล่งที่มา -->
+          <div class="field-group" style="margin-bottom: 0;">
+            <div class="field-header">
+              <label class="field-label">10) งบประมาณและแหล่งที่มา <span class="req-star">*</span></label>
+              <button type="button" class="mini-btn save" id="btnAddBudgetRow">+ เพิ่มรายการค่าใช้จ่าย</button>
+            </div>
+            <div class="sub-card" style="margin-bottom: 0;">
+              <div style="margin-bottom: 14px;">
+                <label class="sub-label" for="p_budget_source">แหล่งที่มาของงบประมาณ <span class="req-star">*</span></label>
+                <input type="text" id="p_budget_source" class="neu-input" placeholder="เช่น เงินงบประมาณแผ่นดิน / เงินบำรุงโรงพยาบาล ประจำปีงบประมาณ พ.ศ. 2570" required>
+              </div>
+
+              <div style="overflow-x: auto;">
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 26%;">หมวดหมู่</th>
+                      <th style="width: 46%;">รายละเอียดค่าใช้จ่าย</th>
+                      <th style="width: 20%;">จำนวนเงิน (บาท)</th>
+                      <th style="width: 8%;">ลบ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budgetRowsBody"></tbody>
+                </table>
+              </div>
+
+              <div class="budget-total-bar">
+                <span>รวมงบประมาณทั้งสิ้น:</span>
+                <span id="budgetTotalText">0.00 บาท</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- ส่วนที่ 3: ส่วนผลลัพธ์และการลงนาม (ส่วนท้าย) ข้อ 11 - 14 -->
+        <!-- ========================================================= -->
+        <div class="neu-panel">
+          <div class="part-badge lavender">ส่วนที่ 3 : ส่วนผลลัพธ์และการลงนาม (ส่วนท้าย)</div>
+
+          <!-- ข้อ 11 -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_audience">11) ผู้ร่วมโครงการ/กลุ่มเป้าหมาย <span class="req-star">*</span></label>
+            </div>
+            <div class="audience-grid">
+              <div>
+                <label class="sub-label" for="p_audience">รายละเอียดกลุ่มเป้าหมาย <span class="req-star">*</span></label>
+                <input type="text" id="p_audience" class="neu-input" placeholder="เช่น บุคลากรทางการแพทย์และเจ้าหน้าที่กลุ่มงานต่าง ๆ" required>
+              </div>
+              <div>
+                <label class="sub-label" for="p_audience_count">จำนวนกลุ่มเป้าหมาย <span class="req-star">*</span></label>
+                <div class="unit-input-wrap">
+                  <input type="number" id="p_audience_count" min="1" step="1" class="neu-input" placeholder="เช่น 50" required>
+                  <span class="unit-suffix">คน</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 12 -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_outcomes">12) ผลที่คาดว่าจะได้รับ <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('outcomes')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection('p_outcomes', 'ผลที่คาดว่าจะได้รับ')">💾 บันทึก</button>
+              </div>
+            </div>
+            <textarea id="p_outcomes" class="neu-textarea" placeholder="ประโยชน์หรือสิ่งดี ๆ ที่จะเกิดขึ้นหลังจากโครงการนี้สำเร็จลง (สอดคล้องกับวัตถุประสงค์)" required></textarea>
+          </div>
+
+          <!-- ข้อ 13 -->
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="p_evaluation">13) การประเมินผลโครงการ <span class="req-star">*</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn ai" onclick="aiGenerateField('evaluation')">✨ AI Generate</button>
+                <button type="button" class="mini-btn save" onclick="saveSection('p_evaluation', 'การประเมินผลโครงการ')">💾 บันทึก</button>
+              </div>
+            </div>
+            <textarea id="p_evaluation" class="neu-textarea" placeholder="วิธีการและเครื่องมือที่จะใช้ตรวจวัดผลสัมฤทธิ์ เช่น แบบสอบถามความพึงพอใจ แบบทดสอบก่อน-หลังเรียน" required></textarea>
+          </div>
+
+          <!-- ข้อ 14 -->
+          <div class="field-group" style="margin-bottom: 0;">
+            <div class="field-header">
+              <label class="field-label">14) ส่วนการลงนามเสนอและอนุมัติ <span class="req-star">*</span></label>
+            </div>
+            <div class="form-grid-3">
+              <!-- 14.1 ผู้เสนอโครงการ -->
+              <div class="sign-card">
+                <div class="sign-card-title">14.1 ผู้เสนอโครงการ (ผู้เขียนโครงการ) <span class="req-star">*</span></div>
+                <div style="margin-bottom: 10px;">
+                  <label class="sub-label" for="s_proposer_name">ชื่อ-นามสกุล <span class="req-star">*</span></label>
+                  <input type="text" id="s_proposer_name" class="neu-input" placeholder="เช่น นายสมชาย ใจดี" required>
+                </div>
+                <div>
+                  <label class="sub-label" for="s_proposer_pos">ตำแหน่ง <span class="req-star">*</span></label>
+                  <input type="text" id="s_proposer_pos" class="neu-input" placeholder="เช่น นักวิชาการคอมพิวเตอร์ปฏิบัติการ" required>
+                </div>
+              </div>
+
+              <!-- 14.2 ผู้เห็นชอบโครงการ -->
+              <div class="sign-card">
+                <div class="sign-card-title">14.2 ผู้เห็นชอบโครงการ (หัวหน้างาน/ฝ่ายแผนงาน) <span class="req-star">*</span></div>
+                <div style="margin-bottom: 10px;">
+                  <label class="sub-label" for="s_reviewer_name">ชื่อ-นามสกุล <span class="req-star">*</span></label>
+                  <input type="text" id="s_reviewer_name" class="neu-input" placeholder="เช่น นางสาวสมหญิง รักงาน" required>
+                </div>
+                <div>
+                  <label class="sub-label" for="s_reviewer_pos">ตำแหน่ง <span class="req-star">*</span></label>
+                  <input type="text" id="s_reviewer_pos" class="neu-input" placeholder="เช่น หัวหน้ากลุ่มงานดิจิทัล" required>
+                </div>
+              </div>
+
+              <!-- 14.3 ผู้อนุมัติโครงการ -->
+              <div class="sign-card">
+                <div class="sign-card-title">14.3 ผู้อนุมัติโครงการ (ผู้บริหารสูงสุด) <span class="req-star">*</span></div>
+                <div style="margin-bottom: 10px;">
+                  <label class="sub-label" for="s_approver_name">ชื่อ-นามสกุล <span class="req-star">*</span></label>
+                  <input type="text" id="s_approver_name" class="neu-input" placeholder="เช่น นายแพทย์สมศักดิ์ บริหารดี" required>
+                </div>
+                <div>
+                  <label class="sub-label" for="s_approver_pos">ตำแหน่ง <span class="req-star">*</span></label>
+                  <input type="text" id="s_approver_pos" class="neu-input" placeholder="เช่น ผู้อำนวยการโรงพยาบาล..." required>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action & Export Section -->
+        <div class="export-card" style="margin-top: 8px;">
+          <div class="export-logo-text" style="font-size: 38px;">Export Proposal</div>
+          <p style="font-size: 13px; color: var(--muted); max-width: 560px; margin-bottom: 18px;">
+            บันทึกโครงการเข้าสู่ระบบ ล้างข้อมูล หรือส่งออกเป็นเอกสารโครงการมาตรฐาน (ฟอนต์ TH Sarabun New 16 pt)
+          </p>
+          <div class="export-buttons-row">
+            <button type="button" class="export-btn save-btn" id="btnSaveAllTop">
+              💾 บันทึกโครงการ
+            </button>
+            <button type="button" class="export-btn" id="btnExportPrint">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              พิมพ์
+            </button>
+            <button type="button" class="export-btn primary" id="btnExportPdf">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              PDF
+            </button>
+            <button type="button" class="export-btn" id="btnExportWord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M8 13l2 5 2-5 2 5 2-5"></path>
+              </svg>
+              Word (.doc)
+            </button>
+            <button type="button" class="export-btn reset-btn" id="btnResetForm">
+              ล้างข้อมูล
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Hidden Print Container for Print/PDF -->
+  <div id="printSheet"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" class="toast-notice"></div>
+
+  <script>
+    const LIST_STORAGE_KEY = 'saraban_proposals_list_v1';
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentProjectId = urlParams.get('id') || null;
+
+    const FIELD_IDS = [
+      'p_title', 'p_type', 'p_strategy', 'p_owner',
+      'p_rationale', 'p_objectives', 'p_target_quant', 'p_target_qual',
+      'p_pdca_plan', 'p_pdca_do', 'p_pdca_check',
+      'p_date_start', 'p_date_end', 'p_time_start', 'p_time_end', 'p_location',
+      'p_budget_source', 'p_audience', 'p_audience_count', 'p_outcomes', 'p_evaluation',
+      's_proposer_name', 's_proposer_pos',
+      's_reviewer_name', 's_reviewer_pos',
+      's_approver_name', 's_approver_pos'
+    ];
+
+    const aiGenCounters = {
+      rationale: 0,
+      objectives: 0,
+      targets: 0,
+      pdca: 0,
+      outcomes: 0,
+      evaluation: 0
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toastNotice');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =========================================================================
+    // 1. BUDGET ROWS MANAGEMENT (ข้อ 10 — รองรับหมวดหมู่ "อื่น ๆ" พิมพ์ชื่อเอง)
+    // =========================================================================
+    const budgetRowsBody = document.getElementById('budgetRowsBody');
+    const PRESET_CATEGORIES = ['ค่าตอบแทน', 'ค่าใช้สอย', 'ค่าวัสดุ'];
+
+    function addBudgetRow(category = 'ค่าตอบแทน', desc = '', amount = '', customCat = '') {
+      const isCustom = category === 'OTHER' || (category && !PRESET_CATEGORIES.includes(category));
+      const selectVal = isCustom ? 'OTHER' : category;
+      const customVal = customCat || (isCustom && category !== 'OTHER' ? category : '');
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' +
+          '<select class="neu-select budget-cat" style="padding: 10px 12px;">' +
+            '<option value="ค่าตอบแทน"' + (selectVal === 'ค่าตอบแทน' ? ' selected' : '') + '>ค่าตอบแทน</option>' +
+            '<option value="ค่าใช้สอย"' + (selectVal === 'ค่าใช้สอย' ? ' selected' : '') + '>ค่าใช้สอย</option>' +
+            '<option value="ค่าวัสดุ"' + (selectVal === 'ค่าวัสดุ' ? ' selected' : '') + '>ค่าวัสดุ</option>' +
+            '<option value="OTHER"' + (selectVal === 'OTHER' ? ' selected' : '') + '>อื่น ๆ (ระบุเอง)</option>' +
+          '</select>' +
+          '<input type="text" class="neu-input budget-custom-cat' + (isCustom ? ' show' : '') + '" placeholder="ระบุชื่อหมวดหมู่เอง" value="' + escapeHtml(customVal) + '">' +
+        '</td>' +
+        '<td><input type="text" class="neu-input budget-desc" placeholder="เช่น ค่าตอบแทนวิทยากร 6 ชม. × 600 บาท" value="' + escapeHtml(desc) + '"></td>' +
+        '<td><input type="number" min="0" step="0.01" class="neu-input budget-amt" placeholder="0.00" value="' + escapeHtml(amount) + '"></td>' +
+        '<td><button type="button" class="mini-btn danger btn-del-row" title="ลบแถว" style="margin-top: 6px;">✕</button></td>';
+
+      const catSelect = tr.querySelector('.budget-cat');
+      const customInput = tr.querySelector('.budget-custom-cat');
+
+      catSelect.addEventListener('change', () => {
+        if (catSelect.value === 'OTHER') {
+          customInput.classList.add('show');
+          customInput.focus();
+        } else {
+          customInput.classList.remove('show');
+          customInput.value = '';
+        }
+      });
+
+      tr.querySelector('.budget-amt').addEventListener('input', updateBudgetTotal);
+      tr.querySelector('.btn-del-row').addEventListener('click', () => {
+        if (budgetRowsBody.children.length > 1) {
+          tr.remove();
+          updateBudgetTotal();
+        } else {
+          tr.querySelector('.budget-desc').value = '';
+          tr.querySelector('.budget-amt').value = '';
+          customInput.value = '';
+          updateBudgetTotal();
+        }
+      });
+
+      budgetRowsBody.appendChild(tr);
+      updateBudgetTotal();
+    }
+
+    function updateBudgetTotal() {
+      let total = 0;
+      budgetRowsBody.querySelectorAll('.budget-amt').forEach(inp => {
+        const val = parseFloat(inp.value);
+        if (!isNaN(val) && val > 0) total += val;
+      });
+      document.getElementById('budgetTotalText').textContent =
+        total.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท';
+      return total;
+    }
+
+    function getBudgetItems() {
+      const items = [];
+      budgetRowsBody.querySelectorAll('tr').forEach(tr => {
+        const selectVal = tr.querySelector('.budget-cat').value;
+        const customVal = tr.querySelector('.budget-custom-cat').value.trim();
+        const finalCat = (selectVal === 'OTHER') ? (customVal || 'อื่น ๆ') : selectVal;
+        const desc = tr.querySelector('.budget-desc').value.trim();
+        const amt = parseFloat(tr.querySelector('.budget-amt').value) || 0;
+        if (desc || amt > 0 || customVal) {
+          items.push({
+            category: selectVal,
+            customCategory: customVal,
+            displayCategory: finalCat,
+            desc: desc || '-',
+            amount: amt
+          });
+        }
+      });
+      return items;
+    }
+
+    document.getElementById('btnAddBudgetRow').addEventListener('click', () => addBudgetRow('ค่าใช้สอย', '', '', ''));
+
+    // =========================================================================
+    // 2. AI GENERATE (กดได้เรื่อยๆ ปรับสำนวนและบริบทให้สอดคล้องขึ้นในแต่ละครั้ง)
+    // =========================================================================
+    function aiGenerateField(type) {
+      const title = document.getElementById('p_title').value.trim();
+      if (!title) {
+        alert('กรุณากรอก "1) ชื่อโครงการ" ก่อนกดปุ่ม AI Generate ครับ');
+        document.getElementById('p_title').focus();
+        return;
+      }
+
+      const owner = document.getElementById('p_owner').value.trim() || 'หน่วยงานผู้รับผิดชอบ';
+      const strategy = document.getElementById('p_strategy').value.trim();
+      const audience = document.getElementById('p_audience').value.trim() || 'บุคลากรและผู้ที่เกี่ยวข้อง';
+      const countVal = document.getElementById('p_audience_count').value.trim();
+      const countText = countVal ? countVal + ' คน' : '50 คน';
+      const strategyPhrase = strategy ? ' เพื่อตอบสนองต่อ' + strategy : ' เพื่อตอบสนองต่อแผนยุทธศาสตร์ของหน่วยงาน';
+
+      const idx = aiGenCounters[type] || 0;
+
+      if (type === 'rationale') {
+        const variants = [
+          "ในปัจจุบันการดำเนินงานของหน่วยงานภาครัฐจำเป็นต้องปรับตัวให้ทันต่อการเปลี่ยนแปลงและมาตรฐานการปฏิบัติงานที่มีประสิทธิภาพมากขึ้น จากการประเมินสถานการณ์และผลการดำเนินงานที่ผ่านมา พบว่ายังมีประเด็นที่ควรได้รับการพัฒนาและยกระดับอย่างต่อเนื่อง" + strategyPhrase + "\n\n" +
+          "ดังนั้น " + owner + " จึงได้จัดทำ \"" + title + "\" ขึ้น สำหรับ" + audience + " จำนวน " + countText + " เพื่อเสริมสร้างความรู้ ความเข้าใจ ทักษะในการปฏิบัติงาน และพัฒนาระบบการทำงานให้มีประสิทธิภาพ โปร่งใส และสามารถบรรลุเป้าหมายขององค์กรได้อย่างเป็นรูปธรรม",
+
+          "สืบเนื่องจากการเปลี่ยนแปลงด้านสภาพแวดล้อมการทำงานและนโยบายการยกระดับคุณภาพบริการภาครัฐ ส่งผลให้" + audience + " จำเป็นต้องได้รับการพัฒนาองค์ความรู้และทักษะที่ทันสมัยอย่างเป็นระบบ จากการวิเคราะห์ปัญหาและความต้องการในการปฏิบัติงาน พบว่าหากได้รับการส่งเสริมอย่างตรงจุดจะช่วยลดข้อผิดพลาดและเพิ่มผลสัมฤทธิ์ของงานได้อย่างชัดเจน\n\n" +
+          "ด้วยเหตุนี้ " + owner + " จึงเห็นความสำคัญในการจัดทำ \"" + title + "\"" + strategyPhrase + " โดยมุ่งเน้นให้ผู้เข้าร่วมจำนวน " + countText + " สามารถนำองค์ความรู้ไปประยุกต์ใช้ในการปฏิบัติงานจริงได้อย่างมีประสิทธิภาพและยั่งยืน",
+
+          "การขับเคลื่อนภารกิจของหน่วยงานให้บรรลุผลสัมฤทธิ์ตามมาตรฐานราชการ จำเป็นต้องอาศัยความพร้อมทั้งด้านบุคลากร กระบวนการทำงาน และเครื่องมือสนับสนุนที่มีคุณภาพ โดยเฉพาะในส่วนที่เกี่ยวข้องกับ" + title + " ซึ่งถือเป็นกลไกสำคัญในการเพิ่มขีดความสามารถขององค์กร" + strategyPhrase + "\n\n" +
+          owner + " จึงได้ริเริ่มจัดทำ \"" + title + "\" ขึ้น เพื่อให้" + audience + " จำนวน " + countText + " ได้รับการพัฒนาสมรรถนะอย่างครบถ้วน สามารถแก้ไขปัญหาและพัฒนางานในความรับผิดชอบให้เกิดประโยชน์สูงสุดต่อหน่วยงานและผู้รับบริการ"
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.rationale = idx + 1;
+        document.getElementById('p_rationale').value = chosen;
+        showToast('✨ สร้างร่าง "หลักการและเหตุผล" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      } else if (type === 'objectives') {
+        const variants = [
+          "1. เพื่อส่งเสริมและพัฒนาศักยภาพของ" + audience + " ให้มีความรู้ความเข้าใจที่ถูกต้องเกี่ยวกับ" + title + "\n" +
+          "2. เพื่อนำองค์ความรู้และแนวทางปฏิบัติที่ได้รับไปประยุกต์ใช้ในการปฏิบัติงานจริงได้อย่างมีประสิทธิภาพ\n" +
+          "3. เพื่อยกระดับมาตรฐานการดำเนินงานของหน่วยงานให้สอดคล้องกับแผนยุทธศาสตร์และตัวชี้วัดที่กำหนด",
+
+          "1. เพื่อถ่ายทอดองค์ความรู้ ทักษะ และแนวปฏิบัติที่เป็นเลิศภายใต้" + title + " ให้แก่กลุ่มเป้าหมายจำนวน " + countText + "\n" +
+          "2. เพื่อเปิดโอกาสให้ผู้เข้าร่วมได้แลกเปลี่ยนเรียนรู้ วิเคราะห์ปัญหาอุปสรรค และร่วมกันกำหนดแนวทางพัฒนาการปฏิบัติงาน\n" +
+          "3. เพื่อเพิ่มประสิทธิภาพและลดข้อผิดพลาดในการปฏิบัติงานของ" + owner + " อย่างเป็นรูปธรรม",
+
+          "1. เพื่อให้" + audience + " มีความตระหนักรู้และสามารถปฏิบัติงานตามกรอบแนวทางของ" + title + " ได้อย่างถูกต้องตามมาตรฐาน\n" +
+          "2. เพื่อพัฒนาเครือข่ายความร่วมมือและการสื่อสารระหว่างหน่วยงานภายในในการขับเคลื่อนงานให้บรรลุเป้าหมาย\n" +
+          "3. เพื่อสนับสนุนการบรรลุผลสัมฤทธิ์ตาม" + (strategy || "นโยบายและแผนปฏิบัติราชการประจำปีของหน่วยงาน")
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.objectives = idx + 1;
+        document.getElementById('p_objectives').value = chosen;
+        showToast('✨ สร้างร่าง "วัตถุประสงค์" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      } else if (type === 'targets') {
+        const variants = [
+          {
+            quant: "- จัดกิจกรรมภายใต้" + title + " จำนวน 1 รุ่น / 1 ครั้ง\n- มี" + audience + " เข้าร่วมโครงการจำนวน " + countText + " (ไม่น้อยกว่าร้อยละ 85 ของกลุ่มเป้าหมาย)",
+            qual: "- ผู้เข้าร่วมโครงการมีความรู้ความเข้าใจเพิ่มขึ้นไม่น้อยกว่าร้อยละ 80 (วัดจากแบบทดสอบก่อน-หลัง)\n- ผู้เข้าร่วมโครงการมีความพึงพอใจต่อการจัดโครงการในระดับมากถึงมากที่สุด ไม่น้อยกว่าร้อยละ 80"
+          },
+          {
+            quant: "- กลุ่มเป้าหมาย (" + audience + ") เข้าร่วมกิจกรรมครบตามหลักสูตรไม่น้อยกว่า " + countText + "\n- มีเอกสาร/รายงานสรุปผลการดำเนินงานและแนวทางปฏิบัติจำนวน 1 ฉบับ",
+            qual: "- ผู้เข้าร่วมโครงการสามารถนำความรู้และทักษะจาก" + title + " ไปประยุกต์ใช้ในการปฏิบัติงานจริงได้ไม่น้อยกว่าร้อยละ 80\n- ผลการประเมินความพึงพอใจโดยรวมอยู่ในระดับดีมาก (ค่าเฉลี่ยไม่น้อยกว่า 4.00 จาก 5.00)"
+          },
+          {
+            quant: "- ดำเนินการจัด" + title + " ได้ครบถ้วนตามกำหนดการและแผนงานที่วางไว้ร้อยละ 100\n- จำนวนผู้เข้าร่วมกิจกรรมตรงตามเป้าหมายที่กำหนด " + countText,
+            qual: "- ผู้เข้าร่วมมีความเข้าใจในขั้นตอนและมาตรฐานการทำงานเพิ่มขึ้นอย่างมีนัยสำคัญ\n- เกิดแนวทางการปรับปรุงกระบวนการทำงานของ" + owner + " ที่สามารถนำไปต่อยอดได้จริง"
+          }
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.targets = idx + 1;
+        document.getElementById('p_target_quant').value = chosen.quant;
+        document.getElementById('p_target_qual').value = chosen.qual;
+        showToast('✨ สร้างร่าง "เป้าหมาย (ตัวชี้วัด)" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      } else if (type === 'pdca') {
+        const variants = [
+          {
+            plan: "1. ประชุมคณะทำงานเพื่อวางแผนและกำหนดรายละเอียด" + title + "\n2. จัดทำเอกสารโครงการและเสนอขออนุมัติต่อผู้บังคับบัญชา\n3. ประสานงานวิทยากร สถานที่ และจัดเตรียมเอกสาร/วัสดุอุปกรณ์",
+            do: "1. ลงทะเบียนผู้เข้าร่วมโครงการ (" + countText + ") และดำเนินการตามกำหนดการ\n2. จัดกิจกรรมบรรยาย/ฝึกปฏิบัติตามหัวข้อของ" + title + "\n3. ดำเนินการเก็บแบบทดสอบและแบบประเมินความพึงพอใจ",
+            check: "1. วิเคราะห์ผลคะแนนก่อน-หลัง และผลความพึงพอใจของผู้เข้าร่วม\n2. จัดทำรายงานสรุปผลการดำเนินโครงการเสนอผู้บริหาร\n3. นำข้อเสนอแนะและปัญหาอุปสรรคมาปรับปรุงการดำเนินงานในครั้งถัดไป"
+          },
+          {
+            plan: "1. สำรวจความต้องการและวิเคราะห์ประเด็นปัญหาของ" + audience + "\n2. แต่งตั้งคณะกรรมการดำเนินงานและจัดทำคำสั่ง/หนังสือเชิญ\n3. เตรียมความพร้อมด้านงบประมาณ สถานที่ และสื่อประกอบกิจกรรม",
+            do: "1. เปิดโครงการและชี้แจงวัตถุประสงค์ของ" + title + "\n2. ดำเนินกิจกรรมถ่ายทอดความรู้ ฝึกปฏิบัติ และแลกเปลี่ยนความคิดเห็น\n3. ติดตามการมีส่วนร่วมและรวบรวมข้อมูลผลการดำเนินกิจกรรม",
+            check: "1. ตรวจสอบความบรรลุผลตามตัวชี้วัดเชิงปริมาณและเชิงคุณภาพ\n2. สรุปบทเรียน (AAR) และจัดทำรายงานผลการดำเนินงานฉบับสมบูรณ์\n3. เผยแพร่ผลลัพธ์และวางแผนพัฒนาต่อยอดอย่างต่อเนื่อง"
+          },
+          {
+            plan: "1. กำหนดกรอบแนวคิด รูปแบบกิจกรรม และตัวชี้วัดความสำเร็จของ" + title + "\n2. ขออนุมัติโครงการและงบประมาณจากผู้มีอำนาจ\n3. ประชาสัมพันธ์และรับสมัครผู้เข้าร่วมจำนวน " + countText,
+            do: "1. จัดกิจกรรมตามแผนปฏิบัติการที่กำหนดไว้อย่างครบถ้วน\n2. อำนวยความสะดวกและควบคุมคุณภาพการจัดกิจกรรมตลอดระยะเวลา\n3. ประเมินผลระหว่างและหลังเสร็จสิ้นกิจกรรมทันที",
+            check: "1. ประมวลผลข้อมูลจากการประเมินและจัดทำสถิติเปรียบเทียบ\n2. รายงานผลการเบิกจ่ายงบประมาณและผลสัมฤทธิ์ต่อผู้บริหาร\n3. ปรับปรุงมาตรฐานการทำงานของ" + owner + " จากข้อค้นพบที่ได้"
+          }
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.pdca = idx + 1;
+        document.getElementById('p_pdca_plan').value = chosen.plan;
+        document.getElementById('p_pdca_do').value = chosen.do;
+        document.getElementById('p_pdca_check').value = chosen.check;
+        showToast('✨ สร้างร่าง "วิธีดำเนินงาน (PDCA)" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      } else if (type === 'outcomes') {
+        const variants = [
+          "1. " + audience + " จำนวน " + countText + " มีความรู้ ความเข้าใจ และทักษะที่เพิ่มขึ้นจาก" + title + "\n" +
+          "2. ผู้เข้าร่วมสามารถนำองค์ความรู้และแนวทางที่ได้รับไปประยุกต์ใช้ในการปฏิบัติงานจริงได้อย่างมีประสิทธิภาพ\n" +
+          "3. หน่วยงานมีมาตรฐานการดำเนินงานที่ดียิ่งขึ้น สอดคล้องกับ" + (strategy || "แผนยุทธศาสตร์และเป้าหมายขององค์กร"),
+
+          "1. ยกระดับขีดความสามารถในการปฏิบัติงานของ" + owner + " และลดข้อผิดพลาดในการดำเนินงาน\n" +
+          "2. เกิดการแลกเปลี่ยนเรียนรู้และเครือข่ายการทำงานร่วมกันระหว่างผู้เข้าร่วมโครงการทั้ง " + countText + "\n" +
+          "3. ผู้รับบริการและหน่วยงานได้รับประโยชน์จากกระบวนการทำงานที่มีคุณภาพ รวดเร็ว และโปร่งใสมากขึ้น",
+
+          "1. บุคลากรกลุ่มเป้าหมายสามารถปฏิบัติงานตามกรอบแนวทางของ" + title + " ได้อย่างมั่นใจและเป็นมาตรฐานเดียวกัน\n" +
+          "2. ได้ข้อเสนอแนะและแนวทางปฏิบัติที่เป็นรูปธรรมสำหรับนำไปพัฒนาปรับปรุงงานอย่างต่อเนื่อง\n" +
+          "3. สนับสนุนให้หน่วยงานบรรลุตัวชี้วัดและผลสัมฤทธิ์ตามแผนปฏิบัติราชการประจำปี"
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.outcomes = idx + 1;
+        document.getElementById('p_outcomes').value = chosen;
+        showToast('✨ สร้างร่าง "ผลที่คาดว่าจะได้รับ" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      } else if (type === 'evaluation') {
+        const variants = [
+          "1. ประเมินจากจำนวนผู้เข้าร่วมโครงการจริงเทียบกับเป้าหมายที่กำหนด (" + countText + ") จากใบลงทะเบียน\n" +
+          "2. ประเมินความรู้ความเข้าใจของผู้เข้าร่วมด้วยแบบทดสอบก่อนและหลังการเข้าร่วมโครงการ (Pre-test / Post-test)\n" +
+          "3. ประเมินความพึงพอใจต่อการจัดโครงการด้วยแบบสอบถามความพึงพอใจ และสรุปผลเป็นรายงานเสนอผู้บริหาร",
+
+          "1. ติดตามและประเมินผลการดำเนินกิจกรรมตามขั้นตอน PDCA และแผนเวลาที่กำหนด\n" +
+          "2. ใช้แบบสอบถามประเมินความพึงพอใจและการนำความรู้ไปใช้ประโยชน์ของผู้เข้าร่วมโครงการ\n" +
+          "3. สังเกตการณ์การมีส่วนร่วมและสรุปข้อเสนอแนะเชิงคุณภาพเพื่อจัดทำรายงานประเมินผลโครงการฉบับสมบูรณ์",
+
+          "1. ตรวจวัดตัวชี้วัดเชิงปริมาณจากสถิติผู้เข้าร่วมกิจกรรมและเอกสารหลักฐานการดำเนินงาน\n" +
+          "2. ตรวจวัดตัวชี้วัดเชิงคุณภาพจากแบบประเมินความรู้และแบบสอบถามความพึงพอใจ (เกณฑ์ผ่านร้อยละ 80)\n" +
+          "3. ประเมินผลการนำความรู้จาก" + title + " ไปประยุกต์ใช้ในการปฏิบัติงานจริงหลังเสร็จสิ้นโครงการ"
+        ];
+        const chosen = variants[idx % variants.length];
+        aiGenCounters.evaluation = idx + 1;
+        document.getElementById('p_evaluation').value = chosen;
+        showToast('✨ สร้างร่าง "การประเมินผลโครงการ" (รูปแบบที่ ' + ((idx % variants.length) + 1) + '/' + variants.length + ')');
+      }
+    }
+
+    // =========================================================================
+    // 3. SAVE & LOAD PROJECTS LIST (เชื่อมต่อกับหน้า proposal-list.html)
+    // =========================================================================
+    function getSavedList() {
+      try {
+        const list = JSON.parse(localStorage.getItem(LIST_STORAGE_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllToStorage(silent = false) {
+      if (!currentProjectId) {
+        currentProjectId = 'proj_' + Date.now();
+        const newUrl = window.location.pathname + '?id=' + encodeURIComponent(currentProjectId);
+        window.history.replaceState({}, '', newUrl);
+      }
+
+      const data = {
+        id: currentProjectId,
+        updatedAt: new Date().toISOString()
+      };
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      data.budgetItems = getBudgetItems();
+
+      const list = getSavedList();
+      const existingIdx = list.findIndex(p => p.id === currentProjectId);
+      if (existingIdx >= 0) {
+        list[existingIdx] = data;
+      } else {
+        list.push(data);
+      }
+      localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(list));
+      if (!silent) showToast('💾 บันทึกโครงการเข้าสู่ "โครงการทั้งหมด" เรียบร้อยแล้ว');
+    }
+
+    function saveSection(ids, label) {
+      const idList = Array.isArray(ids) ? ids : [ids];
+      const hasContent = idList.some(id => document.getElementById(id).value.trim().length > 0);
+      if (!hasContent) {
+        alert('กรุณากรอกข้อมูลในหัวข้อ "' + label + '" ก่อนกดบันทึก');
+        return;
+      }
+      saveAllToStorage(true);
+      showToast('💾 บันทึกหัวข้อ "' + label + '" เรียบร้อยแล้ว');
+    }
+
+    function loadProjectIfEditing() {
+      if (currentProjectId) {
+        const list = getSavedList();
+        const found = list.find(p => p.id === currentProjectId);
+        if (found) {
+          FIELD_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && found[id] !== undefined) el.value = found[id];
+          });
+          budgetRowsBody.innerHTML = '';
+          if (Array.isArray(found.budgetItems) && found.budgetItems.length > 0) {
+            found.budgetItems.forEach(it => addBudgetRow(it.category, it.desc, it.amount, it.customCategory || ''));
+          } else {
+            addBudgetRow('ค่าตอบแทน', '', '', '');
+            addBudgetRow('ค่าใช้สอย', '', '', '');
+            addBudgetRow('ค่าวัสดุ', '', '', '');
+          }
+          return;
+        }
+      }
+      addBudgetRow('ค่าตอบแทน', '', '', '');
+      addBudgetRow('ค่าใช้สอย', '', '', '');
+      addBudgetRow('ค่าวัสดุ', '', '', '');
+    }
+
+    document.getElementById('btnSaveAllTop').addEventListener('click', () => saveAllToStorage(false));
+    document.getElementById('btnResetForm').addEventListener('click', () => {
+      if (!confirm('ต้องการล้างข้อมูลในฟอร์มเพื่อเริ่มเขียนโครงการใหม่ใช่หรือไม่?')) return;
+      currentProjectId = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      document.getElementById('proposalForm').reset();
+      budgetRowsBody.innerHTML = '';
+      addBudgetRow('ค่าตอบแทน', '', '', '');
+      addBudgetRow('ค่าใช้สอย', '', '', '');
+      addBudgetRow('ค่าวัสดุ', '', '', '');
+      showToast('ล้างฟอร์มพร้อมเขียนโครงการใหม่แล้ว');
+    });
+
+    // =========================================================================
+    // 4. VALIDATION & DOCUMENT GENERATION (PRINT / PDF / WORD)
+    // =========================================================================
+    function formatThaiDate(dateStr) {
+      if (!dateStr) return '-';
+      const months = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const y = parseInt(parts[0], 10) + 543;
+      const m = months[parseInt(parts[1], 10) - 1] || '';
+      const d = parseInt(parts[2], 10);
+      return d + ' ' + m + ' ' + y;
+    }
+
+    function validateProposalForm() {
+      const form = document.getElementById('proposalForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+      }
+      return true;
+    }
+
+    function nl2br(str) {
+      return escapeHtml(str).replace(/\n/g, '<br>');
+    }
+
+    function buildProposalHtml() {
+      const v = (id) => document.getElementById(id).value.trim();
+      const budgetItems = getBudgetItems();
+      const totalBudget = updateBudgetTotal();
+
+      const budgetRowsHtml = budgetItems.length > 0
+        ? budgetItems.map((it, idx) =>
+            '<tr>' +
+              '<td style="border:1px solid #000; padding:4px 8px; text-align:center;">' + (idx + 1) + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;">' + escapeHtml(it.displayCategory) + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px;">' + escapeHtml(it.desc) + '</td>' +
+              '<td style="border:1px solid #000; padding:4px 8px; text-align:right;">' + it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td>' +
+            '</tr>'
+          ).join('')
+        : '<tr><td colspan="4" style="border:1px solid #000; padding:6px; text-align:center;">ไม่ใช้งบประมาณ / ไม่ระบุรายการ</td></tr>';
+
+      const dateRangeText = (v('p_date_start') === v('p_date_end'))
+        ? 'วันที่ ' + formatThaiDate(v('p_date_start'))
+        : 'ระหว่างวันที่ ' + formatThaiDate(v('p_date_start')) + ' ถึงวันที่ ' + formatThaiDate(v('p_date_end'));
+
+      const audienceText = escapeHtml(v('p_audience')) + (v('p_audience_count') ? ' จำนวน ' + escapeHtml(v('p_audience_count')) + ' คน' : '');
+
+      return (
+        '<div style="font-family:\'TH Sarabun New\',\'Sarabun\',sans-serif; font-size:16pt; line-height:1.45; color:#000;">' +
+          '<div style="text-align:center; font-weight:bold; font-size:18pt; margin-bottom:16px;">' + escapeHtml(v('p_title')) + '</div>' +
+
+          (v('p_type') ? '<p><strong>ลักษณะโครงการ :</strong> ' + escapeHtml(v('p_type')) + '</p>' : '') +
+          (v('p_strategy') ? '<p><strong>แผนงาน/ยุทธศาสตร์ที่สอดคล้อง :</strong> ' + escapeHtml(v('p_strategy')) + '</p>' : '') +
+          '<p><strong>ผู้รับผิดชอบโครงการ :</strong> ' + escapeHtml(v('p_owner')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>หลักการและเหตุผล</strong></p>' +
+          '<p style="text-indent:2.5cm; text-align:justify;">' + nl2br(v('p_rationale')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>วัตถุประสงค์</strong></p>' +
+          '<p style="padding-left:1cm;">' + nl2br(v('p_objectives')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>เป้าหมาย (ตัวชี้วัด)</strong></p>' +
+          '<p style="padding-left:1cm;"><strong>เชิงปริมาณ</strong><br>' + nl2br(v('p_target_quant')) + '</p>' +
+          '<p style="padding-left:1cm;"><strong>เชิงคุณภาพ</strong><br>' + nl2br(v('p_target_qual')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>วิธีดำเนินงาน (ขั้นตอนการทำงานตามหลัก PDCA)</strong></p>' +
+          '<p style="padding-left:1cm;"><strong>ขั้นเตรียมการ (Plan)</strong><br>' + nl2br(v('p_pdca_plan')) + '</p>' +
+          '<p style="padding-left:1cm;"><strong>ขั้นดำเนินการ (Do)</strong><br>' + nl2br(v('p_pdca_do')) + '</p>' +
+          '<p style="padding-left:1cm;"><strong>ขั้นประเมินและสรุปผล (Check &amp; Act)</strong><br>' + nl2br(v('p_pdca_check')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>ระยะเวลาและสถานที่ดำเนินการ</strong></p>' +
+          '<p style="padding-left:1cm;">ระยะเวลา : ' + dateRangeText + ' เวลา ' + escapeHtml(v('p_time_start')) + ' – ' + escapeHtml(v('p_time_end')) + ' น.<br>' +
+          'สถานที่ : ' + escapeHtml(v('p_location')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>งบประมาณและแหล่งที่มา</strong></p>' +
+          '<p style="padding-left:1cm;">แหล่งที่มา : ' + escapeHtml(v('p_budget_source')) + '</p>' +
+          '<table style="width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:15pt;">' +
+            '<thead><tr>' +
+              '<th style="border:1px solid #000; padding:4px 8px; width:10%;">ลำดับ</th>' +
+              '<th style="border:1px solid #000; padding:4px 8px; width:24%;">หมวดหมู่</th>' +
+              '<th style="border:1px solid #000; padding:4px 8px; width:46%;">รายละเอียดค่าใช้จ่าย</th>' +
+              '<th style="border:1px solid #000; padding:4px 8px; width:20%;">จำนวนเงิน (บาท)</th>' +
+            '</tr></thead>' +
+            '<tbody>' + budgetRowsHtml + '</tbody>' +
+            '<tfoot><tr>' +
+              '<td colspan="3" style="border:1px solid #000; padding:5px 8px; text-align:right; font-weight:bold;">รวมงบประมาณทั้งสิ้น</td>' +
+              '<td style="border:1px solid #000; padding:5px 8px; text-align:right; font-weight:bold;">' + totalBudget.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td>' +
+            '</tr></tfoot>' +
+          '</table>' +
+
+          '<p style="margin-top:10px;"><strong>ผู้ร่วมโครงการ/กลุ่มเป้าหมาย :</strong> ' + audienceText + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>ผลที่คาดว่าจะได้รับ</strong></p>' +
+          '<p style="padding-left:1cm;">' + nl2br(v('p_outcomes')) + '</p>' +
+
+          '<p style="margin-top:10px;"><strong>การประเมินผลโครงการ</strong></p>' +
+          '<p style="padding-left:1cm;">' + nl2br(v('p_evaluation')) + '</p>' +
+
+          '<p style="margin-top:16px;"><strong>การลงนามเสนอและอนุมัติโครงการ</strong></p>' +
+          '<table style="width:100%; border-collapse:collapse; margin-top:20px; text-align:center; font-size:15pt;">' +
+            '<tr>' +
+              '<td style="width:50%; padding:16px 10px; vertical-align:top;">' +
+                'ลงชื่อ....................................................ผู้เสนอโครงการ<br>' +
+                '(' + escapeHtml(v('s_proposer_name')) + ')<br>' +
+                'ตำแหน่ง ' + escapeHtml(v('s_proposer_pos')) +
+              '</td>' +
+              '<td style="width:50%; padding:16px 10px; vertical-align:top;">' +
+                'ลงชื่อ....................................................ผู้เห็นชอบโครงการ<br>' +
+                '(' + escapeHtml(v('s_reviewer_name')) + ')<br>' +
+                'ตำแหน่ง ' + escapeHtml(v('s_reviewer_pos')) +
+              '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td colspan="2" style="padding:28px 10px 10px; vertical-align:top;">' +
+                'ลงชื่อ....................................................ผู้อนุมัติโครงการ<br>' +
+                '(' + escapeHtml(v('s_approver_name')) + ')<br>' +
+                'ตำแหน่ง ' + escapeHtml(v('s_approver_pos')) +
+              '</td>' +
+            '</tr>' +
+          '</table>' +
+        '</div>'
+      );
+    }
+
+    function triggerPrint() {
+      if (!validateProposalForm()) return;
+      saveAllToStorage(true);
+      document.getElementById('printSheet').innerHTML = buildProposalHtml();
+      window.print();
+    }
+
+    document.getElementById('btnExportPrint').addEventListener('click', triggerPrint);
+    document.getElementById('btnExportPdf').addEventListener('click', triggerPrint);
+
+    document.getElementById('btnExportWord').addEventListener('click', () => {
+      if (!validateProposalForm()) return;
+      saveAllToStorage(true);
+      const wordHtml =
+        "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+        "<head><meta charset='utf-8'><title>" + escapeHtml(document.getElementById('p_title').value.trim()) + "</title></head>" +
+        "<body>" + buildProposalHtml() + "</body></html>";
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const titleSlug = document.getElementById('p_title').value.trim().slice(0, 30) || 'Project_Proposal';
+      a.href = url;
+      a.download = 'Proposal_' + titleSlug + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Load project if ?id= is present
+    loadProjectIfEditing();
+  </script>
+</body>
+</html>
