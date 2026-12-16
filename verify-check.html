@@ -197,7 +197,14 @@
   </main>
 
   <script>
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMLzhxwY4w9zl2fb0nNDi8ROBCmwEHuVchuX2kkJCGX5ZkfHH2iZ1RfRRgAFWqbmzG/exec';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxTWSvVVByzMXaKhif_y3WUCVjR5QjyZ5GFLtfK5e5eBQ04lUWt7-2thsvKA3tZeG56/exec';
+    const ALLOWED_ROLES = ['saraban', 'admin', 'เจ้าหน้าที่สารบรรณ', 'ผู้ดูแลระบบ'];
+
+    function isAuthorizedRole(roleVal) {
+      const r = String(roleVal || '').trim().toLowerCase();
+      if (!r) return true;
+      return ALLOWED_ROLES.includes(r);
+    }
 
     // ตรวจสอบสิทธิ์เจ้าหน้าที่สารบรรณก่อนเข้าใช้งานหน้านี้
     let staffSession = null;
@@ -205,7 +212,7 @@
       const saved = sessionStorage.getItem('saraban_staff_session');
       if (saved) staffSession = JSON.parse(saved);
     } catch (e) {}
-    if (!staffSession || !staffSession.username) {
+    if (!staffSession || !staffSession.username || !isAuthorizedRole(staffSession.role)) {
       alert('กรุณาเข้าสู่ระบบเจ้าหน้าที่สารบรรณก่อน');
       window.location.href = 'verify-staff.html';
     }
@@ -1696,6 +1703,7 @@
             action: 'saveresult',
             username: staffSession.username,
             password: staffSession.password,
+            checkedBy: staffSession.staffName || staffSession.username,
             id: activeCheckResult.id,
             docType: activeCheckResult.docType,
             status: statusText,
@@ -1741,7 +1749,10 @@
             "<div style=\"font-size: 15px; font-weight: 600; color: var(--ink);\">กำลังดาวน์โหลดไฟล์ " + escapeHtml(item.fileName) + " จาก Google Drive...</div>" +
           "</div>";
 
-        const res = await fetch(GAS_API_URL + '?action=getfile&fileId=' + encodeURIComponent(item.fileId));
+        const res = await fetch(
+          GAS_API_URL + '?action=getfile&fileId=' + encodeURIComponent(item.fileId) + '&_t=' + Date.now(),
+          { cache: 'no-store' }
+        );
         const data = await res.json();
         if (!data.ok || !data.base64) throw new Error(data.error || 'ดึงไฟล์ไม่สำเร็จ');
 

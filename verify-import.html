@@ -166,7 +166,7 @@
   </main>
 
   <script>
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMLzhxwY4w9zl2fb0nNDi8ROBCmwEHuVchuX2kkJCGX5ZkfHH2iZ1RfRRgAFWqbmzG/exec';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxTWSvVVByzMXaKhif_y3WUCVjR5QjyZ5GFLtfK5e5eBQ04lUWt7-2thsvKA3tZeG56/exec';
 
     let selectedFile = null;
     const fileInput = document.getElementById('fileInput');
@@ -259,7 +259,9 @@
       const tbody = document.getElementById('queueBody');
       tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>';
       try {
-        const res = await fetch(GAS_API_URL + '?action=list');
+        const res = await fetch(GAS_API_URL + '?action=list&_t=' + Date.now(), {
+          cache: 'no-store'
+        });
         const data = await res.json();
         const items = (data.ok && data.items) ? data.items : [];
         if (!items.length) {

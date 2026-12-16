@@ -93,11 +93,11 @@
 
       <div style="margin-bottom: 14px;">
         <label class="form-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
-        <input type="text" id="loginUsername" class="neu-input" placeholder="เช่น saraban1">
+        <input type="text" id="loginUsername" class="neu-input" placeholder="เช่น saraban1" autocomplete="username">
       </div>
       <div style="margin-bottom: 18px;">
         <label class="form-label" for="loginPassword">รหัสผ่าน (Password)</label>
-        <input type="password" id="loginPassword" class="neu-input" placeholder="รหัสผ่าน">
+        <input type="password" id="loginPassword" class="neu-input" placeholder="รหัสผ่าน" autocomplete="current-password">
       </div>
       <div id="loginError" style="font-size: 13px; color: var(--err); margin-bottom: 14px; display: none;"></div>
       <div style="display: flex; gap: 10px; justify-content: space-between; align-items: center;">
@@ -142,7 +142,8 @@
   </main>
 
   <script>
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMLzhxwY4w9zl2fb0nNDi8ROBCmwEHuVchuX2kkJCGX5ZkfHH2iZ1RfRRgAFWqbmzG/exec';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxTWSvVVByzMXaKhif_y3WUCVjR5QjyZ5GFLtfK5e5eBQ04lUWt7-2thsvKA3tZeG56/exec';
+    const ALLOWED_ROLES = ['saraban', 'admin', 'เจ้าหน้าที่สารบรรณ', 'ผู้ดูแลระบบ'];
 
     let staffSession = null;
     let queueItems = [];
@@ -152,19 +153,31 @@
       if (saved) staffSession = JSON.parse(saved);
     } catch (e) {}
 
+    function isAuthorizedRole(roleVal) {
+      const r = String(roleVal || '').trim().toLowerCase();
+      if (!r) return true; // รองรับกรณี Code.gs เดิมยังไม่ส่ง field role กลับมา
+      return ALLOWED_ROLES.includes(r);
+    }
+
     function renderView() {
-      if (staffSession && staffSession.username) {
+      if (staffSession && staffSession.username && isAuthorizedRole(staffSession.role)) {
         document.getElementById('loginSection').style.display = 'none';
         document.getElementById('staffSection').style.display = 'block';
-        document.getElementById('staffWelcome').textContent = 'ผู้ใช้งานปัจจุบัน: ' + staffSession.staffName + ' (' + staffSession.username + ')';
+        const roleLabel = staffSession.role ? ' · สิทธิ์: ' + staffSession.role : '';
+        document.getElementById('staffWelcome').textContent =
+          'ผู้ใช้งานปัจจุบัน: ' + staffSession.staffName + ' (' + staffSession.username + ')' + roleLabel;
         loadStaffQueue();
       } else {
+        if (staffSession) {
+          staffSession = null;
+          sessionStorage.removeItem('saraban_staff_session');
+        }
         document.getElementById('loginSection').style.display = 'block';
         document.getElementById('staffSection').style.display = 'none';
       }
     }
 
-    document.getElementById('btnLogin').addEventListener('click', async () => {
+    async function handleLogin() {
       const username = document.getElementById('loginUsername').value.trim();
       const password = document.getElementById('loginPassword').value.trim();
       const errEl = document.getElementById('loginError');
@@ -187,7 +200,17 @@
         });
         const data = await res.json();
         if (data.ok) {
-          staffSession = { username, password, staffName: data.staffName };
+          if (!isAuthorizedRole(data.role)) {
+            errEl.textContent = 'บัญชีนี้ไม่มีสิทธิ์เข้าใช้งานส่วนเจ้าหน้าที่สารบรรณ (สงวนสิทธิ์เฉพาะ saraban และ admin)';
+            errEl.style.display = 'block';
+            return;
+          }
+          staffSession = {
+            username,
+            password,
+            staffName: data.staffName || data.fullname || username,
+            role: data.role || ''
+          };
           sessionStorage.setItem('saraban_staff_session', JSON.stringify(staffSession));
           renderView();
         } else {
@@ -201,6 +224,13 @@
         btn.disabled = false;
         btn.textContent = 'เข้าสู่ระบบ';
       }
+    }
+
+    document.getElementById('btnLogin').addEventListener('click', handleLogin);
+    ['loginUsername', 'loginPassword'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleLogin();
+      });
     });
 
     document.getElementById('btnLogout').addEventListener('click', () => {
@@ -213,7 +243,9 @@
       const tbody = document.getElementById('staffQueueBody');
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>';
       try {
-        const res = await fetch(GAS_API_URL + '?action=list');
+        const res = await fetch(GAS_API_URL + '?action=list&_t=' + Date.now(), {
+          cache: 'no-store'
+        });
         const data = await res.json();
         queueItems = (data.ok && data.items) ? data.items : [];
         if (!queueItems.length) {
