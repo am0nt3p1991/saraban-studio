@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saraban Studio — ตรวจหนังสือราชการ (เจ้าหน้าที่สารบรรณ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .login-card {
+      max-width: 440px;
+      margin: 40px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      padding: 32px;
+    }
+    .neu-input {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      box-shadow: var(--neu-in-sm);
+      outline: none;
+    }
+    .queue-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: var(--neu-in-sm);
+      padding: 6px;
+    }
+    .queue-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+    .queue-table th { text-align: left; padding: 12px 14px; font-size: 12px; color: var(--muted); border-bottom: 2px solid #eef2f7; }
+    .queue-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .queue-table tr:last-child td { border-bottom: none; }
+    .status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .status-wait { background: #fef3c7; color: #b45309; }
+    .status-pass { background: #dcfce7; color: #15803d; }
+    .status-fix  { background: #fee2e2; color: #b91c1c; }
+    .check-btn {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+      box-shadow: var(--neu-out-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .check-btn:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Saraban Studio</div>
+        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการ (สำหรับเจ้าหน้าที่สารบรรณ)</div>
+      </div>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html" class="neu-btn">หน้าแรก</a>
+      <a href="proposal.html" class="neu-btn">เขียนโครงการ</a>
+      <a href="verify.html" class="neu-btn active">ตรวจสอบหนังสือราชการ</a>
+      <a href="schedule.html" class="neu-btn">ตารางงาน</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ส่วนที่ 1: หน้า Login (แสดงเมื่อยังไม่ได้ล็อกอิน) -->
+    <section id="loginSection" class="login-card" style="display: none;">
+      <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 6px;">🔐 เข้าสู่ระบบเจ้าหน้าที่สารบรรณ</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">สงวนสิทธิ์การเข้าถึงเฉพาะเจ้าหน้าที่สารบรรณและผู้ดูแลระบบเท่านั้น</p>
+
+      <div style="margin-bottom: 14px;">
+        <label class="form-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
+        <input type="text" id="loginUsername" class="neu-input" placeholder="เช่น saraban1">
+      </div>
+      <div style="margin-bottom: 18px;">
+        <label class="form-label" for="loginPassword">รหัสผ่าน (Password)</label>
+        <input type="password" id="loginPassword" class="neu-input" placeholder="รหัสผ่าน">
+      </div>
+      <div id="loginError" style="font-size: 13px; color: var(--err); margin-bottom: 14px; display: none;"></div>
+      <div style="display: flex; gap: 10px; justify-content: space-between; align-items: center;">
+        <a href="verify.html" class="neu-btn">← กลับ</a>
+        <button type="button" id="btnLogin" class="check-btn" style="padding: 11px 24px; font-size: 14px;">เข้าสู่ระบบ</button>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 2: หน้ารายการหนังสือสำหรับเจ้าหน้าที่สารบรรณ -->
+    <section id="staffSection" style="display: none;">
+      <div class="neu-panel" style="padding: 24px 28px;">
+        <div class="section-head" style="margin-bottom: 16px;">
+          <div>
+            <h2 class="section-title">🛡️ รายการตรวจหนังสือราชการ (เจ้าหน้าที่สารบรรณ)</h2>
+            <p id="staffWelcome" style="font-size: 13px; color: var(--pastel-mint-ink); font-weight: 600; margin-top: 3px;"></p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btnRefresh" class="neu-btn">🔄 รีเฟรช</button>
+            <button type="button" id="btnLogout" class="neu-btn" style="color: var(--err);">ออกจากระบบ</button>
+          </div>
+        </div>
+
+        <div class="queue-table-wrap">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th>รหัส / วันเวลา</th>
+                <th>หน่วยงาน</th>
+                <th>ชื่อเรื่อง / ไฟล์</th>
+                <th>สถานะ</th>
+                <th>ผลตรวจล่าสุด</th>
+                <th style="text-align: right;">ตรวจหนังสือ</th>
+              </tr>
+            </thead>
+            <tbody id="staffQueueBody">
+              <tr><td colspan="6" style="text-align:center; padding:28px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMLzhxwY4w9zl2fb0nNDi8ROBCmwEHuVchuX2kkJCGX5ZkfHH2iZ1RfRRgAFWqbmzG/exec';
+
+    let staffSession = null;
+    let queueItems = [];
+
+    try {
+      const saved = sessionStorage.getItem('saraban_staff_session');
+      if (saved) staffSession = JSON.parse(saved);
+    } catch (e) {}
+
+    function renderView() {
+      if (staffSession && staffSession.username) {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('staffSection').style.display = 'block';
+        document.getElementById('staffWelcome').textContent = 'ผู้ใช้งานปัจจุบัน: ' + staffSession.staffName + ' (' + staffSession.username + ')';
+        loadStaffQueue();
+      } else {
+        document.getElementById('loginSection').style.display = 'block';
+        document.getElementById('staffSection').style.display = 'none';
+      }
+    }
+
+    document.getElementById('btnLogin').addEventListener('click', async () => {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const errEl = document.getElementById('loginError');
+      if (!username || !password) {
+        errEl.textContent = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบ...';
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', username, password })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          staffSession = { username, password, staffName: data.staffName };
+          sessionStorage.setItem('saraban_staff_session', JSON.stringify(staffSession));
+          renderView();
+        } else {
+          errEl.textContent = data.error || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        errEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: ' + err.message;
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'เข้าสู่ระบบ';
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      staffSession = null;
+      sessionStorage.removeItem('saraban_staff_session');
+      renderView();
+    });
+
+    async function loadStaffQueue() {
+      const tbody = document.getElementById('staffQueueBody');
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>';
+      try {
+        const res = await fetch(GAS_API_URL + '?action=list');
+        const data = await res.json();
+        queueItems = (data.ok && data.items) ? data.items : [];
+        if (!queueItems.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--muted);">ยังไม่มีรายการหนังสือในระบบ</td></tr>';
+          return;
+        }
+        tbody.innerHTML = queueItems.map((item, idx) => {
+          let cls = 'status-wait';
+          if (item.status === 'ผ่านเกณฑ์') cls = 'status-pass';
+          else if (item.status === 'อยู่ระหว่างการแก้ไข') cls = 'status-fix';
+
+          const resText = (item.status === 'รอตรวจสอบ')
+            ? '<span style="color:var(--muted); font-size:12px;">ยังไม่ตรวจ</span>'
+            : '<span style="font-size:12px;">ผ่าน ' + (item.passCount || 0) + ' | ผิด ' + (item.failCount || 0) + ' | สังเกต ' + (item.warnCount || 0) + '</span>';
+
+          return '<tr>' +
+            '<td><div style="font-weight:600; font-size:12.5px;">' + esc(item.id) + '</div><div style="font-size:11px; color:var(--muted);">' + esc(item.timestamp) + '</div></td>' +
+            '<td>' + esc(item.department) + '</td>' +
+            '<td><div style="font-weight:600;">' + esc(item.subject) + '</div><div style="font-size:11.5px; color:var(--muted);">📎 ' + esc(item.fileName) + '</div></td>' +
+            '<td><span class="status-pill ' + cls + '">' + esc(item.status) + '</span></td>' +
+            '<td>' + resText + '</td>' +
+            '<td style="text-align:right;"><button type="button" class="check-btn" onclick="openVerifyPage(' + idx + ')">🔍 ตรวจหนังสือ</button></td>' +
+          '</tr>';
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--err);">โหลดรายการไม่สำเร็จ: ' + esc(err.message) + '</td></tr>';
+      }
+    }
+
+    window.openVerifyPage = function(idx) {
+      const item = queueItems[idx];
+      if (!item) return;
+      sessionStorage.setItem('saraban_active_item', JSON.stringify(item));
+      window.location.href = 'verify-check.html?id=' + encodeURIComponent(item.id);
+    };
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    document.getElementById('btnRefresh').addEventListener('click', loadStaffQueue);
+    renderView();
+  </script>
+</body>
+</html>

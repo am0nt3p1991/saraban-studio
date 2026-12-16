@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saraban Studio — Import File (ส่งหนังสือเข้าตรวจ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .import-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .neu-input {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: var(--neu-in-sm);
+      outline: none;
+    }
+    .neu-input:focus { border-color: var(--pastel-mint); }
+    .file-pick-btn {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--neu-in-sm);
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .submit-btn {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--pastel-mint-bg);
+      color: var(--pastel-mint-ink);
+      box-shadow: var(--neu-out-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .submit-btn:hover { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .queue-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: var(--neu-in-sm);
+      padding: 6px;
+    }
+    .queue-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+    .queue-table th { text-align: left; padding: 12px 14px; font-size: 12px; color: var(--muted); border-bottom: 2px solid #eef2f7; }
+    .queue-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .queue-table tr:last-child td { border-bottom: none; }
+    .status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .status-wait { background: #fef3c7; color: #b45309; }
+    .status-pass { background: #dcfce7; color: #15803d; }
+    .status-fix  { background: #fee2e2; color: #b91c1c; }
+    @media (max-width: 960px) {
+      .import-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7c70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Saraban Studio</div>
+        <div class="brand-sub">ระบบส่งตรวจและตรวจสอบหนังสือราชการ</div>
+      </div>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html" class="neu-btn">หน้าแรก</a>
+      <a href="proposal.html" class="neu-btn">เขียนโครงการ</a>
+      <a href="verify.html" class="neu-btn active">ตรวจสอบหนังสือราชการ</a>
+      <a href="schedule.html" class="neu-btn">ตารางงาน</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <section class="view active">
+      <!-- แถบด้านบน: Import File + หน่วยงาน + ปุ่มกดส่ง -->
+      <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 24px;">
+        <div class="section-head" style="margin-bottom: 18px;">
+          <div>
+            <h2 class="section-title">📤 Import File (ส่งหนังสือเข้าตรวจ)</h2>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 3px;">แนบไฟล์หนังสือราชการ (.docx หรือ .pdf) และระบุหน่วยงานเพื่อส่งเข้าคิวรอตรวจสอบ</p>
+          </div>
+          <a href="verify.html" class="neu-btn">← กลับหน้าเมนู</a>
+        </div>
+
+        <div class="import-bar">
+          <div>
+            <label class="form-label" for="inputDepartment">หน่วยงาน / กลุ่มงาน *</label>
+            <input type="text" id="inputDepartment" class="neu-input" placeholder="เช่น กลุ่มงานเทคโนโลยีสารสนเทศ">
+          </div>
+          <div>
+            <label class="form-label" for="inputSubject">ชื่อเรื่องหนังสือ *</label>
+            <input type="text" id="inputSubject" class="neu-input" placeholder="เช่น ขออนุมัติจัดโครงการ...">
+          </div>
+          <div>
+            <label class="form-label">เลือกไฟล์ (.docx / .pdf) *</label>
+            <input type="file" id="fileInput" accept=".docx,.pdf" style="display: none;">
+            <button type="button" id="btnPickFile" class="file-pick-btn">📎 คลิกเลือกไฟล์หนังสือราชการ...</button>
+          </div>
+          <div>
+            <button type="button" id="btnSubmit" class="submit-btn">ส่งเข้าตรวจ</button>
+          </div>
+        </div>
+        <div id="uploadMsg" style="font-size: 13px; margin-top: 12px; color: var(--muted);"></div>
+      </div>
+
+      <!-- ด้านล่าง: รายการหนังสือทั้งหมด (เห็นเฉพาะสถานะ) -->
+      <div class="neu-panel" style="padding: 24px 28px;">
+        <div class="section-head" style="margin-bottom: 14px;">
+          <div>
+            <h3 class="section-title" style="font-size: 17px;">📋 รายการหนังสือทั้งหมดที่ส่งตรวจ</h3>
+            <p style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">ติดตามสถานะการตรวจสอบจากเจ้าหน้าที่สารบรรณ</p>
+          </div>
+          <button type="button" id="btnRefresh" class="neu-btn">🔄 รีเฟรช</button>
+        </div>
+
+        <div class="queue-table-wrap">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th>รหัส / วันเวลา</th>
+                <th>หน่วยงาน</th>
+                <th>ชื่อเรื่อง / ไฟล์</th>
+                <th>สถานะหนังสือ</th>
+              </tr>
+            </thead>
+            <tbody id="queueBody">
+              <tr><td colspan="4" style="text-align:center; padding:28px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMLzhxwY4w9zl2fb0nNDi8ROBCmwEHuVchuX2kkJCGX5ZkfHH2iZ1RfRRgAFWqbmzG/exec';
+
+    let selectedFile = null;
+    const fileInput = document.getElementById('fileInput');
+    const btnPickFile = document.getElementById('btnPickFile');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const uploadMsg = document.getElementById('uploadMsg');
+
+    btnPickFile.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        const ext = f.name.split('.').pop().toLowerCase();
+        if (ext !== 'docx' && ext !== 'pdf') {
+          alert('รองรับเฉพาะไฟล์ .docx และ .pdf เท่านั้น');
+          fileInput.value = '';
+          return;
+        }
+        selectedFile = f;
+        btnPickFile.textContent = '📎 ' + f.name;
+        uploadMsg.textContent = '';
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          resolve(res.includes(',') ? res.split(',')[1] : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    btnSubmit.addEventListener('click', async () => {
+      const department = document.getElementById('inputDepartment').value.trim();
+      const subject = document.getElementById('inputSubject').value.trim();
+      if (!department || !subject) {
+        alert('กรุณากรอกชื่อหน่วยงานและชื่อเรื่องหนังสือ');
+        return;
+      }
+      if (!selectedFile) {
+        alert('กรุณาเลือกไฟล์หนังสือราชการ (.docx หรือ .pdf)');
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'กำลังส่ง...';
+      uploadMsg.style.color = 'var(--muted)';
+      uploadMsg.textContent = 'กำลังอัปโหลดไฟล์ไปยังระบบ กรุณารอสักครู่...';
+
+      try {
+        const base64 = await fileToBase64(selectedFile);
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'upload',
+            department,
+            subject,
+            docType: 'AUTO',
+            fileName: selectedFile.name,
+            mimeType: selectedFile.type || 'application/octet-stream',
+            base64
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          uploadMsg.style.color = 'var(--ok)';
+          uploadMsg.textContent = '✅ ส่งหนังสือเข้าคิวเรียบร้อยแล้ว (รหัส: ' + data.id + ')';
+          document.getElementById('inputSubject').value = '';
+          selectedFile = null;
+          fileInput.value = '';
+          btnPickFile.textContent = '📎 คลิกเลือกไฟล์หนังสือราชการ...';
+          await loadList();
+        } else {
+          throw new Error(data.error || 'อัปโหลดไม่สำเร็จ');
+        }
+      } catch (err) {
+        uploadMsg.style.color = 'var(--err)';
+        uploadMsg.textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'ส่งเข้าตรวจ';
+      }
+    });
+
+    async function loadList() {
+      const tbody = document.getElementById('queueBody');
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">กำลังโหลดรายการ...</td></tr>';
+      try {
+        const res = await fetch(GAS_API_URL + '?action=list');
+        const data = await res.json();
+        const items = (data.ok && data.items) ? data.items : [];
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--muted);">ยังไม่มีรายการหนังสือที่ส่งตรวจ</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(item => {
+          let cls = 'status-wait';
+          if (item.status === 'ผ่านเกณฑ์') cls = 'status-pass';
+          else if (item.status === 'อยู่ระหว่างการแก้ไข') cls = 'status-fix';
+
+          return '<tr>' +
+            '<td><div style="font-weight:600; font-size:12.5px;">' + esc(item.id) + '</div><div style="font-size:11px; color:var(--muted);">' + esc(item.timestamp) + '</div></td>' +
+            '<td>' + esc(item.department) + '</td>' +
+            '<td><div style="font-weight:600;">' + esc(item.subject) + '</div><div style="font-size:11.5px; color:var(--muted);">📎 ' + esc(item.fileName) + '</div></td>' +
+            '<td><span class="status-pill ' + cls + '">' + esc(item.status) + '</span></td>' +
+          '</tr>';
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--err);">โหลดรายการไม่สำเร็จ: ' + esc(err.message) + '</td></tr>';
+      }
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    document.getElementById('btnRefresh').addEventListener('click', loadList);
+    loadList();
+  </script>
+</body>
+</html>
