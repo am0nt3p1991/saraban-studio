@@ -125,6 +125,50 @@
 
     .neu-textarea { min-height: 85px; resize: vertical; }
 
+    /* Custom DD/MM/YYYY Date Input with Native Calendar Picker */
+    .date-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-display-input {
+      padding-right: 44px;
+    }
+
+    .date-cal-icon {
+      position: absolute;
+      right: 12px;
+      font-size: 16px;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .date-native-trigger {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      opacity: 0;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      z-index: 2;
+    }
+
+    .date-native-trigger::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
     /* Multi-select Working Group Dropdown */
     .ms-wrap {
       position: relative;
@@ -591,7 +635,7 @@
       </div>
       <div>
         <div class="brand-title">Saraban Studio</div>
-        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ พ.ศ. 2526</div>
+        <div class="brand-sub">ระบบตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ</div>
       </div>
     </a>
     <nav class="nav-pills">
@@ -773,8 +817,12 @@
         <!-- 7–8. วันที่เริ่ม / เวลาที่เริ่ม -->
         <div class="form-grid-2">
           <div class="field-group">
-            <label class="field-label" for="t_start_date">วันที่เริ่ม / วันที่สั่ง <span style="color: var(--err);">*</span></label>
-            <input type="date" id="t_start_date" class="neu-input" required>
+            <label class="field-label" for="t_start_date_display">วันที่เริ่ม / วันที่สั่ง <span style="color: var(--err);">*</span></label>
+            <div class="date-field-wrap">
+              <input type="text" id="t_start_date_display" class="neu-input date-display-input" placeholder="วว/ดด/ปปปป" inputmode="numeric" maxlength="10" autocomplete="off" required>
+              <span class="date-cal-icon" aria-hidden="true">📅</span>
+              <input type="date" id="t_start_date" class="date-native-trigger" tabindex="-1" aria-label="เลือกวันที่เริ่ม">
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label" for="t_start_time">เวลาที่เริ่ม / สั่ง</label>
@@ -785,8 +833,12 @@
         <!-- 9–10. วันที่กำหนดส่ง / เวลากำหนดส่ง -->
         <div class="form-grid-2">
           <div class="field-group">
-            <label class="field-label" for="t_date">วันที่กำหนดส่ง / สิ้นสุด <span style="color: var(--err);">*</span></label>
-            <input type="date" id="t_date" class="neu-input" required>
+            <label class="field-label" for="t_date_display">วันที่กำหนดส่ง / สิ้นสุด <span style="color: var(--err);">*</span></label>
+            <div class="date-field-wrap">
+              <input type="text" id="t_date_display" class="neu-input date-display-input" placeholder="วว/ดด/ปปปป" inputmode="numeric" maxlength="10" autocomplete="off" required>
+              <span class="date-cal-icon" aria-hidden="true">📅</span>
+              <input type="date" id="t_date" class="date-native-trigger" tabindex="-1" aria-label="เลือกวันที่กำหนดส่ง">
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label" for="t_time">เวลากำหนดส่ง / สิ้นสุด</label>
@@ -820,6 +872,7 @@
     const TASKS_STORAGE_KEY = 'saraban_schedule_tasks_v1';
     const PROPOSALS_STORAGE_KEY = 'saraban_proposals_list_v1';
     const STAFF_STORAGE_KEY = 'saraban_staff_list_v1';
+    const DISPLAY_BUDDHIST_YEAR = false; // เปลี่ยนเป็น true หากต้องการให้ช่องวันที่แสดงปี พ.ศ. (เช่น 17/12/2569)
 
     const MISSION_TYPES = [
       'ไปราชการ',
@@ -1226,6 +1279,91 @@
         return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
       return '';
+    }
+
+    // ตัวแปลงและผูกช่องกรอกวันที่แบบ วัน/เดือน/ปี (DD/MM/YYYY)
+    function isoToDmy(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const p = isoStr.split('-');
+      const yearNum = parseInt(p[0], 10) + (DISPLAY_BUDDHIST_YEAR ? 543 : 0);
+      return p[2] + '/' + p[1] + '/' + yearNum;
+    }
+
+    function dmyToIso(dmyStr) {
+      if (!dmyStr) return '';
+      const s = String(dmyStr).trim();
+      let d, m, y;
+      const mSep = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      const mDigits = s.match(/^(\d{2})(\d{2})(\d{4})$/);
+      if (mSep) {
+        d = parseInt(mSep[1], 10);
+        m = parseInt(mSep[2], 10);
+        y = parseInt(mSep[3], 10);
+      } else if (mDigits) {
+        d = parseInt(mDigits[1], 10);
+        m = parseInt(mDigits[2], 10);
+        y = parseInt(mDigits[3], 10);
+      } else {
+        return '';
+      }
+      if (y >= 2400) y -= 543;
+      if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2300) return '';
+      const test = new Date(y, m - 1, d);
+      if (test.getFullYear() !== y || test.getMonth() !== (m - 1) || test.getDate() !== d) return '';
+      return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function setDateFieldValue(nativeId, isoVal) {
+      const nativeEl = document.getElementById(nativeId);
+      const displayEl = document.getElementById(nativeId + '_display');
+      const cleanIso = normalizeDateStr(isoVal);
+      if (nativeEl) nativeEl.value = cleanIso;
+      if (displayEl) {
+        displayEl.value = isoToDmy(cleanIso);
+        displayEl.setCustomValidity('');
+      }
+    }
+
+    function bindDmyDateField(nativeId) {
+      const nativeEl = document.getElementById(nativeId);
+      const displayEl = document.getElementById(nativeId + '_display');
+      if (!nativeEl || !displayEl) return;
+
+      nativeEl.addEventListener('click', () => {
+        if (typeof nativeEl.showPicker === 'function') {
+          try { nativeEl.showPicker(); } catch (e) {}
+        }
+      });
+
+      nativeEl.addEventListener('change', () => {
+        displayEl.value = isoToDmy(nativeEl.value);
+        displayEl.setCustomValidity('');
+      });
+
+      displayEl.addEventListener('input', () => {
+        displayEl.setCustomValidity('');
+        const iso = dmyToIso(displayEl.value);
+        if (iso) {
+          nativeEl.value = iso;
+        }
+      });
+
+      displayEl.addEventListener('blur', () => {
+        const val = displayEl.value.trim();
+        if (!val) {
+          nativeEl.value = '';
+          return;
+        }
+        const iso = dmyToIso(val);
+        if (iso) {
+          nativeEl.value = iso;
+          displayEl.value = isoToDmy(iso);
+          displayEl.setCustomValidity('');
+        } else {
+          nativeEl.value = '';
+          displayEl.setCustomValidity('กรุณากรอกวันที่ในรูปแบบ วัน/เดือน/ปี เช่น 17/12/2026');
+        }
+      });
     }
 
     function loadTasks() {
@@ -1825,9 +1963,9 @@
           }
 
           document.getElementById('t_owner').value = found.owner || '';
-          document.getElementById('t_start_date').value = found.startDate || found.date || getTodayIso();
+          setDateFieldValue('t_start_date', found.startDate || found.date || getTodayIso());
           document.getElementById('t_start_time').value = found.startTime || '08:30';
-          document.getElementById('t_date').value = found.date || getTodayIso();
+          setDateFieldValue('t_date', found.date || getTodayIso());
           document.getElementById('t_time').value = found.time || '16:30';
           document.getElementById('t_note').value = found.note || '';
         }
@@ -1837,9 +1975,9 @@
         populateOwnerOptions();
 
         const baseDate = prefillDate || getTodayIso();
-        document.getElementById('t_start_date').value = baseDate;
+        setDateFieldValue('t_start_date', baseDate);
         document.getElementById('t_start_time').value = getCurrentTimeHm();
-        document.getElementById('t_date').value = baseDate;
+        setDateFieldValue('t_date', baseDate);
         document.getElementById('t_time').value = '16:30';
         document.getElementById('t_mission_type').value = 'ไปราชการ';
         syncFieldsByMissionType();
@@ -1857,6 +1995,24 @@
 
     document.getElementById('taskForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // ตรวจสอบและซิงค์วันที่รูปแบบ วัน/เดือน/ปี ก่อนบันทึก
+      ['t_start_date', 't_date'].forEach(id => {
+        const displayEl = document.getElementById(id + '_display');
+        const nativeEl = document.getElementById(id);
+        const iso = dmyToIso(displayEl.value);
+        if (iso) {
+          nativeEl.value = iso;
+          displayEl.value = isoToDmy(iso);
+          displayEl.setCustomValidity('');
+        } else {
+          displayEl.setCustomValidity('กรุณากรอกวันที่ในรูปแบบ วัน/เดือน/ปี เช่น 17/12/2026');
+        }
+      });
+      if (!document.getElementById('taskForm').reportValidity()) {
+        return;
+      }
+
       const btn = document.getElementById('btnSubmitTask');
       btn.disabled = true;
       btn.textContent = '⏳ กำลังบันทึก...';
@@ -2024,6 +2180,8 @@
     }
 
     // Initialize
+    bindDmyDateField('t_start_date');
+    bindDmyDateField('t_date');
     staffCache = loadCachedStaff();
     populateStaffControls();
     populateProjectFilter();
