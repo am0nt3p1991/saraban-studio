@@ -934,6 +934,50 @@
       moveTaskTooltip(event);
     }
 
+    function showProposalTooltip(proposal, event) {
+      let pStart = proposal.p_date_start || '';
+      let pEnd = proposal.p_date_end || pStart;
+      if (pStart && pEnd && pEnd < pStart) {
+        const tmp = pStart; pStart = pEnd; pEnd = tmp;
+      }
+
+      let dateText = pStart ? formatThaiDateShort(pStart) : '-';
+      if (pEnd && pEnd !== pStart) {
+        dateText += ' – ' + formatThaiDateShort(pEnd);
+      }
+      if (proposal.p_time_start || proposal.p_time_end) {
+        const tRange = [proposal.p_time_start, proposal.p_time_end].filter(Boolean).join(' – ');
+        dateText += ' (' + escapeHtml(tRange) + ' น.)';
+      }
+
+      const locationText = proposal.p_location ? escapeHtml(proposal.p_location) : '-';
+      const ownerText = proposal.p_owner ? escapeHtml(proposal.p_owner) : '-';
+      const audienceText = proposal.p_audience
+        ? escapeHtml(proposal.p_audience) + (proposal.p_audience_count ? ' (' + escapeHtml(proposal.p_audience_count) + ' คน)' : '')
+        : (proposal.p_audience_count ? escapeHtml(proposal.p_audience_count) + ' คน' : '-');
+
+      taskTooltip.innerHTML =
+        '<div class="task-tooltip-row">' +
+          '<span class="task-tooltip-label">📍 สถานที่</span>' +
+          '<div class="task-tooltip-val">' + locationText + '</div>' +
+        '</div>' +
+        '<div class="task-tooltip-row">' +
+          '<span class="task-tooltip-label">👤 ผู้รับผิดชอบ</span>' +
+          '<div class="task-tooltip-val">' + ownerText + '</div>' +
+        '</div>' +
+        '<div class="task-tooltip-row">' +
+          '<span class="task-tooltip-label">🗓️ ระยะเวลา</span>' +
+          '<div class="task-tooltip-val">' + dateText + '</div>' +
+        '</div>' +
+        '<div class="task-tooltip-row">' +
+          '<span class="task-tooltip-label">👥 กลุ่มเป้าหมาย</span>' +
+          '<div class="task-tooltip-val">' + audienceText + '</div>' +
+        '</div>';
+
+      taskTooltip.classList.add('show');
+      moveTaskTooltip(event);
+    }
+
     function moveTaskTooltip(event) {
       if (!taskTooltip.classList.contains('show')) return;
       const offset = 14;
@@ -1647,10 +1691,13 @@
           const pill = document.createElement('div');
           pill.className = 'cal-task-pill is-project';
           pill.style.gridColumn = (startColIdx + 1) + ' / span ' + spanLen;
-          pill.title = 'โครงการ: ' + title + ' (' + formatThaiDateShort(pStart) + (pEnd !== pStart ? ' – ' + formatThaiDateShort(pEnd) : '') + ')';
           pill.textContent = '📁 ' + title;
+          pill.addEventListener('mouseenter', (e) => showProposalTooltip(p, e));
+          pill.addEventListener('mousemove', (e) => moveTaskTooltip(e));
+          pill.addEventListener('mouseleave', hideTaskTooltip);
           pill.addEventListener('click', (e) => {
             e.stopPropagation();
+            hideTaskTooltip();
             window.location.href = 'proposal-write.html?id=' + encodeURIComponent(p.id);
           });
           eventsRow.appendChild(pill);
