@@ -42,7 +42,7 @@
       <a href="index.html" class="neu-btn">หน้าแรก</a>
       <a href="proposal.html" class="neu-btn active">เขียนโครงการ</a>
       <a href="verify.html" class="neu-btn">ตรวจสอบหนังสือราชการ</a>
-      <a href="schedule.html" class="neu-btn">ตารางงาน</a>
+      <a href="schedule.html" class="neu-btn">การจัดการตารางงาน</a>
     </nav>
   </header>
 
@@ -82,7 +82,7 @@
             </div>
             <div class="menu-title-th">โครงการทั้งหมด</div>
             <div class="menu-title-en">All Saved Proposals Dashboard</div>
-            <span class="menu-pill pill-mint" id="savedCountPill">บันทึกไว้ 0 โครงการ</span>
+            <span class="menu-pill pill-mint" id="savedCountPill">กำลังซิงค์ข้อมูล...</span>
           </a>
         </div>
       </div>
@@ -90,14 +90,63 @@
   </main>
 
   <script>
-    (function () {
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxTWSvVVByzMXaKhif_y3WUCVjR5QjyZ5GFLtfK5e5eBQ04lUWt7-2thsvKA3tZeG56/exec';
+    const PROPOSALS_STORAGE_KEY = 'saraban_proposals_list_v1';
+
+    function normalizeDateStr(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      return s;
+    }
+
+    function mapSheetProposal(item) {
+      let parsed = {};
+      if (item.data) {
+        try {
+          parsed = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+        } catch (e) {}
+      }
+      return Object.assign({}, parsed, {
+        id: String(item.id || parsed.id || ''),
+        p_title: parsed.p_title || String(item.title || ''),
+        p_date_start: parsed.p_date_start || normalizeDateStr(item.dateStart),
+        p_date_end: parsed.p_date_end || normalizeDateStr(item.dateEnd),
+        updatedAt: item.updatedAt || parsed.updatedAt || ''
+      });
+    }
+
+    (async function () {
+      const pill = document.getElementById('savedCountPill');
+
+      // แสดงจำนวนจากแคชในเครื่องก่อนทันที
       try {
-        const list = JSON.parse(localStorage.getItem('saraban_proposals_list_v1') || '[]');
-        const pill = document.getElementById('savedCountPill');
-        if (pill && Array.isArray(list)) {
-          pill.textContent = 'บันทึกไว้ ' + list.length + ' โครงการ';
+        const cached = JSON.parse(localStorage.getItem(PROPOSALS_STORAGE_KEY) || '[]');
+        if (pill && Array.isArray(cached)) {
+          pill.textContent = 'บันทึกไว้ ' + cached.length + ' โครงการ';
         }
       } catch (e) {}
+
+      // ซิงค์ข้อมูลล่าสุดจาก Google Sheets
+      try {
+        const res = await fetch(GAS_API_URL + '?action=proposal_list&_t=' + Date.now(), {
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          const mapped = data.items.map(mapSheetProposal).filter(p => p.id);
+          localStorage.setItem(PROPOSALS_STORAGE_KEY, JSON.stringify(mapped));
+          if (pill) {
+            pill.textContent = 'บันทึกไว้ ' + mapped.length + ' โครงการ';
+          }
+        }
+      } catch (err) {
+        // หากออฟไลน์ ใช้จำนวนจากแคชในเครื่องต่อ
+      }
     })();
   </script>
 </body>

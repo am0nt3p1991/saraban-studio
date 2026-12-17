@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saraban Studio — ตารางงาน (Work Tasks Schedule)</title>
+  <title>Saraban Studio — การจัดการตารางงาน (Work Tasks Management)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -598,7 +598,7 @@
       <a href="index.html" class="neu-btn">หน้าแรก</a>
       <a href="proposal.html" class="neu-btn">เขียนโครงการ</a>
       <a href="verify.html" class="neu-btn">ตรวจสอบหนังสือราชการ</a>
-      <a href="schedule.html" class="neu-btn active">ตารางงาน</a>
+      <a href="schedule.html" class="neu-btn active">การจัดการตารางงาน</a>
     </nav>
   </header>
 
@@ -609,7 +609,7 @@
       <div class="neu-panel" style="padding: 24px 28px; margin-bottom: 22px;">
         <div class="section-head" style="margin-bottom: 0;">
           <div>
-            <h2 class="section-title">ตารางงานและติดตามกำหนดส่ง (Work Tasks Schedule)</h2>
+            <h2 class="section-title">ตารางงานและติดตามสถานะงาน (Work Tasks Management)</h2>
             <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
               จัดการตารางภารกิจรายวัน/รายเดือน แสดงวันหยุดราชการไทย แจ้งเตือนงานใกล้ครบกำหนด และซิงค์ข้อมูลบน Google Sheets
             </p>
@@ -895,30 +895,40 @@
     };
 
     // =========================================================================
-    // 0. HOVER CARD TOOLTIP (แสดงสถานที่ ผู้รับผิดชอบ และคณะทำงานเมื่อชี้ที่แถบสี)
+    // 0. HOVER CARD TOOLTIP (กรณีลา แสดงเฉพาะผู้รับผิดชอบ ไม่แสดงสถานที่และคณะทำงาน)
     // =========================================================================
     const taskTooltip = document.getElementById('taskTooltip');
 
     function showTaskTooltip(task, event) {
-      const locationText = task.location ? escapeHtml(task.location) : '-';
+      const isLeave = (task.missionType === 'ลาป่วย/ลากิจ/ลาพักผ่อน');
       const ownerText = task.owner ? escapeHtml(task.owner) : '-';
-      const wgList = Array.isArray(task.workingGroup) && task.workingGroup.length > 0
-        ? task.workingGroup.map(name => '• ' + escapeHtml(name)).join('<br>')
-        : '-';
 
-      taskTooltip.innerHTML =
-        '<div class="task-tooltip-row">' +
-          '<span class="task-tooltip-label">📍 สถานที่</span>' +
-          '<div class="task-tooltip-val">' + locationText + '</div>' +
-        '</div>' +
-        '<div class="task-tooltip-row">' +
-          '<span class="task-tooltip-label">👤 ผู้รับผิดชอบ</span>' +
-          '<div class="task-tooltip-val">' + ownerText + '</div>' +
-        '</div>' +
-        '<div class="task-tooltip-row">' +
-          '<span class="task-tooltip-label">👥 คณะทำงาน</span>' +
-          '<div class="task-tooltip-val">' + wgList + '</div>' +
-        '</div>';
+      if (isLeave) {
+        taskTooltip.innerHTML =
+          '<div class="task-tooltip-row">' +
+            '<span class="task-tooltip-label">👤 ผู้รับผิดชอบ</span>' +
+            '<div class="task-tooltip-val">' + ownerText + '</div>' +
+          '</div>';
+      } else {
+        const locationText = task.location ? escapeHtml(task.location) : '-';
+        const wgList = Array.isArray(task.workingGroup) && task.workingGroup.length > 0
+          ? task.workingGroup.map(name => '• ' + escapeHtml(name)).join('<br>')
+          : '-';
+
+        taskTooltip.innerHTML =
+          '<div class="task-tooltip-row">' +
+            '<span class="task-tooltip-label">📍 สถานที่</span>' +
+            '<div class="task-tooltip-val">' + locationText + '</div>' +
+          '</div>' +
+          '<div class="task-tooltip-row">' +
+            '<span class="task-tooltip-label">👤 ผู้รับผิดชอบ</span>' +
+            '<div class="task-tooltip-val">' + ownerText + '</div>' +
+          '</div>' +
+          '<div class="task-tooltip-row">' +
+            '<span class="task-tooltip-label">👥 คณะทำงาน</span>' +
+            '<div class="task-tooltip-val">' + wgList + '</div>' +
+          '</div>';
+      }
 
       taskTooltip.classList.add('show');
       moveTaskTooltip(event);
@@ -1304,6 +1314,40 @@
         return Array.isArray(list) ? list : [];
       } catch (e) {
         return [];
+      }
+    }
+
+    function mapSheetProposal(item) {
+      let parsed = {};
+      if (item.data) {
+        try {
+          parsed = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+        } catch (e) {}
+      }
+      return Object.assign({}, parsed, {
+        id: String(item.id || parsed.id || ''),
+        p_title: parsed.p_title || String(item.title || ''),
+        p_owner: parsed.p_owner || String(item.department || ''),
+        p_date_start: parsed.p_date_start || normalizeDateStr(item.dateStart),
+        p_date_end: parsed.p_date_end || normalizeDateStr(item.dateEnd),
+        updatedAt: parsed.updatedAt || item.updatedAt || ''
+      });
+    }
+
+    async function fetchProposalsFromCloud() {
+      try {
+        const res = await fetch(GAS_API_URL + '?action=proposal_list&_t=' + Date.now(), {
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          const mapped = data.items.map(mapSheetProposal).filter(p => p.id);
+          localStorage.setItem(PROPOSALS_STORAGE_KEY, JSON.stringify(mapped));
+          populateProjectFilter();
+          renderAll();
+        }
+      } catch (err) {
+        // ใช้ข้อมูลโครงการจากแคชในเครื่องหากออฟไลน์
       }
     }
 
@@ -1835,6 +1879,7 @@
     document.getElementById('btnOpenAddModal').addEventListener('click', () => openTaskModal());
     document.getElementById('btnRefreshCloud').addEventListener('click', async () => {
       await fetchStaffFromCloud();
+      await fetchProposalsFromCloud();
       await fetchTasksFromCloud();
     });
     document.getElementById('btnCloseModal').addEventListener('click', closeTaskModal);
@@ -1937,6 +1982,7 @@
     populateProjectFilter();
     renderAll();
     fetchStaffFromCloud();
+    fetchProposalsFromCloud();
     fetchTasksFromCloud();
   </script>
 </body>

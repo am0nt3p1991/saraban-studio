@@ -31,6 +31,7 @@
 
     .search-bar-wrap {
       display: flex;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 20px;
@@ -48,6 +49,20 @@
       padding: 12px 16px;
       box-shadow: var(--neu-in-sm);
       outline: none;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--muted);
+      box-shadow: var(--neu-in-sm);
+      white-space: nowrap;
     }
 
     .project-list {
@@ -118,6 +133,7 @@
     }
 
     .act-btn:hover { transform: translateY(-1px); }
+    .act-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .act-btn.edit { background: var(--pastel-mint-bg); color: var(--pastel-mint-ink); }
     .act-btn.del { background: var(--err-bg); color: var(--err); }
 
@@ -146,7 +162,7 @@
       <a href="index.html" class="neu-btn">หน้าแรก</a>
       <a href="proposal.html" class="neu-btn active">เขียนโครงการ</a>
       <a href="verify.html" class="neu-btn">ตรวจสอบหนังสือราชการ</a>
-      <a href="schedule.html" class="neu-btn">ตารางงาน</a>
+      <a href="schedule.html" class="neu-btn">การจัดการตารางงาน</a>
     </nav>
   </header>
 
@@ -159,11 +175,12 @@
           <div>
             <h2 class="section-title">โครงการทั้งหมด (Proposals Dashboard)</h2>
             <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
-              รายการโครงการที่บันทึกไว้ทั้งหมด สามารถค้นหา เปิดแก้ไข หรือส่งออกเอกสารได้ตลอดเวลา
+              รายการโครงการที่บันทึกไว้ทั้งหมดบน Google Sheets สามารถค้นหา เปิดแก้ไข หรือส่งออกเอกสารได้ตลอดเวลา
             </p>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="proposal-write.html" class="neu-btn" style="background: var(--pastel-pink-bg); color: var(--pastel-pink-ink); font-weight: 600;">+ เขียนโครงการใหม่</a>
+            <button type="button" id="btnRefreshCloud" class="neu-btn">🔄 ซิงค์ข้อมูล</button>
             <a href="proposal.html" class="neu-btn">← กลับเมนูโครงการ</a>
           </div>
         </div>
@@ -189,6 +206,7 @@
       <div class="neu-panel">
         <div class="search-bar-wrap">
           <input type="text" id="searchInput" class="neu-search" placeholder="ค้นหาจากชื่อโครงการ, ผู้รับผิดชอบ หรือลักษณะโครงการ...">
+          <span class="sync-badge" id="syncStatusBadge">⏳ กำลังซิงค์จาก Google Sheets...</span>
         </div>
         <div id="projectListContainer" class="project-list"></div>
       </div>
@@ -197,7 +215,57 @@
   </main>
 
   <script>
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxTWSvVVByzMXaKhif_y3WUCVjR5QjyZ5GFLtfK5e5eBQ04lUWt7-2thsvKA3tZeG56/exec';
     const LIST_STORAGE_KEY = 'saraban_proposals_list_v1';
+
+    function setSyncStatus(text, colorVar) {
+      const el = document.getElementById('syncStatusBadge');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = colorVar || 'var(--muted)';
+    }
+
+    function normalizeDateStr(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      return s;
+    }
+
+    function parseFlexibleDate(val) {
+      if (!val) return null;
+      const s = String(val).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (m) {
+        let year = parseInt(m[3], 10);
+        if (year > 2400) year -= 543;
+        return new Date(year, parseInt(m[2], 10) - 1, parseInt(m[1], 10), parseInt(m[4] || '0', 10), parseInt(m[5] || '0', 10));
+      }
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function mapSheetProposal(item) {
+      let parsed = {};
+      if (item.data) {
+        try {
+          parsed = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+        } catch (e) {}
+      }
+      return Object.assign({}, parsed, {
+        id: String(item.id || parsed.id || ''),
+        p_title: parsed.p_title || String(item.title || ''),
+        p_owner: parsed.p_owner || String(item.department || ''),
+        p_date_start: parsed.p_date_start || normalizeDateStr(item.dateStart),
+        p_date_end: parsed.p_date_end || normalizeDateStr(item.dateEnd),
+        sheetBudget: item.budget,
+        updatedAt: parsed.updatedAt || item.updatedAt || ''
+      });
+    }
 
     function loadProjects() {
       try {
@@ -213,15 +281,37 @@
       localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(list));
     }
 
-    function calcProjectBudget(proj) {
-      if (!Array.isArray(proj.budgetItems)) return 0;
-      return proj.budgetItems.reduce((sum, it) => sum + (parseFloat(it.amount) || 0), 0);
+    async function fetchProjectsFromCloud() {
+      setSyncStatus('⏳ กำลังซิงค์จาก Google Sheets...', 'var(--muted)');
+      try {
+        const res = await fetch(GAS_API_URL + '?action=proposal_list&_t=' + Date.now(), {
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          const mapped = data.items.map(mapSheetProposal).filter(p => p.id);
+          saveProjects(mapped);
+          renderDashboard();
+          setSyncStatus('☁️ ซิงค์กับ Google Sheets แล้ว (' + mapped.length + ' โครงการ)', 'var(--ok)');
+        } else {
+          throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
+        }
+      } catch (err) {
+        setSyncStatus('⚠️ ใช้ข้อมูลในเครื่อง (ซิงค์ไม่สำเร็จ)', 'var(--warn)');
+      }
     }
 
-    function formatThaiDateTime(isoStr) {
-      if (!isoStr) return '-';
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return '-';
+    function calcProjectBudget(proj) {
+      if (Array.isArray(proj.budgetItems) && proj.budgetItems.length > 0) {
+        return proj.budgetItems.reduce((sum, it) => sum + (parseFloat(it.amount) || 0), 0);
+      }
+      const fallback = parseFloat(String(proj.sheetBudget || '').replace(/,/g, ''));
+      return isNaN(fallback) ? 0 : fallback;
+    }
+
+    function formatThaiDateTime(dateVal) {
+      const d = parseFlexibleDate(dateVal);
+      if (!d) return dateVal ? String(dateVal) : '-';
       return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }) +
         ' ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
     }
@@ -253,7 +343,11 @@
           const hay = ((p.p_title || '') + ' ' + (p.p_owner || '') + ' ' + (p.p_type || '')).toLowerCase();
           return hay.includes(keyword);
         })
-        .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+        .sort((a, b) => {
+          const da = parseFlexibleDate(a.updatedAt);
+          const db = parseFlexibleDate(b.updatedAt);
+          return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+        });
 
       const container = document.getElementById('projectListContainer');
 
@@ -286,22 +380,51 @@
             '</div>' +
             '<div class="project-actions">' +
               '<a href="proposal-write.html?id=' + encodeURIComponent(proj.id) + '" class="act-btn edit">✏️ แก้ไข / ส่งออก</a>' +
-              '<button type="button" class="act-btn del" onclick="deleteProject(\'' + escapeHtml(proj.id) + '\')">🗑 ลบ</button>' +
+              '<button type="button" class="act-btn del" onclick="deleteProject(\'' + escapeHtml(proj.id) + '\', this)">🗑 ลบ</button>' +
             '</div>' +
           '</div>'
         );
       }).join('');
     }
 
-    function deleteProject(id) {
-      if (!confirm('ต้องการลบโครงการนี้ออกจากรายการใช่หรือไม่?')) return;
-      const list = loadProjects().filter(p => p.id !== id);
-      saveProjects(list);
-      renderDashboard();
+    async function deleteProject(id, btnEl) {
+      if (!confirm('ต้องการลบโครงการนี้ออกจากรายการและ Google Sheets ใช่หรือไม่?')) return;
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '⏳ กำลังลบ...';
+      }
+      setSyncStatus('⏳ กำลังลบข้อมูลบน Google Sheets...', 'var(--info)');
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'proposal_delete', id: id })
+        });
+        const data = await res.json();
+        if (!data.ok && data.error !== 'ไม่พบโครงการที่ต้องการลบ') {
+          throw new Error(data.error || 'ลบไม่สำเร็จ');
+        }
+
+        const list = loadProjects().filter(p => p.id !== id);
+        saveProjects(list);
+        renderDashboard();
+        setSyncStatus('☁️ ลบข้อมูลบน Google Sheets เรียบร้อย', 'var(--ok)');
+      } catch (err) {
+        setSyncStatus('⚠️ ลบบน Google Sheets ไม่สำเร็จ', 'var(--err)');
+        alert('ลบข้อมูลบน Google Sheets ไม่สำเร็จ: ' + err.message);
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = '🗑 ลบ';
+        }
+      }
     }
 
     document.getElementById('searchInput').addEventListener('input', renderDashboard);
+    document.getElementById('btnRefreshCloud').addEventListener('click', fetchProjectsFromCloud);
+
     renderDashboard();
+    fetchProjectsFromCloud();
   </script>
 </body>
 </html>
